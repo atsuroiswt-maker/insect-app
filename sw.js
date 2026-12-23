@@ -1,5 +1,5 @@
 // ファイルを変更したら VERSION を上げる。
-const VERSION = '1.0.1';
+const VERSION = '1.1.0';
 const PREFIX = 'insect-notebook-';
 const CACHE = PREFIX + VERSION;
 

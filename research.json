@@ -1,0 +1,541 @@
+{
+ "app": "insect-notebook",
+ "kind": "research",
+ "formatVersion": 1,
+ "version": "2026-12-23",
+ "insects": [
+  {
+   "id": "initial-01",
+   "scientificName": "Dicerca tabialis Lewis, 1893",
+   "family": "タマムシ科",
+   "genus": "Dicerca",
+   "months": [],
+   "hostPlants": "モミ、ツガ、ヒノキ",
+   "trees": [
+    {
+     "name": "モミ",
+     "photoQuery": "Abies firma"
+    },
+    {
+     "name": "ツガ",
+     "photoQuery": "Tsuga sieboldii"
+    },
+    {
+     "name": "ヒノキ",
+     "photoQuery": "Chamaecyparis obtusa"
+    }
+   ],
+   "habitat": "",
+   "method": "",
+   "references": [
+    {
+     "url": "https://orau98.github.io/en/meta/beetle/dicerca-tabialis-lewis-1893.html",
+     "siteName": "orau98.github.io（昆虫と植物のデータ集）",
+     "note": "学名、寄主植物、羽化の時期"
+    }
+   ],
+   "note": "【調査 2026-12-23】\n発生時期：晩夏に羽化し、越冬後にまた活動するという資料がある。月までは確認できず空欄にした。\n寄主植物は1つのデータ集だけが根拠。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
+  },
+  {
+   "id": "initial-02",
+   "scientificName": "Dytiscus marginalis czerskii",
+   "family": "ゲンゴロウ科",
+   "genus": "Dytiscus",
+   "months": [],
+   "hostPlants": "",
+   "trees": [],
+   "habitat": "冷たい水が常に流れ込むような、標高が高めで山寄りの水域。平地では少ない。",
+   "method": "",
+   "references": [
+    {
+     "url": "https://nlab.itmedia.co.jp/cont/articles/3437790/",
+     "siteName": "ねとらぼ（採集動画の紹介記事）",
+     "note": "生息環境、分布（北海道・本州北部）"
+    },
+    {
+     "url": "https://www.env.go.jp/content/000266685.pdf",
+     "siteName": "環境省 資料（2024年11月）",
+     "note": "特定第二種の指定と、規制の範囲"
+    }
+   ],
+   "note": "【調査 2026-12-23】\n名前：「エゾゲンゴロウモドキ」として調べた。登録名の「モドキモドキ」は誤記の可能性がある。\n採集規制：種の保存法の「特定第二種国内希少野生動植物種」（2023年1月指定）。販売・頒布を目的とした捕獲と譲渡は禁止。それ以外の捕獲は、この法律では規制対象外。\n環境省レッドリスト：絶滅危惧II類。\n発生時期は月まで確認できず空欄にした。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
+  },
+  {
+   "id": "initial-03",
+   "scientificName": "Hydaticus pacificus conspersus",
+   "family": "ゲンゴロウ科",
+   "genus": "Hydaticus",
+   "months": [],
+   "hostPlants": "",
+   "trees": [],
+   "habitat": "平地から低山地の、貧栄養の池や水たまり、流れの弱い浅い水域。",
+   "method": "夜、灯火に飛来することがある。",
+   "references": [
+    {
+     "url": "https://www.pref.kyoto.jp/kankyo/rdb/bio/db/ins0042.html",
+     "siteName": "京都府レッドデータブック2015",
+     "note": "生息環境、分布、灯火への飛来"
+    },
+    {
+     "url": "https://www.env.go.jp/content/000266685.pdf",
+     "siteName": "環境省 資料（2024年11月）",
+     "note": "特定第二種の指定と、規制の範囲"
+    }
+   ],
+   "note": "【調査 2026-12-23】\n採集規制：種の保存法の「特定第二種国内希少野生動植物種」（2023年1月指定）。販売・頒布を目的とした捕獲と譲渡は禁止。それ以外の捕獲は、この法律では規制対象外。\n京都府では絶滅寸前種。環境省カテゴリーは絶滅危惧IB類（京都府2015年版の記載）。\n学名は環境省の資料に合わせた。京都府の資料では Hydaticus conspersus conspersus。\n発生時期は月まで確認できず空欄にした。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
+  },
+  {
+   "id": "initial-04",
+   "scientificName": "Acilius japonicus Brinck, 1939",
+   "family": "ゲンゴロウ科",
+   "genus": "Acilius",
+   "months": [],
+   "hostPlants": "",
+   "trees": [],
+   "habitat": "山地から高地の池沼や池塘。北海道では低山地や平野部にもいる。富山の高地の湿原では、調べたどの池でも採集されている。",
+   "method": "",
+   "references": [
+    {
+     "url": "http://museums.toyamaken.jp/documents/documents029/",
+     "siteName": "富山県の調査報告（餓鬼ノ田圃）",
+     "note": "学名、生息環境"
+    },
+    {
+     "url": "https://www.toonippo.co.jp/ud/insects/5b34dc167765617c5d220000",
+     "siteName": "東奥日報 あおもり昆虫記",
+     "note": "分布、8月上旬の記録"
+    }
+   ],
+   "note": "【調査 2026-12-23】\n発生時期：青森で8月上旬の記録がある。時期の全体は確認できず空欄にした。\n富山県では絶滅危惧II類。高地の産地は保護区に入っていないか確認する。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
+  },
+  {
+   "id": "initial-05",
+   "scientificName": "Osmoderma opicum Lewis, 1887",
+   "family": "コガネムシ科",
+   "genus": "Osmoderma",
+   "months": [
+    7,
+    8,
+    9
+   ],
+   "hostPlants": "樹洞の腐朽部（幼虫）。石川県ではトチノキ、ブナ、カツラ、ミズナラ、キリ、ヤマナシ、サワグルミ、コメツガで確認。",
+   "trees": [
+    {
+     "name": "ブナ",
+     "photoQuery": "Fagus crenata"
+    },
+    {
+     "name": "ミズナラ",
+     "photoQuery": "Quercus crispula"
+    },
+    {
+     "name": "トチノキ",
+     "photoQuery": "Aesculus turbinata"
+    },
+    {
+     "name": "カツラ",
+     "photoQuery": "Cercidiphyllum japonicum"
+    },
+    {
+     "name": "サワグルミ",
+     "photoQuery": "Pterocarya rhoifolia"
+    },
+    {
+     "name": "コメツガ",
+     "photoQuery": "Tsuga diversifolia"
+    }
+   ],
+   "habitat": "樹洞のある大木が残る森。主にブナ帯で、平地近くの照葉樹林での記録もある。",
+   "method": "樹洞の中や周りにとまる・飛ぶ成虫を探す。強いジャコウのにおいが手がかりになる。",
+   "references": [
+    {
+     "url": "https://www.pref.ishikawa.lg.jp/sizen/reddata/rdb_2009/4_ato/kennsaku2/documents/5-111ootyairohanamuguri.pdf",
+     "siteName": "石川県レッドデータブック",
+     "note": "時期（7〜8月頃）、樹種、におい"
+    },
+    {
+     "url": "https://www.kankyo.pref.hyogo.lg.jp/download_file/view/26224/23129",
+     "siteName": "兵庫県レッドデータ",
+     "note": "時期（7〜9月）"
+    },
+    {
+     "url": "https://kindai.repo.nii.ac.jp/record/17914/files/AN0006404-20160331-0061.pdf",
+     "siteName": "近畿大学の報告（春日山）",
+     "note": "低い標高での記録"
+    }
+   ],
+   "note": "【調査 2026-12-23】\n発生時期：兵庫県は7〜9月、石川県は7〜8月頃としている。\n環境省：準絶滅危惧。石川県では生息地の大部分が白山国立公園の中。\n樹洞は幼虫のすみかなので、壊さないよう注意。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
+  },
+  {
+   "id": "initial-06",
+   "scientificName": "Dorcus montivagus montivagus (Lewis, 1883)",
+   "family": "クワガタムシ科",
+   "genus": "Dorcus",
+   "months": [],
+   "hostPlants": "ヤナギ類（成虫が樹液に集まる）",
+   "trees": [
+    {
+     "name": "ヤナギ類",
+     "photoQuery": "Salix"
+    }
+   ],
+   "habitat": "北海道から九州のブナ帯。",
+   "method": "ヤナギの樹液に来る成虫を探す。",
+   "references": [
+    {
+     "url": "https://www.pref.kyoto.jp/kankyo/rdb/bio/db/ins0052.html",
+     "siteName": "京都府レッドデータブック2015",
+     "note": "学名、生息環境"
+    },
+    {
+     "url": "https://www.rinya.maff.go.jp/hokkaido/square/kouhousi/attach/pdf/2004-10.pdf",
+     "siteName": "林野庁 北海道森林管理局の広報誌",
+     "note": "ヤナギの樹液に集まる写真"
+    },
+    {
+     "url": "https://www.asahi-net.or.jp/~dh7k-sgn/BAKA-9811/hinoe01.html",
+     "siteName": "個人の採集記（檜枝岐）",
+     "note": "10月中旬にヤナギで採集した例"
+    }
+   ],
+   "note": "【調査 2026-12-23】\n発生時期：福島県檜枝岐で10月中旬の採集例がある。時期の全体は確認できず空欄にした。\n京都府では絶滅寸前種。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
+  },
+  {
+   "id": "initial-07",
+   "scientificName": "",
+   "family": "カミキリムシ科",
+   "genus": "",
+   "months": [],
+   "hostPlants": "",
+   "trees": [],
+   "habitat": "",
+   "method": "",
+   "references": [
+    {
+     "url": "https://orau98.github.io/en/meta/longhornbeetle/molorchus-molorchus-kojimai-matsushita-1939.html",
+     "siteName": "orau98.github.io（昆虫と植物のデータ集）",
+     "note": "コジマヒゲナガコバネカミキリの時期"
+    }
+   ],
+   "note": "【調査 2026-12-23】\n複数種を含む管理名なので、特定の種の情報は入れていない。\n参考：コジマヒゲナガコバネカミキリ Molorchus kojimai は4〜6月という資料がある。\n「ツジウス」に当たる種の信頼できる情報は見つからなかった。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
+  },
+  {
+   "id": "initial-08",
+   "scientificName": "Enoploderes bicolor Ohbayashi",
+   "family": "カミキリムシ科",
+   "genus": "Enoploderes",
+   "months": [
+    4,
+    5,
+    6
+   ],
+   "hostPlants": "アカメガシワ、カエデ類などの樹洞の腐朽部（幼虫）。スギなどの記載もある。",
+   "trees": [
+    {
+     "name": "アカメガシワ",
+     "photoQuery": "Mallotus japonicus"
+    },
+    {
+     "name": "カエデ類",
+     "photoQuery": "Acer palmatum"
+    }
+   ],
+   "habitat": "樹洞の中。低地からブナ帯まで。",
+   "method": "早春に樹洞の中を探す。",
+   "references": [
+    {
+     "url": "https://www.pref.ehime.jp/reddatabook2014/detail/05_07_002440_5.html",
+     "siteName": "愛媛県レッドデータブック2014",
+     "note": "時期、幼虫の樹種、樹洞での生活"
+    },
+    {
+     "url": "https://www.pref.oita.jp/10550/reddata2011/09/kc091.html",
+     "siteName": "大分県レッドデータブック2011",
+     "note": "樹洞とカエデの花での採集例"
+    },
+    {
+     "url": "https://cocreco.kodansha.co.jp/move/news/repo/8uYof",
+     "siteName": "講談社コクリコ",
+     "note": "4〜5月だけ現れる、花に来ないという記述"
+    },
+    {
+     "url": "https://blog.goo.ne.jp/necydalis_major/e/50793410eb98222c488ff108f35d2397",
+     "siteName": "こんちゅう探偵団（個人ブログ）",
+     "note": "樹種、標高の幅"
+    }
+   ],
+   "note": "【調査 2026-12-23】\n発生時期：愛媛県は4〜6月。4〜5月だけとする記事もある。\n花には来ないとする記事がある一方、大分県ではカエデの花での採集例がある。\n愛媛県では準絶滅危惧、大分県では絶滅危惧II類。樹洞を壊さないよう注意。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
+  },
+  {
+   "id": "initial-09",
+   "scientificName": "Glenea centroguttata Fairmaire",
+   "family": "カミキリムシ科",
+   "genus": "Glenea",
+   "months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "hostPlants": "成虫：クワ類の葉。幼虫：ヌルデとする資料と、クワ類の太い枯れ枝とする資料がある。",
+   "trees": [
+    {
+     "name": "ヤマグワ",
+     "photoQuery": "Morus australis"
+    },
+    {
+     "name": "ヌルデ",
+     "photoQuery": "Rhus chinensis"
+    }
+   ],
+   "habitat": "里山や丘陵の広葉樹林。",
+   "method": "大きなクワの葉裏を見る。成虫は葉の主脈を裏側から食べる。",
+   "references": [
+    {
+     "url": "https://www.pref.gifu.lg.jp/page/5732.html",
+     "siteName": "岐阜県レッドデータブック",
+     "note": "時期（6〜9月）、クワの葉の食べ方"
+    },
+    {
+     "url": "https://www.pref.oita.jp/10550/reddata2011/09/kc116.html",
+     "siteName": "大分県レッドデータブック2011",
+     "note": "里山のクワ、幼虫はヌルデ"
+    },
+    {
+     "url": "https://pljbnature.com/entry/2026/07/21/113823",
+     "siteName": "蓼食う虫も好き好き（個人ブログ）",
+     "note": "東京周辺、7〜8月頃"
+    }
+   ],
+   "note": "【調査 2026-12-23】\n発生時期：岐阜県は6〜9月。東京周辺の個人ブログは7〜8月頃としている。\n幼虫の食樹は資料で食い違う（大分県・個人ブログはヌルデ、岐阜県はクワ類）。\n大分県では準絶滅危惧、岐阜県では情報不足。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
+  },
+  {
+   "id": "initial-10",
+   "scientificName": "Pyrrhona laeticolor Bates",
+   "family": "カミキリムシ科",
+   "genus": "Pyrrhona",
+   "months": [
+    5
+   ],
+   "hostPlants": "タンナサワフタギ（立ち枯れから羽化）",
+   "trees": [
+    {
+     "name": "タンナサワフタギ",
+     "photoQuery": "Symplocos coreana"
+    }
+   ],
+   "habitat": "香川県では讃岐山地の標高の高い場所。",
+   "method": "各種の花に集まる成虫を探す。",
+   "references": [
+    {
+     "url": "http://mtakagi.image.coocan.jp/sharanchu/koutyu/kamikiri/heriusuhana.htm",
+     "siteName": "香川のカミキリムシ（個人サイト）",
+     "note": "学名、5月、タンナサワフタギ、花"
+    }
+   ],
+   "note": "【調査 2026-12-23】\n発生時期・樹木とも香川県の個人サイト1件だけが根拠。ほかの地域や標高では時期がずれる可能性がある。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
+  },
+  {
+   "id": "initial-11",
+   "scientificName": "",
+   "family": "クワガタムシ科",
+   "genus": "",
+   "months": [
+    6,
+    7,
+    8
+   ],
+   "hostPlants": "カツラやミズナラの幹を成虫がはう（石川県）",
+   "trees": [
+    {
+     "name": "カツラ",
+     "photoQuery": "Cercidiphyllum japonicum"
+    },
+    {
+     "name": "ミズナラ",
+     "photoQuery": "Quercus crispula"
+    }
+   ],
+   "habitat": "標高1,000m以上のブナ帯（石川県）。中部地方に分布。",
+   "method": "カツラやミズナラの幹をはう成虫を探す。",
+   "references": [
+    {
+     "url": "https://www.pref.ishikawa.lg.jp/sizen/reddata/rdb_2009/4_ato/kennsaku2/documents/5-108mitumatuyahadakuwagata.pdf",
+     "siteName": "石川県レッドデータブック",
+     "note": "時期、環境、成虫のいる木"
+    }
+   ],
+   "note": "【調査 2026-12-23】\n発生時期：石川県で6月下旬〜8月。\nツヤハダクワガタの中部亜種。学名は確認した範囲に載っていなかったので空欄にした。\n石川県では準絶滅危惧。県内の産地は白山山系。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
+  },
+  {
+   "id": "initial-12",
+   "scientificName": "",
+   "family": "クワガタムシ科",
+   "genus": "Platycerus",
+   "months": [
+    5
+   ],
+   "hostPlants": "ブナなど、白色腐朽した立ち枯れや倒木（幼虫）",
+   "trees": [
+    {
+     "name": "ブナ",
+     "photoQuery": "Fagus crenata"
+    }
+   ],
+   "habitat": "本州・四国・九州のブナ帯。芦生では標高600m前後から。",
+   "method": "成虫は樹上の新芽を利用するので、芽吹きの頃に新芽を見る。",
+   "references": [
+    {
+     "url": "https://www.pref.kyoto.jp/kankyo/rdb/bio/db/ins0141.html",
+     "siteName": "京都府レッドデータブック2015",
+     "note": "時期、環境、コルリクワガタとの違い"
+    },
+    {
+     "url": "https://www.kyoto-u.ac.jp/research-news/2026-09-15-0",
+     "siteName": "京都大学（ルリクワガタ類の調査法）",
+     "note": "新芽の利用、幼虫の材"
+    }
+   ],
+   "note": "【調査 2026-12-23】\n発生時期：京都府芦生で5月下旬頃から活動を始める。終わりの時期は確認できず、5月だけ入れた。\nコルリクワガタとの違い：やや大きく、前胸背板の後ろの縁が丸くて突起がない。\n種の学名は確認した範囲に載っていなかったので空欄にした。\n材割り採集は、京都府が生存への脅威に挙げている。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
+  },
+  {
+   "id": "initial-13",
+   "scientificName": "",
+   "family": "",
+   "genus": "",
+   "months": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "hostPlants": "イボタガ：イボタノキ、ネズミモチ、キンモクセイなどモクセイ科。オオシモフリスズメ：サクラ類。エゾヨツメ：カバノキ類、ハンノキ類、ブナ科など。",
+   "trees": [
+    {
+     "name": "イボタノキ",
+     "photoQuery": "Ligustrum obtusifolium"
+    },
+    {
+     "name": "ネズミモチ",
+     "photoQuery": "Ligustrum japonicum"
+    },
+    {
+     "name": "サクラ類",
+     "photoQuery": "Prunus jamasakura"
+    },
+    {
+     "name": "ハンノキ類",
+     "photoQuery": "Alnus japonica"
+    }
+   ],
+   "habitat": "森林、山地、林縁、里山。",
+   "method": "街灯や自動販売機の灯り、ライトトラップを見る。エゾヨツメは日没直後、イボタガは22時前後によく来るといわれる。",
+   "references": [
+    {
+     "url": "https://hanamokusanpo.jp/other_book/23643",
+     "siteName": "花木散歩（イボタガ）",
+     "note": "三大蛾の内訳、イボタガの時期と食樹"
+    },
+    {
+     "url": "https://www.shigei.or.jp/ento_museum/sekai07.htm",
+     "siteName": "倉敷昆虫館",
+     "note": "3種の学名と時期（岡山）"
+    },
+    {
+     "url": "https://www.iida-museum.org/wp-content/uploads/2024/04/240401オオシモフリスズメ.pdf",
+     "siteName": "飯田市美術博物館",
+     "note": "オオシモフリスズメの分布"
+    },
+    {
+     "url": "https://animals-guide.jp/spring-three-major-moths-japan/",
+     "siteName": "春の三大蛾の解説記事",
+     "note": "3種の時期と食樹"
+    },
+    {
+     "url": "https://pljbnature.com/entry/2026/04/14/133600",
+     "siteName": "蓼食う虫も好き好き（個人ブログ）",
+     "note": "灯りに来る時間帯"
+    },
+    {
+     "url": "https://iga72.xsrv.jp/2020/02/29/beautiful-moths-of-japan/",
+     "siteName": "個人ブログ（日本の美しい蛾）",
+     "note": "オオシモフリスズメの食樹"
+    }
+   ],
+   "note": "【調査 2026-12-23】\n3種をまとめた管理名。発生時期は3種を合わせた範囲。\n・イボタガ Brahmaea japonica：3〜6月\n・オオシモフリスズメ Langia zenzeroides：3〜4月。関東にはいない（飯田市美術博物館）\n・エゾヨツメ Aglia japonica：3月下旬〜5月。標高が高いほど遅い\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
+  },
+  {
+   "id": "initial-14",
+   "scientificName": "Carabus (Hemicarabus) tuberculosus Dejean, 1829",
+   "family": "オサムシ科",
+   "genus": "Carabus",
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "hostPlants": "",
+   "trees": [],
+   "habitat": "草原、河川敷、河原などの開けた草地。",
+   "method": "",
+   "references": [
+    {
+     "url": "https://www.pref.kyoto.jp/kankyo/rdb/bio/db/ins0120.html",
+     "siteName": "京都府レッドデータブック2015",
+     "note": "学名、生息環境"
+    },
+    {
+     "url": "https://www.kankyo.pref.hyogo.lg.jp/JPN/apr/hyogoshizen/reddata2012/data/06/07.pdf",
+     "siteName": "兵庫県レッドデータ2012",
+     "note": "成虫はほぼ年中見られる"
+    },
+    {
+     "url": "https://www.pref.ishikawa.lg.jp/sizen/reddata/rdb_2009/4_ato/kennsaku2/documents/5-97seakaosamusi.pdf",
+     "siteName": "石川県レッドデータブック",
+     "note": "成虫で越冬、6月頃の採集例"
+    }
+   ],
+   "note": "【調査 2026-12-23】\n発生時期：成虫で越冬し、ほぼ一年中見られるとされるため通年にした。石川県の採集例は6月頃で、冬に見つけやすいという意味ではない。\n後ろばねが退化していて飛べない。\n環境省：準絶滅危惧。京都府では絶滅危惧種。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
+  },
+  {
+   "id": "initial-15",
+   "scientificName": "Scarites sulcatus sulcatus Olivier, 1795",
+   "family": "オサムシ科",
+   "genus": "Scarites",
+   "months": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "hostPlants": "",
+   "trees": [],
+   "habitat": "海浜植物のある広い砂浜と、その後ろの砂地。大きな川の河原にもいる。",
+   "method": "夜行性で、昼は砂に深く潜る。砂に残る独特の足跡が目印になる。",
+   "references": [
+    {
+     "url": "https://www.pref.ishikawa.lg.jp/sizen/reddata/rdb_2009/4_ato/kennsaku2/documents/5-51oohyoutanngomimusi.pdf",
+     "siteName": "石川県レッドデータブック",
+     "note": "時期、夜行性、足跡"
+    },
+    {
+     "url": "https://www.pref.kyoto.jp/kankyo/rdb/bio/db/ins0035.html",
+     "siteName": "京都府レッドデータブック2015",
+     "note": "学名、灯火への飛来例"
+    }
+   ],
+   "note": "【調査 2026-12-23】\n発生時期：石川県で6月〜11月上旬。新成虫は8月下旬頃から。\n環境省：準絶滅危惧。石川県では絶滅危惧II類、京都府では絶滅寸前種、兵庫県ではAランク。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
+  }
+ ]
+}

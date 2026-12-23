@@ -210,6 +210,40 @@ textarea { display: block; resize: vertical; line-height: 1.7; }
 .toast.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 .toast button { min-height: 44px; border: 0; background: none; color: #f1d998; font-weight: 700; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+/* 樹木 */
+.trees { display: grid; gap: 14px; }
+.tree { padding-top: 12px; border-top: 1px solid var(--line); }
+.tree:first-child { padding-top: 0; border-top: 0; }
+.tree-head { display: flex; align-items: center; justify-content: space-between; }
+.tree-head h3 { font-size: 18px; }
+.tree-head .text-btn { margin-right: -12px; }
+.tree-features { margin-top: 8px; white-space: pre-wrap; }
+.photos { display: flex; gap: 8px; overflow-x: auto; padding: 3px; margin: 0 -3px; }
+.photos button { flex: none; width: 104px; height: 104px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: var(--sunken); }
+.photos img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photos .photo-add { display: grid; place-content: center; justify-items: center; border: 1px dashed var(--forest); background: none; color: var(--forest); font-size: 14px; }
+.photo-large { display: block; max-width: 100%; max-height: 62dvh; margin: 0 auto; border-radius: 10px; }
+.image-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.image-links a { display: flex; align-items: center; justify-content: center; gap: 2px; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--forest); font-size: 14px; text-decoration: none; }
+.image-links .icon { width: 16px; height: 16px; }
+.tree-names { display: flex; flex-wrap: wrap; gap: 8px; }
+.tree-names:not(:empty) { margin-bottom: 10px; }
+.inline-add { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.tree > .hint { margin-top: 6px; }
+.photo-credit { margin-top: 10px; font-size: 14px; color: var(--ink-soft); }
+.photo-credit a { display: inline-block; padding: 8px 0; color: var(--forest); }
+.photo-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.photo-results p { grid-column: 1 / -1; margin: 0; }
+.photo-results button { padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; text-align: left; }
+.photo-results img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--sunken); }
+.photo-results span { display: block; padding: 6px 8px; font-size: 14px; line-height: 1.4; }
+.sheet > div > .btn:last-child { width: 100%; }
+.notice-slot:not(:empty) { margin-bottom: 10px; }
+
+/* 長いURLや写真の並びが、画面の幅を押し広げないようにする */
+.refs, .trees, .cards { grid-template-columns: minmax(0, 1fr); }
+.panel, .sheet > *, .photos, .two > *, .inline-add > * { min-width: 0; }
 </style>
 </head>
 <body>
@@ -578,8 +612,8 @@ function searchText(insect) {
   ].join("\n"));
 }
 var emptyFilters = () => ({ category: [], month: [], status: [], priority: [] });
-function queryInsects(insects, { text: text2 = "", filters = emptyFilters(), sort = "created" } = {}) {
-  const words = fold(text2).split(/\s+/).filter(Boolean);
+function queryInsects(insects, { text: text3 = "", filters = emptyFilters(), sort = "created" } = {}) {
+  const words = fold(text3).split(/\s+/).filter(Boolean);
   const allows = (selected, value) => selected.length === 0 || selected.includes(value);
   return insects.filter((insect) => {
     if (!allows(filters.category, insect.category)) return false;
@@ -619,6 +653,7 @@ function normalizeInsect(raw) {
     priority: oneOf(PRIORITIES, raw.priority, null),
     status: oneOf(STATUSES, raw.status, "uncollected"),
     hostPlants: text(raw.hostPlants),
+    treeIds: [...new Set(Array.isArray(raw.treeIds) ? raw.treeIds : [])].filter((id) => typeof id === "string"),
     habitat: text(raw.habitat),
     method: text(raw.method),
     references: (Array.isArray(raw.references) ? raw.references : []).filter((ref) => ref && typeof ref === "object" && text(ref.url)).map((ref) => ({
@@ -702,6 +737,10 @@ var MIGRATIONS = [
     const insects = db.createObjectStore("insects", { keyPath: "id" });
     db.createObjectStore("meta", { keyPath: "key" });
     for (const insect of seedInsects()) insects.add(insect);
+  },
+  (db) => {
+    db.createObjectStore("trees", { keyPath: "id" });
+    db.createObjectStore("photos", { keyPath: "id" });
   }
 ];
 var opening = null;
@@ -1094,6 +1133,424 @@ function editSheet(ref) {
   });
 }
 
+// insect-app/js/features/trees/model.js
+var text2 = (value) => typeof value === "string" ? value.trim() : "";
+function normalizeTree(raw) {
+  const now = (/* @__PURE__ */ new Date()).toISOString();
+  return {
+    ...raw,
+    id: text2(raw.id) || newId(),
+    name: text2(raw.name),
+    features: text2(raw.features),
+    // 葉や樹皮の見分け方
+    photoQuery: text2(raw.photoQuery),
+    // 写真を探すときの言葉（学名など）。空なら樹木名を使う
+    photosChecked: raw.photosChecked === true,
+    // 自動で写真を探し終えたか
+    photos: (Array.isArray(raw.photos) ? raw.photos : []).filter((photo) => typeof photo?.id === "string" && photo.id).map((photo) => ({
+      id: photo.id,
+      title: text2(photo.title),
+      artist: text2(photo.artist),
+      license: text2(photo.license),
+      url: normalizeUrl(photo.url) ?? "",
+      pageUrl: normalizeUrl(photo.pageUrl) ?? ""
+    })),
+    createdAt: text2(raw.createdAt) || now,
+    updatedAt: text2(raw.updatedAt) || now
+  };
+}
+var sameName = (a, b) => fold(a.trim()) === fold(b.trim());
+var imageSearchUrl = (name, part) => `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(`${name} ${part}`)}`;
+
+// insect-app/js/features/trees/repository.js
+var STORE2 = "trees";
+var listTrees = async () => (await readAll(STORE2)).map(normalizeTree);
+async function treesByIds(ids) {
+  const all = new Map((await listTrees()).map((tree) => [tree.id, tree]));
+  return ids.map((id) => all.get(id)).filter(Boolean);
+}
+async function updateTree(id, change) {
+  const saved = await transact(STORE2, "readwrite", (store, done) => {
+    const request = store.get(id);
+    request.onsuccess = () => {
+      if (!request.result) {
+        done(null);
+        return;
+      }
+      const current2 = normalizeTree(request.result);
+      const patch = typeof change === "function" ? change(current2) : change;
+      const next = normalizeTree({ ...current2, ...patch, id, updatedAt: (/* @__PURE__ */ new Date()).toISOString() });
+      store.put(next);
+      done(next);
+    };
+  });
+  if (!saved) throw new Error("樹木が見つかりません");
+  return saved;
+}
+function saveTrees(trees, { replace: replace2 = false } = {}) {
+  return transact(STORE2, "readwrite", (store) => {
+    if (replace2) store.clear();
+    for (const tree of trees) store.put(tree);
+  });
+}
+async function resolveTrees(items) {
+  const known = await listTrees();
+  const created = [];
+  const ids = items.map((item) => {
+    let tree = known.find((candidate) => sameName(candidate.name, item.name));
+    if (!tree) {
+      tree = normalizeTree({ name: item.name, features: item.features, photoQuery: item.photoQuery });
+      known.push(tree);
+      created.push(tree);
+    }
+    return tree.id;
+  });
+  if (created.length) await saveTrees(created);
+  return [...new Set(ids)];
+}
+var getPhotoBlob = async (id) => (await readOne("photos", id))?.blob ?? null;
+var savePhotoBlob = (id, blob) => transact("photos", "readwrite", (store) => {
+  store.put({ id, blob });
+});
+var deletePhotoBlob = (id) => transact("photos", "readwrite", (store) => {
+  store.delete(id);
+});
+
+// insect-app/js/features/trees/commons.js
+var API = "https://commons.wikimedia.org/w/api.php";
+var UNWANTED = /\bmaps?\b|distribution|herbari|specimen|illustration|drawing|diagram|range|logo|stamp/i;
+function plain(html) {
+  return new DOMParser().parseFromString(html ?? "", "text/html").body.textContent.replace(/\s+/g, " ").trim();
+}
+async function searchPhotos(query, limit = 12) {
+  const params = new URLSearchParams({
+    action: "query",
+    format: "json",
+    origin: "*",
+    generator: "search",
+    gsrnamespace: "6",
+    gsrlimit: String(limit),
+    gsrsearch: `${query} filetype:bitmap`,
+    prop: "imageinfo",
+    iiprop: "url|mime|extmetadata",
+    iiurlwidth: "960",
+    iiextmetadatafilter: "Artist|LicenseShortName"
+  });
+  const response = await fetch(`${API}?${params}`, { signal: AbortSignal.timeout(15e3) });
+  if (!response.ok) throw new Error(`Commons ${response.status}`);
+  const pages = Object.values((await response.json()).query?.pages ?? {});
+  return pages.sort((a, b) => a.index - b.index).flatMap((page) => {
+    const info = page.imageinfo?.[0];
+    const license = plain(info?.extmetadata?.LicenseShortName?.value);
+    if (!info?.thumburl || info.mime !== "image/jpeg" || !license || UNWANTED.test(page.title)) return [];
+    return [{
+      id: `commons-${page.pageid}`,
+      title: page.title.replace(/^File:/, "").replace(/\.\w+$/, "").replace(/_/g, " "),
+      artist: plain(info.extmetadata.Artist?.value).slice(0, 80) || "撮影者名なし",
+      license,
+      url: info.thumburl,
+      pageUrl: info.descriptionurl
+    }];
+  });
+}
+async function pickPhotos(query) {
+  const chosen = [];
+  for (const words of [`${query} leaves`, `${query} bark`, query]) {
+    const found = (await searchPhotos(words, 8)).find((photo) => !chosen.some((item) => item.id === photo.id));
+    if (found) chosen.push(found);
+  }
+  return chosen;
+}
+async function download(photo) {
+  const response = await fetch(photo.url, { signal: AbortSignal.timeout(2e4) });
+  if (!response.ok) throw new Error(`image ${response.status}`);
+  return response.blob();
+}
+
+// insect-app/js/features/trees/photos.js
+var MAX_SIDE = 1600;
+async function shrink(file) {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  const blob = await new Promise((resolve) => {
+    canvas.toBlob(resolve, "image/jpeg", 0.85);
+  });
+  if (!blob) throw new Error("画像を変換できません");
+  return blob;
+}
+async function addOwnPhoto(treeId, file) {
+  const id = `own-${newId()}`;
+  await savePhotoBlob(id, await shrink(file));
+  return updateTree(treeId, (tree) => ({ photos: [{ id, title: "自分の写真" }, ...tree.photos] }));
+}
+async function keepOffline(photo) {
+  try {
+    await savePhotoBlob(photo.id, await download(photo));
+  } catch (error) {
+    console.warn("写真を端末に保存できませんでした", error);
+  }
+}
+async function addCommonsPhoto(treeId, photo) {
+  await keepOffline(photo);
+  return updateTree(treeId, (tree) => tree.photos.some((item) => item.id === photo.id) ? {} : { photos: [...tree.photos, photo], photosChecked: true });
+}
+async function removePhoto(treeId, photo) {
+  const tree = await updateTree(treeId, (current2) => ({ photos: current2.photos.filter((item) => item.id !== photo.id) }));
+  await deletePhotoBlob(photo.id);
+  return tree;
+}
+var queue = Promise.resolve();
+function autoPhotos(tree) {
+  if (tree.photosChecked || tree.photos.length || !navigator.onLine) return Promise.resolve(tree);
+  const job = queue.then(async () => {
+    const found = await pickPhotos(tree.photoQuery || tree.name);
+    await Promise.all(found.map(keepOffline));
+    return updateTree(tree.id, (current2) => ({
+      photosChecked: true,
+      photos: current2.photos.length ? current2.photos : found
+    }));
+  });
+  queue = job.catch(() => {
+  });
+  return job;
+}
+function photoImage(photo, attrs = {}) {
+  const img = h("img", attrs);
+  getPhotoBlob(photo.id).then((blob) => {
+    if (blob) {
+      const url = URL.createObjectURL(blob);
+      img.onload = () => URL.revokeObjectURL(url);
+      img.src = url;
+    } else if (photo.url) {
+      img.src = photo.url;
+      keepOffline(photo);
+    }
+  }).catch((error) => {
+    console.error(error);
+    if (photo.url) img.src = photo.url;
+  });
+  return img;
+}
+
+// insect-app/js/features/trees/components.js
+var PARTS = ["葉", "樹皮", "樹形"];
+var credit = (photo) => photo.artist ? `${photo.artist} / ${photo.license}` : photo.title;
+function treeCard(initial) {
+  let tree = initial;
+  let message = "";
+  const card = h("article", { class: "tree" });
+  const picker = h("input", { type: "file", accept: "image/*", multiple: true, hidden: true, onchange: addOwn });
+  async function addOwn() {
+    const files = [...picker.files];
+    picker.value = "";
+    if (!files.length) return;
+    toast("写真を保存しています…");
+    try {
+      for (const file of files) {
+        tree = await addOwnPhoto(tree.id, file);
+        draw();
+      }
+      toast("写真を保存しました");
+    } catch (error) {
+      console.error(error);
+      toast("写真を保存できませんでした。JPEGかPNGの写真で試してください。");
+    }
+  }
+  async function showPhoto(photo) {
+    const remove = await sheet(tree.name, (close) => h(
+      "div",
+      {},
+      photoImage(photo, { class: "photo-large", alt: `${tree.name}の写真` }),
+      h(
+        "p",
+        { class: "photo-credit" },
+        photo.title,
+        photo.artist && h("br"),
+        photo.artist && credit(photo),
+        photo.pageUrl && [h("br"), h("a", { href: photo.pageUrl, target: "_blank", rel: "noopener noreferrer" }, "出典のページを開く")]
+      ),
+      h(
+        "div",
+        { class: "actions" },
+        h("button", { class: "btn btn-quiet", type: "button", onclick: () => close(false) }, "閉じる"),
+        h("button", { class: "btn", type: "button", onclick: () => close(true) }, "この写真を外す")
+      )
+    ));
+    if (!remove) return;
+    if (!photo.url && !await confirmSheet("写真を削除", "自分で追加した写真を削除します。元には戻せません。", "削除する", { danger: true })) return;
+    tree = await removePhoto(tree.id, photo);
+    draw();
+  }
+  async function findPhotos() {
+    const chosen = await sheet(`${tree.name}の写真を探す`, (close) => {
+      const words = h("input", { type: "search", "aria-label": "探す言葉", value: tree.photoQuery || tree.name });
+      const results = h("div", { class: "photo-results" });
+      const search = async (event) => {
+        event?.preventDefault();
+        replace(results, h("p", {}, "探しています…"));
+        try {
+          const found = await searchPhotos(words.value.trim() || tree.name, 24);
+          replace(
+            results,
+            found.length === 0 && h("p", {}, "見つかりませんでした。言葉を変えて試してください。"),
+            found.map((photo) => h(
+              "button",
+              { type: "button", onclick: () => close(photo) },
+              h("img", { src: photo.url, alt: "", loading: "lazy" }),
+              h("span", {}, photo.title)
+            ))
+          );
+        } catch (error) {
+          console.warn(error);
+          replace(results, h("p", {}, "写真を探せませんでした。電波のある場所で試してください。"));
+        }
+      };
+      search();
+      return h(
+        "div",
+        {},
+        h("form", { class: "inline-add", onsubmit: search }, words, h("button", { class: "btn", type: "submit" }, "探す")),
+        h("p", { class: "hint" }, "学名に leaf（葉）や bark（樹皮）を足すと絞れます。使う写真をタップしてください。"),
+        results,
+        h("button", { class: "btn btn-quiet", type: "button", onclick: () => close(null) }, "閉じる")
+      );
+    });
+    if (!chosen) return;
+    tree = await addCommonsPhoto(tree.id, chosen);
+    draw();
+    toast("写真を追加しました");
+  }
+  async function edit() {
+    const saved = await sheet("樹木を編集", (close) => {
+      const name = h("input", { type: "text", value: tree.name });
+      const features = h("textarea", { rows: 5, value: tree.features });
+      return h(
+        "form",
+        { onsubmit: (event) => {
+          event.preventDefault();
+          if (name.value.trim()) close({ name: name.value, features: features.value });
+        } },
+        h("label", { class: "field" }, h("span", {}, "樹木名"), name),
+        h("label", { class: "field" }, h("span", {}, "見分け方のメモ"), features),
+        h("p", { class: "hint" }, "この樹木を使うほかの昆虫のページにも反映されます。"),
+        h(
+          "div",
+          { class: "actions" },
+          h("button", { class: "btn btn-quiet", type: "button", onclick: () => close(null) }, "キャンセル"),
+          h("button", { class: "btn btn-primary", type: "submit" }, "保存する")
+        )
+      );
+    });
+    if (!saved) return;
+    tree = await updateTree(tree.id, saved);
+    draw();
+    toast("保存しました");
+  }
+  function draw() {
+    replace(
+      card,
+      h(
+        "div",
+        { class: "tree-head" },
+        h("h3", {}, tree.name),
+        h("button", { class: "text-btn", type: "button", onclick: edit }, "編集")
+      ),
+      h(
+        "div",
+        { class: "photos" },
+        tree.photos.map((photo) => h(
+          "button",
+          { type: "button", "aria-label": `${tree.name}の写真を拡大：${credit(photo)}`, onclick: () => showPhoto(photo) },
+          photoImage(photo, { alt: "" })
+        )),
+        h("button", { class: "photo-add", type: "button", onclick: findPhotos }, icon("list"), "探す"),
+        h("button", { class: "photo-add", type: "button", onclick: () => picker.click() }, icon("plus"), "自分の写真")
+      ),
+      message && h("p", { class: "hint", role: "status" }, message),
+      tree.photos.some((photo) => photo.url) && h("p", { class: "hint" }, `写真：${[...new Set(tree.photos.filter((photo) => photo.url).map(credit))].join("、")}`),
+      tree.features && h("p", { class: "tree-features" }, tree.features),
+      h("div", { class: "image-links" }, PARTS.map((part) => h("a", {
+        href: imageSearchUrl(tree.name, part),
+        target: "_blank",
+        rel: "noopener noreferrer"
+      }, `${part}の画像`, icon("open")))),
+      picker
+    );
+  }
+  if (!tree.photos.length && !tree.photosChecked) {
+    message = navigator.onLine ? "写真を探しています…" : "電波のある場所で開くと、写真を自動で探します。";
+    autoPhotos(tree).then((updated) => {
+      tree = updated;
+      if (tree.photosChecked) message = tree.photos.length ? "" : "自動では見つかりませんでした。「探す」で言葉を変えて試せます。";
+    }).catch((error) => {
+      console.warn(error);
+      message = "写真を探せませんでした。次に開いたときにもう一度探します。";
+    }).finally(draw);
+  }
+  draw();
+  return card;
+}
+function treesEditor(initial, known, onchange) {
+  let items = [...initial];
+  const list = h("div", { class: "tree-names" });
+  const options = h("datalist", { id: "tree-options" }, known.map((tree) => h("option", { value: tree.name })));
+  const input = h("input", {
+    type: "text",
+    list: "tree-options",
+    placeholder: "例：ミズナラ",
+    "aria-label": "追加する樹木名",
+    autocomplete: "off",
+    onkeydown: (event) => {
+      if (event.key !== "Enter" || event.isComposing) return;
+      event.preventDefault();
+      addTyped();
+    }
+  });
+  function add(trees) {
+    const fresh = trees.filter((tree) => tree.name.trim() && !items.some((item) => sameName(item.name, tree.name)));
+    if (!fresh.length) return;
+    items = [...items, ...fresh];
+    onchange(items);
+    draw();
+  }
+  function addTyped() {
+    add([{ name: input.value.trim(), features: "" }]);
+    input.value = "";
+  }
+  function draw() {
+    replace(list, items.map((item) => h("button", {
+      class: "chip is-on",
+      type: "button",
+      "aria-label": `${item.name}を外す`,
+      onclick: () => {
+        items = items.filter((other) => other !== item);
+        onchange(items);
+        draw();
+      }
+    }, `${item.name} ×`)));
+  }
+  draw();
+  return {
+    add,
+    count: () => items.length,
+    /** 追加ボタンを押し忘れた入力も拾う */
+    commit: () => {
+      if (input.value.trim()) addTyped();
+    },
+    el: h("div", {}, list, options, h(
+      "div",
+      { class: "inline-add" },
+      input,
+      h("button", { class: "btn", type: "button", onclick: addTyped }, "追加")
+    ))
+  };
+}
+
 // insect-app/js/features/insects/detail-view.js
 var row = (label, value) => h(
   "div",
@@ -1105,6 +1562,7 @@ var section = (title, ...children) => h("section", { class: "panel" }, h("h2", {
 async function detailView({ id }) {
   const insect = await getInsect(id);
   if (!insect) return missing("この昆虫は見つかりませんでした。削除された可能性があります。");
+  const trees = await treesByIds(insect.treeIds ?? []);
   const save = async (patch) => {
     if (!await updateInsect(id, patch)) throw new Error("保存先の昆虫が見つかりません");
     toast("保存しました");
@@ -1145,6 +1603,7 @@ async function detailView({ id }) {
         h("p", { class: insect.months.length ? "months-text" : "is-blank" }, formatMonths(insect.months)),
         h("div", { class: "month-grid", "aria-hidden": "true" }, MONTHS.map((month) => h("span", { class: insect.months.includes(month) ? "on" : "" }, `${month}月`)))
       ),
+      section("利用する樹木", trees.length ? h("div", { class: "trees" }, trees.map(treeCard)) : h("p", { class: "is-blank" }, "未登録")),
       section("生息・採集", h(
         "dl",
         { class: "facts" },
@@ -1229,6 +1688,8 @@ async function formView({ id }) {
   const existing = id ? await getInsect(id) : null;
   if (id && !existing) return missing("この昆虫は見つかりませんでした。削除された可能性があります。");
   const draft = existing ?? normalizeInsect({});
+  const knownTrees = await listTrees();
+  let trees = await treesByIds(draft.treeIds ?? []);
   let { references, status, priority } = draft;
   let dirty = false;
   let saving = false;
@@ -1279,8 +1740,10 @@ async function formView({ id }) {
       priority,
       references
     };
+    treeField.commit();
     saving = true;
     try {
+      fields.treeIds = await resolveTrees(trees);
       if (existing) {
         if (!await updateInsect(id, fields)) throw new Error("保存先の昆虫が見つかりません");
         dirty = false;
@@ -1295,6 +1758,10 @@ async function formView({ id }) {
       saving = false;
     }
   }
+  const treeField = treesEditor(trees, knownTrees, (next) => {
+    trees = next;
+    touch();
+  });
   const fallback = existing ? `/insects/${encodeURIComponent(id)}` : "/insects";
   return {
     title: existing ? `${existing.name}を編集` : "昆虫を登録",
@@ -1336,6 +1803,7 @@ async function formView({ id }) {
           priority = value;
         } })
       ),
+      h("section", { class: "panel" }, h("h2", {}, "利用する樹木"), treeField.el),
       h(
         "section",
         { class: "panel" },
@@ -1372,6 +1840,86 @@ var insectRoutes = [
   { path: "/insects/:id", view: detailView }
 ];
 
+// insect-app/js/features/research/index.js
+var APPLIED = "researchVersion";
+async function load() {
+  try {
+    const response = await fetch("research.json", { cache: "no-store" });
+    if (!response.ok) return null;
+    const data = await response.json();
+    return data?.app === "insect-notebook" && data.kind === "research" && Array.isArray(data.insects) ? data : null;
+  } catch {
+    return null;
+  }
+}
+var FILLABLE = ["scientificName", "family", "genus", "hostPlants", "habitat", "method"];
+function fillBlanks(insect, found, treeIds) {
+  const next = { ...insect };
+  for (const key of FILLABLE) if (!insect[key]) next[key] = found[key] ?? "";
+  if (!insect.months.length) next.months = found.months ?? [];
+  if (insect.category === "other" && found.category) next.category = found.category;
+  if (!(insect.treeIds ?? []).length) next.treeIds = treeIds;
+  const known = new Set(insect.references.map((ref) => ref.url));
+  next.references = [
+    ...insect.references,
+    ...(found.references ?? []).filter((ref) => !known.has(ref.url)).map((ref) => ({ id: newId(), ...ref }))
+  ];
+  if (found.note && !insect.memo.includes(found.note)) {
+    next.memo = [insect.memo.trimEnd(), found.note].filter(Boolean).join("\n\n");
+  }
+  return normalizeInsect({ ...next, updatedAt: (/* @__PURE__ */ new Date()).toISOString() });
+}
+async function apply(data) {
+  const all = await listInsects();
+  const updated = [];
+  for (const found of data.insects) {
+    const insect = all.find((item) => item.id === found.id);
+    if (!insect) continue;
+    updated.push(fillBlanks(insect, found, await resolveTrees(found.trees ?? [])));
+  }
+  await saveInsects(updated);
+  await setMeta(APPLIED, data.version);
+  return updated.length;
+}
+async function confirmAndApply(data, done) {
+  const ok = await confirmSheet("調べた情報を取り込む", `${data.insects.length}件分の発生時期・樹木・参考URLなどを取り込みます。空欄だけを埋め、入力済みの内容は変わりません。メモと参考URLは、今ある内容の後ろに足します。`, "取り込む");
+  if (!ok) return;
+  const count = await apply(data);
+  await done?.();
+  toast(`${count}件に取り込みました`);
+}
+function researchNotice(done) {
+  const slot = h("div", { class: "notice-slot" });
+  Promise.all([load(), getMeta(APPLIED)]).then(([data, applied]) => {
+    if (!data || data.version === applied) return;
+    replace(slot, h(
+      "button",
+      { class: "notice", type: "button", onclick: () => confirmAndApply(data, done) },
+      h("span", {}, `調べた情報が${data.insects.length}件分届いています。`),
+      h("b", {}, "内容を取り込む")
+    ));
+  }).catch((error) => console.error(error));
+  return slot;
+}
+function researchSection(done) {
+  const slot = h("div");
+  Promise.all([load(), getMeta(APPLIED)]).then(([data, applied]) => {
+    if (!data) return;
+    replace(slot, h(
+      "section",
+      { class: "panel" },
+      h("h2", {}, "調べた情報"),
+      h("p", {}, `${data.version} 版・${data.insects.length}件分${data.version === applied ? "（取り込み済み）" : ""}`),
+      h(
+        "button",
+        { class: "btn", type: "button", onclick: () => confirmAndApply(data, done) },
+        data.version === applied ? "空欄をもう一度埋める" : "内容を取り込む"
+      )
+    ));
+  }).catch((error) => console.error(error));
+  return slot;
+}
+
 // insect-app/js/features/home/view.js
 async function homeView() {
   const insects = await listInsects();
@@ -1393,6 +1941,7 @@ async function homeView() {
         h("h1", {}, "今月の採集候補"),
         h("p", {}, h("b", {}, `${month}月`), h("span", {}, `${candidates.length}件`))
       ),
+      researchNotice(() => replaceWith("/")),
       candidates.length ? cardList(candidates) : h(
         "div",
         { class: "empty" },
@@ -1464,8 +2013,10 @@ async function calendarView({ month: raw }) {
 // insect-app/js/features/data/backup.js
 var APP = "insect-notebook";
 var FORMAT_VERSION = 1;
+var hasName = (item) => typeof item.name === "string" && item.name.trim() !== "";
 var SECTIONS = [
-  { key: "insects", label: "昆虫", list: listInsects, save: saveInsects, normalize: normalizeInsect, isValid: (item) => typeof item.name === "string" && item.name.trim() !== "" }
+  { key: "trees", label: "樹木", list: listTrees, save: saveTrees, normalize: normalizeTree, isValid: hasName },
+  { key: "insects", label: "昆虫", list: listInsects, save: saveInsects, normalize: normalizeInsect, isValid: hasName }
 ];
 async function buildBackup() {
   const data = {};
@@ -1476,10 +2027,10 @@ async function buildBackup() {
   const json = JSON.stringify({ app: APP, formatVersion: FORMAT_VERSION, exportedAt: now.toISOString(), data }, null, 2);
   return new File([json], `insects-${stamp}.json`, { type: "application/json" });
 }
-function parseBackup(text2) {
+function parseBackup(text3) {
   let parsed;
   try {
-    parsed = JSON.parse(text2.replace(/^\uFEFF/, ""));
+    parsed = JSON.parse(text3.replace(/^\uFEFF/, ""));
   } catch {
     throw new Error("JSONとして読み取れませんでした。ファイルが壊れているか、別の形式です。");
   }
@@ -1494,7 +2045,7 @@ function parseBackup(text2) {
     const items = source.filter((item) => item && typeof item === "object" && section2.isValid(item)).map(section2.normalize);
     return { section: section2, items, skipped: source.length - items.length };
   });
-  if (!sections.some(({ items }) => items.length)) throw new Error("読み込める昆虫データが入っていません。");
+  if (!sections.some(({ section: section2, items }) => section2.key === "insects" && items.length)) throw new Error("読み込める昆虫データが入っていません。");
   return sections;
 }
 async function restoreBackup(sections, options) {
@@ -1514,7 +2065,7 @@ async function dataView() {
     await setMeta("lastExportAt", now);
     last.textContent = formatDate(now);
   }
-  async function download() {
+  async function download2() {
     const file = await buildBackup();
     const url = URL.createObjectURL(file);
     const link = h("a", { href: url, download: file.name });
@@ -1539,7 +2090,7 @@ async function dataView() {
     error.textContent = "";
     try {
       const sections = parseBackup(await file.text());
-      const count = sections.reduce((sum, { items }) => sum + items.length, 0);
+      const count = sections.find(({ section: section2 }) => section2.key === "insects").items.length;
       const skipped = sections.reduce((sum, item) => sum + item.skipped, 0);
       const mode = await sheet("データの読み込み", (close) => h(
         "div",
@@ -1594,15 +2145,18 @@ async function dataView() {
         h("div", {}, h("dt", {}, "登録数"), total),
         h("div", {}, h("dt", {}, "最後の書き出し"), last)
       )),
+      researchSection(async () => {
+        total.textContent = `${(await listInsects()).length}件`;
+      }),
       h(
         "section",
         { class: "panel" },
         h("h2", {}, "書き出し（エクスポート）"),
-        h("p", {}, "データはこの端末のブラウザ内だけに保存されています。機種変更や故障に備えて、ときどき書き出してください。"),
+        h("p", {}, "データはこの端末のブラウザ内だけに保存されています。機種変更や故障に備えて、ときどき書き出してください。自分で追加した樹木の写真は、書き出しに含まれません。"),
         h(
           "div",
           { class: "stack" },
-          h("button", { class: "btn btn-primary", type: "button", onclick: download }, "JSONを書き出す"),
+          h("button", { class: "btn btn-primary", type: "button", onclick: download2 }, "JSONを書き出す"),
           canShare && h("button", { class: "btn", type: "button", onclick: share }, "共有メニューから保存")
         )
       ),
