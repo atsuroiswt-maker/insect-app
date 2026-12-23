@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>昆虫採集管理</title>
+  <meta name="description" content="ほしい虫の発生時期・採集状況・参考情報を管理する個人用アプリ">
+  <meta name="theme-color" content="#1f4434">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="昆虫採集">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="view" tabindex="-1"><p class="boot" id="boot">起動しています…</p></main>
+  <nav id="nav" class="nav" aria-label="メインメニュー"></nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript>このアプリを使うにはJavaScriptを有効にしてください。</noscript>
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('boot').textContent =
+        'ファイルを直接開いても動作しません。README.md の手順でサーバーに置いて開いてください。';
+    }
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
