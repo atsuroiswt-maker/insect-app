@@ -1,39 +1,9 @@
-// ファイルを変更・追加したら VERSION を上げ、追加分を SHELL に書き足す。
-const VERSION = '1.0.0';
+// ファイルを変更したら VERSION を上げる。
+const VERSION = '1.0.1';
 const PREFIX = 'insect-notebook-';
 const CACHE = PREFIX + VERSION;
 
-const SHELL = [
-  './',
-  'index.html',
-  'manifest.json',
-  'css/style.css',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
-  'icons/icon-maskable-512.png',
-  'icons/apple-touch-icon.png',
-  'js/app.js',
-  'js/pwa.js',
-  'js/core/db.js',
-  'js/core/dom.js',
-  'js/core/router.js',
-  'js/core/ui.js',
-  'js/features/home/view.js',
-  'js/features/calendar/view.js',
-  'js/features/data/backup.js',
-  'js/features/data/view.js',
-  'js/features/insects/index.js',
-  'js/features/insects/constants.js',
-  'js/features/insects/model.js',
-  'js/features/insects/seed.js',
-  'js/features/insects/repository.js',
-  'js/features/insects/query.js',
-  'js/features/insects/components.js',
-  'js/features/insects/references.js',
-  'js/features/insects/list-view.js',
-  'js/features/insects/detail-view.js',
-  'js/features/insects/form-view.js',
-];
+const SHELL = ['./', 'index.html', 'manifest.json', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

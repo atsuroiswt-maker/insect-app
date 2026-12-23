@@ -12,9 +12,205 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="format-detection" content="telephone=no">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icons/icon-192.png" type="image/png">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+:root {
+  --ground: #edf0e8;
+  --surface: #fbfcf8;
+  --sunken: #e1e7da;
+  --line: #c9d2c2;
+  --ink: #1b2820;
+  --ink-soft: #536157;
+  --forest: #1f4434;
+  --moss: #4c7a4f;
+  --moss-soft: #d5e4cf;
+  --bronze: #855a10;
+  --bronze-soft: #f1e4c4;
+  --danger: #9c3223;
+  --radius: 14px;
+  --nav: calc(64px + env(safe-area-inset-bottom));
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 16px/1.65 "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, p, dl, dd, ul, fieldset { margin: 0; padding: 0; border: 0; }
+h1, h2, h3 { line-height: 1.4; text-wrap: balance; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button, a, label { touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--bronze); outline-offset: 2px; }
+main:focus { outline: none; }
+
+.icon { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.boot { padding: 40vh 24px 0; text-align: center; color: var(--ink-soft); }
+
+/* 画面の枠 */
+.page { max-width: 640px; margin: 0 auto; padding: calc(12px + env(safe-area-inset-top)) 16px calc(var(--nav) + 24px); }
+.page.has-fab, .page.has-bar { padding-bottom: calc(var(--nav) + 96px); }
+.page-header { display: flex; align-items: center; gap: 4px; min-height: 48px; margin-bottom: 8px; }
+.page-header h1 { font-size: 22px; }
+.icon-btn { display: grid; place-items: center; width: 48px; height: 48px; margin-left: -12px; flex: none; border: 0; border-radius: 50%; background: none; }
+.section-title { font-size: 18px; margin: 28px 0 10px; }
+.lead { display: flex; flex-wrap: wrap; gap: 4px 8px; color: var(--ink-soft); margin-bottom: 12px; }
+.count { color: var(--ink-soft); font-size: 15px; margin: 8px 0; }
+.is-blank { color: var(--ink-soft); }
+.hint { color: var(--ink-soft); font-size: 14px; margin-top: 4px; }
+.error { color: var(--danger); font-size: 15px; }
+.error:not(:empty) { margin-top: 6px; }
+.tag { display: inline-block; margin-left: 8px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 14px; }
+
+.lead .tag { margin-left: 0; }
+
+/* 下部メニュー */
+.nav { position: fixed; inset: auto 0 0; z-index: 10; display: flex; justify-content: center; height: var(--nav); padding-bottom: env(safe-area-inset-bottom); background: var(--surface); border-top: 1px solid var(--line); }
+.nav a { flex: 1; max-width: 213px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; color: var(--ink-soft); text-decoration: none; font-size: 14px; line-height: 1.3; white-space: nowrap; }
+.nav a[aria-current] { color: var(--forest); font-weight: 700; }
+.nav a[aria-current] .icon { stroke-width: 2.4; }
+
+/* ボタン */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 8px 18px; border: 1px solid var(--forest); border-radius: 12px; background: var(--surface); color: var(--forest); font-weight: 700; text-decoration: none; cursor: pointer; }
+.btn:active, .card:active, .choice:active { background: var(--sunken); }
+.btn-primary, .btn-primary:active { background: var(--forest); color: #fff; }
+.btn-quiet { border-color: var(--line); color: var(--ink); font-weight: 500; }
+.btn-danger, .btn-danger:active { background: var(--danger); border-color: var(--danger); color: #fff; }
+.btn-delete { width: 100%; margin-top: 24px; border-color: transparent; background: none; color: var(--danger); font-weight: 500; }
+.btn-add { width: 100%; margin-top: 12px; border-style: dashed; }
+.text-btn { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+.text-btn.is-danger { color: var(--danger); }
+.actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; }
+.stack { display: grid; gap: 10px; }
+.fab { position: fixed; right: max(16px, calc(50vw - 304px)); bottom: calc(var(--nav) + 16px); z-index: 9; display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 22px 0 16px; border-radius: 28px; background: var(--forest); color: #fff; font-weight: 700; text-decoration: none; box-shadow: 0 4px 14px rgb(27 40 32 / .3); }
+.bottom-bar { position: fixed; inset: auto 0 0; z-index: 9; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--ground); border-top: 1px solid var(--line); }
+.bottom-bar.above-nav { bottom: var(--nav); padding-bottom: 10px; }
+.bottom-bar > * { display: flex; max-width: 608px; margin: 0 auto; }
+.bottom-bar > .actions { display: grid; }
+
+/* 昆虫カード */
+.cards { display: grid; gap: 10px; }
+.card { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: inherit; text-decoration: none; }
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.card h3 { font-size: 18px; }
+.card-sub { color: var(--ink-soft); font-size: 14px; }
+.status { flex: none; margin-top: 1px; padding: 1px 10px; border: 1px solid var(--line); border-radius: 99px; font-size: 14px; }
+.status-sighted { background: var(--bronze-soft); border-color: var(--bronze-soft); color: #60400a; }
+.status-collected { background: var(--moss); border-color: var(--moss); color: #fff; }
+.month-bar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; margin: 10px 0 8px; padding-bottom: 5px; }
+.month-bar i { position: relative; height: 8px; background: var(--sunken); }
+.month-bar i:first-child { border-radius: 4px 0 0 4px; }
+.month-bar i:last-child { border-radius: 0 4px 4px 0; }
+.month-bar .on { background: var(--moss); }
+.month-bar .now::after { content: ""; position: absolute; left: 50%; top: 11px; width: 10px; height: 2px; margin-left: -5px; background: var(--bronze); }
+.card-facts { display: flex; justify-content: space-between; gap: 12px; }
+.card-facts div { display: flex; gap: 8px; }
+.card-facts dt { flex: none; color: var(--ink-soft); font-size: 14px; line-height: 26px; }
+.card-facts dd { font-weight: 700; }
+.card-facts .is-blank { font-weight: 400; }
+.card-facts .priority-high { color: var(--bronze); }
+
+/* 一覧の操作 */
+.toolbar { display: grid; gap: 10px; }
+.toolbar-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.toolbar-row .btn { padding-inline: 8px; }
+.active-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.active-filters:not(:empty) { margin-top: 10px; }
+.chip { min-height: 44px; padding: 4px 14px; border: 0; border-radius: 22px; background: var(--moss-soft); color: var(--forest); font-size: 15px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.chips legend, .segmented legend, .month-picker legend { padding: 0; margin-bottom: 6px; font-weight: 700; }
+.chip-check { position: relative; }
+.chip-check input, .segmented input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip-check span { display: grid; place-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.chip-check input:checked + span, .segmented input:checked + span { background: var(--forest); border-color: var(--forest); color: #fff; font-weight: 700; }
+.chip-check input:focus-visible + span, .segmented input:focus-visible + span { outline: 3px solid var(--bronze); outline-offset: 2px; }
+
+/* 入力 */
+input:not([type=checkbox], [type=radio]), select, textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #a9b5a3; border-radius: 10px; background: #fff; }
+input::placeholder, textarea::placeholder { color: #6b776d; opacity: 1; }
+textarea { display: block; resize: vertical; line-height: 1.7; }
+[aria-invalid=true] { border-color: var(--danger) !important; }
+.field { display: block; margin-top: 14px; }
+.field > span { display: block; margin-bottom: 4px; font-weight: 700; font-size: 15px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.check { display: flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 6px; }
+.check input { width: 24px; height: 24px; flex: none; accent-color: var(--forest); }
+.segmented + .segmented { margin-top: 16px; }
+.segmented-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+.segmented label { position: relative; }
+.segmented span { display: grid; place-items: center; min-height: 48px; padding: 0 4px; border: 1px solid var(--line); border-radius: 10px; background: #fff; text-align: center; }
+.month-picker > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+/* 詳細 */
+.panel { margin-top: 12px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.panel h2 { font-size: 17px; margin-bottom: 8px; }
+.panel h2 + p { margin-bottom: 12px; }
+.facts { display: grid; gap: 10px; }
+.facts div { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; }
+.facts dt { color: var(--ink-soft); font-size: 15px; }
+.facts dd { white-space: pre-wrap; }
+.months-text { font-size: 18px; font-weight: 700; }
+.month-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.month-grid span { padding: 5px 0; border-radius: 6px; background: var(--sunken); color: var(--ink-soft); text-align: center; font-size: 14px; }
+.month-grid .on { background: var(--moss); color: #fff; font-weight: 700; }
+.refs { display: grid; gap: 10px; }
+.ref { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.ref-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 10px 12px; color: var(--forest); text-decoration: none; }
+.ref-text { min-width: 0; }
+.ref-text strong { display: block; }
+.ref-url { display: block; overflow: hidden; color: var(--ink-soft); font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.ref-note { padding: 0 12px; white-space: pre-wrap; }
+.ref-actions { display: flex; justify-content: flex-end; }
+
+/* ホーム・カレンダー */
+.hero { margin: calc(-12px - env(safe-area-inset-top)) -16px 14px; padding: calc(20px + env(safe-area-inset-top)) 20px 18px; background: var(--forest); color: #fff; }
+.hero h1 { font-size: 18px; font-weight: 500; }
+.hero p { display: flex; align-items: baseline; justify-content: space-between; }
+.hero b { font-size: 48px; line-height: 1.2; }
+.hero span { font-size: 20px; }
+.notice { display: block; width: 100%; margin-top: 10px; padding: 14px 16px; border: 0; border-radius: var(--radius); background: var(--bronze-soft); text-align: left; }
+.notice b { display: block; margin-top: 4px; text-decoration: underline; text-underline-offset: 3px; }
+.calendar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.calendar > * { display: grid; place-items: center; align-content: center; min-height: 64px; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: none; color: var(--ink-soft); text-decoration: none; }
+.calendar span { font-size: 14px; }
+.calendar .has { background: var(--moss-soft); border-color: var(--moss-soft); color: var(--forest); }
+.calendar .now { border: 2px solid var(--bronze); }
+.calendar-small { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.calendar-small > * { min-height: 48px; }
+.calendar-small [aria-pressed=true] { background: var(--forest); border-color: var(--forest); color: #fff; font-weight: 700; }
+.progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.progress button { display: grid; place-items: center; padding: 12px 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.progress b { font-size: 28px; line-height: 1.2; }
+.progress .progress-sighted b { color: var(--bronze); }
+.progress .progress-collected b { color: var(--moss); }
+.empty { padding: 28px 20px; border: 1px dashed #a9b5a3; border-radius: var(--radius); text-align: center; }
+.empty .btn { margin-top: 14px; }
+.steps { display: grid; gap: 8px; list-style: none; }
+
+/* 下から出る画面・通知 */
+.sheet { position: fixed; inset: auto 0 0; width: 100%; max-width: 640px; max-height: 88dvh; margin: 0 auto; padding: 20px 16px calc(16px + env(safe-area-inset-bottom)); border: 0; border-radius: 18px 18px 0 0; background: var(--ground); color: inherit; overflow-y: auto; }
+.sheet::backdrop { background: rgb(20 32 25 / .5); }
+.sheet h2 { font-size: 19px; margin-bottom: 10px; }
+.sheet p { margin-bottom: 14px; }
+.sheet .error:empty { margin: 0; }
+.sheet .actions { margin-top: 18px; }
+.sheet-scroll { max-height: calc(88dvh - 170px); overflow-y: auto; }
+.choice { display: block; width: 100%; margin-bottom: 10px; padding: 14px 16px; border: 1px solid var(--forest); border-radius: 12px; background: var(--surface); text-align: left; }
+.choice b, .choice span { display: block; }
+.choice span { color: var(--ink-soft); font-size: 15px; }
+.choice + .btn { width: 100%; }
+.toast { position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top)); z-index: 20; display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 12px; background: var(--ink); color: #fff; opacity: 0; visibility: hidden; transform: translate(-50%, -8px); transition: opacity .2s, transform .2s, visibility .2s; }
+.toast.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.toast button { min-height: 44px; border: 0; background: none; color: #f1d998; font-weight: 700; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+</style>
 </head>
 <body>
   <main id="view" tabindex="-1"><p class="boot" id="boot">起動しています…</p></main>
@@ -27,6 +223,1432 @@
         'ファイルを直接開いても動作しません。README.md の手順でサーバーに置いて開いてください。';
     }
   </script>
-  <script type="module" src="js/app.js"></script>
+  <script type="module">
+// insect-app/js/core/dom.js
+function h(tag, props = {}, ...children) {
+  const el = document.createElement(tag);
+  for (const [key, value] of Object.entries(props || {})) {
+    if (value === null || value === void 0 || value === false) continue;
+    if (key.startsWith("on")) el.addEventListener(key.slice(2), value);
+    else if (key === "value" || key === "checked") el[key] = value;
+    else el.setAttribute(key, value === true ? "" : value);
+  }
+  append(el, children);
+  return el;
+}
+function append(el, children) {
+  for (const child of children.flat(Infinity)) {
+    if (child === null || child === void 0 || child === false) continue;
+    el.append(child);
+  }
+}
+function replace(el, ...children) {
+  el.replaceChildren();
+  append(el, children);
+}
+var ICONS = {
+  home: "M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z",
+  list: "M4 6.5h2M4 12h2M4 17.5h2M9.5 6.5H20M9.5 12H20M9.5 17.5H20",
+  data: "M5 6.5c0-1.4 3.1-2.5 7-2.5s7 1.1 7 2.5S15.9 9 12 9 5 7.9 5 6.500zM5 6.500v11C5 18.9 8.1 20 12 20s7-1.1 7-2.500v-11M5 12c0 1.4 3.1 2.5 7 2.500s7-1.1 7-2.5",
+  back: "M14.5 5.5 8 12l6.5 6.5",
+  plus: "M12 5v14M5 12h14",
+  open: "M13.5 5H19v5.500M19 5l-8 8M10 6H5v13h13v-5",
+  filter: "M4 7h16M7 12h10M10 17h4"
+};
+function icon(name) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("class", "icon");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("d", ICONS[name]);
+  svg.append(path);
+  return svg;
+}
+
+// insect-app/js/core/router.js
+var scrolls = /* @__PURE__ */ new Map();
+var routes = [];
+var outlet;
+var onChange = () => {
+};
+var current = null;
+var position = 0;
+var token = 0;
+var ignoreNext = false;
+function startRouter(options) {
+  ({ routes, outlet, onChange } = options);
+  history.scrollRestoration = "manual";
+  position = history.state?.position ?? 0;
+  history.replaceState({ position }, "");
+  window.addEventListener("hashchange", handleChange);
+  return render(false);
+}
+function go(path) {
+  location.hash = path;
+}
+async function replaceWith(path) {
+  scrolls.set(position, 0);
+  history.replaceState({ position }, "", `#${path}`);
+  await render(false);
+}
+function back(fallback) {
+  if (position > 0) history.back();
+  else replaceWith(fallback);
+}
+async function handleChange() {
+  if (ignoreNext) {
+    ignoreNext = false;
+    return;
+  }
+  const target = history.state?.position;
+  const isNew = target === void 0;
+  if (current?.guard && !await current.guard()) {
+    ignoreNext = true;
+    history.go(isNew ? -1 : position - target);
+    return;
+  }
+  scrolls.set(position, window.scrollY);
+  position = isNew ? position + 1 : target;
+  if (isNew) history.replaceState({ position }, "");
+  await render(!isNew);
+}
+function match(path) {
+  for (const route of routes) {
+    const names = [];
+    const pattern = route.path.replace(/:(\w+)/g, (_, name) => {
+      names.push(name);
+      return "([^/]+)";
+    });
+    const found = path.match(new RegExp(`^${pattern}$`));
+    if (found) {
+      const params = Object.fromEntries(names.map((name, i) => [name, decodeURIComponent(found[i + 1])]));
+      return { route, params };
+    }
+  }
+  return null;
+}
+async function render(restoreScroll) {
+  const mine = ++token;
+  document.querySelectorAll("dialog[open]").forEach((dialog) => dialog.close());
+  const previous = current;
+  current = null;
+  await previous?.cleanup?.();
+  let view;
+  try {
+    const found = match(location.hash.slice(1) || "/");
+    view = found ? await found.route.view(found.params) : missing();
+  } catch (error) {
+    console.error(error);
+    view = failed();
+  }
+  if (mine !== token) {
+    await view.cleanup?.();
+    return;
+  }
+  current = view;
+  outlet.replaceChildren(view.el);
+  document.title = view.title ? `${view.title}｜昆虫採集管理` : "昆虫採集管理";
+  onChange(view);
+  window.scrollTo(0, restoreScroll ? scrolls.get(position) ?? 0 : 0);
+}
+function missing(message = "この画面は見つかりませんでした。") {
+  return {
+    title: "見つかりません",
+    el: h("div", { class: "page" }, h(
+      "div",
+      { class: "empty" },
+      h("p", {}, message),
+      h("a", { class: "btn", href: "#/insects" }, "ほしい虫リストへ")
+    ))
+  };
+}
+function failed() {
+  return {
+    title: "読み込みエラー",
+    el: h("div", { class: "page" }, h(
+      "div",
+      { class: "empty" },
+      h("p", {}, "データを読み込めませんでした。プライベートブラウズを使っている場合は、通常のウィンドウで開いてください。"),
+      h("button", { class: "btn", type: "button", onclick: () => location.reload() }, "もう一度読み込む")
+    ))
+  };
+}
+
+// insect-app/js/core/ui.js
+var toastTimer;
+function toast(message, action) {
+  const el = document.getElementById("toast");
+  clearTimeout(toastTimer);
+  replace(el, h("span", {}, message), action && h("button", { type: "button", onclick: action.run }, action.label));
+  el.classList.add("is-visible");
+  if (!action) toastTimer = setTimeout(() => el.classList.remove("is-visible"), 2600);
+}
+function pageHeader(title, { fallback } = {}) {
+  return h(
+    "header",
+    { class: "page-header" },
+    fallback && h("button", {
+      class: "icon-btn",
+      type: "button",
+      "aria-label": "戻る",
+      onclick: () => back(fallback)
+    }, icon("back")),
+    h("h1", {}, title)
+  );
+}
+function sheet(title, build) {
+  return new Promise((resolve) => {
+    let result = null;
+    const dialog = h("dialog", { class: "sheet", "aria-label": title });
+    const close = (value) => {
+      result = value;
+      dialog.close();
+    };
+    dialog.append(h("h2", {}, title), build(close));
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      dialog.remove();
+      resolve(result);
+    });
+    document.body.append(dialog);
+    dialog.showModal();
+  });
+}
+async function confirmSheet(title, message, okLabel, { danger = false } = {}) {
+  return Boolean(await sheet(title, (close) => h(
+    "div",
+    {},
+    h("p", {}, message),
+    h(
+      "div",
+      { class: "actions" },
+      h("button", { class: "btn btn-quiet", type: "button", onclick: () => close(false) }, "キャンセル"),
+      h("button", { class: `btn ${danger ? "btn-danger" : "btn-primary"}`, type: "button", onclick: () => close(true) }, okLabel)
+    )
+  )));
+}
+function segmented({ name, label, options, value, onchange }) {
+  return h(
+    "fieldset",
+    { class: "segmented" },
+    h("legend", {}, label),
+    h("div", { class: "segmented-row" }, options.map((option) => h(
+      "label",
+      {},
+      h("input", {
+        type: "radio",
+        name,
+        value: option.id ?? "",
+        checked: option.id === value,
+        onchange: () => onchange?.(option.id)
+      }),
+      h("span", {}, option.label)
+    )))
+  );
+}
+
+// insect-app/js/pwa.js
+var installPrompt = null;
+var redraw = null;
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  redraw?.();
+});
+window.addEventListener("appinstalled", () => {
+  installPrompt = null;
+  redraw?.();
+});
+var isInstalled = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+function installSection(render2) {
+  redraw = () => render2(isInstalled() ? null : h(
+    "section",
+    { class: "panel" },
+    h("h2", {}, "ホーム画面に追加"),
+    installPrompt ? h("button", { class: "btn", type: "button", onclick: async () => {
+      const prompt = installPrompt;
+      installPrompt = null;
+      await prompt.prompt();
+      redraw?.();
+    } }, "ホーム画面に追加する") : h(
+      "ul",
+      { class: "steps" },
+      h("li", {}, h("b", {}, "iPhone："), "Safariの共有ボタンから「ホーム画面に追加」"),
+      h("li", {}, h("b", {}, "Android："), "Chromeのメニューから「ホーム画面に追加」")
+    )
+  ));
+  redraw();
+  return () => {
+    redraw = null;
+  };
+}
+async function registerServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  let updating = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (updating) location.reload();
+  });
+  const offer = (worker) => toast("新しい版があります", {
+    label: "更新する",
+    run: () => {
+      updating = true;
+      worker.postMessage("skip-waiting");
+    }
+  });
+  try {
+    const registration = await navigator.serviceWorker.register("sw.js");
+    if (registration.waiting && navigator.serviceWorker.controller) offer(registration.waiting);
+    registration.addEventListener("updatefound", () => {
+      const worker = registration.installing;
+      worker?.addEventListener("statechange", () => {
+        if (worker.state === "installed" && navigator.serviceWorker.controller) offer(worker);
+      });
+    });
+  } catch (error) {
+    console.error("オフライン機能を準備できませんでした", error);
+  }
+}
+
+// insect-app/js/features/insects/constants.js
+var CATEGORIES = [
+  { id: "longhorn", label: "カミキリムシ" },
+  { id: "stag", label: "クワガタムシ" },
+  { id: "jewel", label: "タマムシ" },
+  { id: "diving", label: "ゲンゴロウ" },
+  { id: "scarab", label: "コガネムシ" },
+  { id: "ground", label: "ゴミムシ" },
+  { id: "moth", label: "ガ" },
+  { id: "other", label: "その他・未分類" }
+];
+var STATUSES = [
+  { id: "uncollected", label: "未採集" },
+  { id: "sighted", label: "目撃済み" },
+  { id: "collected", label: "採集済み" }
+];
+var PRIORITIES = [
+  { id: "high", label: "高" },
+  { id: "medium", label: "中" },
+  { id: "low", label: "低" },
+  { id: null, label: "未設定" }
+];
+var MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+var LISTED_MONTHS = [3, 4, 5, 6, 7, 8, 9, 10];
+var MONTH_FILTERS = [
+  ...LISTED_MONTHS.map((month) => ({ id: month, label: `${month}月` })),
+  { id: "other", label: "その他・未登録" }
+];
+function matchesMonthFilter(insect, filterId) {
+  if (filterId !== "other") return insect.months.includes(filterId);
+  return insect.months.length === 0 || insect.months.some((month) => !LISTED_MONTHS.includes(month));
+}
+var labelOf = (options, id) => options.find((option) => option.id === id)?.label ?? "";
+
+// insect-app/js/features/insects/query.js
+var rank = (options, id) => options.findIndex((option) => option.id === id);
+var byName = (a, b) => a.name.localeCompare(b.name, "ja");
+var byCreated = (a, b) => a.createdAt.localeCompare(b.createdAt);
+var firstMonth = (insect) => insect.months[0] ?? 99;
+var SORTS = [
+  { id: "created", label: "登録順", compare: byCreated },
+  { id: "name", label: "和名順", compare: byName },
+  { id: "month", label: "発生時期が早い順", compare: (a, b) => firstMonth(a) - firstMonth(b) || byCreated(a, b) },
+  { id: "priority", label: "優先度が高い順", compare: (a, b) => rank(PRIORITIES, a.priority) - rank(PRIORITIES, b.priority) || byCreated(a, b) },
+  { id: "status", label: "採集状況順", compare: (a, b) => rank(STATUSES, a.status) - rank(STATUSES, b.status) || byCreated(a, b) },
+  { id: "category", label: "分類順", compare: (a, b) => rank(CATEGORIES, a.category) - rank(CATEGORIES, b.category) || byCreated(a, b) },
+  { id: "updated", label: "更新が新しい順", compare: (a, b) => b.updatedAt.localeCompare(a.updatedAt) }
+];
+function fold(value) {
+  return value.normalize("NFKC").toLowerCase().replace(/[\u3041-\u3096]/g, (char) => String.fromCharCode(char.charCodeAt(0) + 96));
+}
+function searchText(insect) {
+  return fold([
+    insect.name,
+    insect.scientificName,
+    insect.family,
+    insect.genus,
+    insect.hostPlants,
+    insect.habitat,
+    insect.method,
+    insect.memo,
+    ...insect.references.flatMap((ref) => [ref.siteName, ref.url, ref.note])
+  ].join("\n"));
+}
+var emptyFilters = () => ({ category: [], month: [], status: [], priority: [] });
+function queryInsects(insects, { text: text2 = "", filters = emptyFilters(), sort = "created" } = {}) {
+  const words = fold(text2).split(/\s+/).filter(Boolean);
+  const allows = (selected, value) => selected.length === 0 || selected.includes(value);
+  return insects.filter((insect) => {
+    if (!allows(filters.category, insect.category)) return false;
+    if (!allows(filters.status, insect.status)) return false;
+    if (!allows(filters.priority, insect.priority)) return false;
+    if (filters.month.length && !filters.month.some((id) => matchesMonthFilter(insect, id))) return false;
+    if (!words.length) return true;
+    const target = searchText(insect);
+    return words.every((word) => target.includes(word));
+  }).sort(SORTS.find((option) => option.id === sort).compare);
+}
+function insectsInMonth(insects, month) {
+  return insects.filter((insect) => insect.months.includes(month)).sort(SORTS.find((option) => option.id === "priority").compare);
+}
+
+// insect-app/js/features/insects/model.js
+function newId() {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return [...bytes].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+var text = (value) => typeof value === "string" ? value.trim() : "";
+var oneOf = (options, value, fallback) => options.some((o) => o.id === value) ? value : fallback;
+function normalizeInsect(raw) {
+  const now = (/* @__PURE__ */ new Date()).toISOString();
+  return {
+    ...raw,
+    id: text(raw.id) || newId(),
+    name: text(raw.name),
+    isGroup: raw.isGroup === true,
+    // 複数種を含む分類群・管理名
+    category: oneOf(CATEGORIES, raw.category, "other"),
+    scientificName: text(raw.scientificName),
+    family: text(raw.family),
+    genus: text(raw.genus),
+    months: [...new Set(Array.isArray(raw.months) ? raw.months : [])].filter((month) => Number.isInteger(month) && month >= 1 && month <= 12).sort((a, b) => a - b),
+    priority: oneOf(PRIORITIES, raw.priority, null),
+    status: oneOf(STATUSES, raw.status, "uncollected"),
+    hostPlants: text(raw.hostPlants),
+    habitat: text(raw.habitat),
+    method: text(raw.method),
+    references: (Array.isArray(raw.references) ? raw.references : []).filter((ref) => ref && typeof ref === "object" && text(ref.url)).map((ref) => ({
+      ...ref,
+      id: text(ref.id) || newId(),
+      url: text(ref.url),
+      siteName: text(ref.siteName),
+      note: text(ref.note)
+    })),
+    memo: typeof raw.memo === "string" ? raw.memo : "",
+    createdAt: text(raw.createdAt) || now,
+    updatedAt: text(raw.updatedAt) || now
+  };
+}
+function normalizeUrl(input) {
+  const value = text(input);
+  if (!value || /\s/.test(value)) return null;
+  const hasOtherScheme = /^[a-z][a-z0-9+.-]*:(?!\d)/i.test(value) && !/^https?:\/\//i.test(value);
+  if (hasOtherScheme) return null;
+  const full = /^https?:\/\//i.test(value) ? value : `https://${value}`;
+  try {
+    return new URL(full).hostname.includes(".") ? full : null;
+  } catch {
+    return null;
+  }
+}
+function formatMonths(months) {
+  if (months.length === 0) return "未登録";
+  if (months.length === 12) return "通年";
+  const runs = [];
+  for (const month of months) {
+    const last = runs.at(-1);
+    if (last && last[1] === month - 1) last[1] = month;
+    else runs.push([month, month]);
+  }
+  if (runs.length > 1 && runs[0][0] === 1 && runs.at(-1)[1] === 12) {
+    const tail = runs.pop();
+    runs[0][0] = tail[0];
+    runs.push(runs.shift());
+  }
+  return runs.map(([from, to]) => from === to ? `${from}月` : `${from}〜${to}月`).join("・");
+}
+
+// insect-app/js/features/insects/seed.js
+var INITIAL = [
+  ["トゲフタオタマムシ", "jewel"],
+  ["エゾゲンゴロウモドキモドキ", "diving"],
+  ["オオイチモンジシマゲンゴロウ", "diving"],
+  ["メススジゲンゴロウ", "diving"],
+  ["オオチャイロハナムグリ", "scarab"],
+  ["ヒメオオクワガタ", "stag"],
+  ["ツジウス等ヒゲナガコバネカミキリ系", "longhorn", true],
+  ["ヒラヤマコブハナカミキリ", "longhorn"],
+  ["イッシキキモンカミキリ", "longhorn"],
+  ["ヘリウスハナカミキリ", "longhorn"],
+  ["ミヤマツヤハダクワガタ", "stag"],
+  ["ルリクワガタ", "stag"],
+  ["春の三大蛾", "moth", true],
+  ["セアカオサムシ", "ground"],
+  ["オオヒョウタンゴミムシ", "ground"]
+];
+function seedInsects() {
+  const base = Date.now();
+  return INITIAL.map(([name, category, isGroup = false], i) => {
+    const at = new Date(base + i).toISOString();
+    return normalizeInsect({
+      id: `initial-${String(i + 1).padStart(2, "0")}`,
+      name,
+      category,
+      isGroup,
+      createdAt: at,
+      updatedAt: at
+    });
+  });
+}
+
+// insect-app/js/core/db.js
+var DB_NAME = "insect-notebook";
+var MIGRATIONS = [
+  (db) => {
+    const insects = db.createObjectStore("insects", { keyPath: "id" });
+    db.createObjectStore("meta", { keyPath: "key" });
+    for (const insect of seedInsects()) insects.add(insect);
+  }
+];
+var opening = null;
+function open() {
+  if (opening) return opening;
+  opening = new Promise((resolve, reject) => {
+    const request = indexedDB.open(DB_NAME, MIGRATIONS.length);
+    request.onupgradeneeded = (event) => {
+      for (let v = event.oldVersion; v < MIGRATIONS.length; v += 1) {
+        MIGRATIONS[v](request.result, request.transaction);
+      }
+    };
+    request.onsuccess = () => {
+      const db = request.result;
+      db.onversionchange = () => {
+        db.close();
+        opening = null;
+      };
+      db.onclose = () => {
+        opening = null;
+      };
+      resolve(db);
+    };
+    request.onerror = () => {
+      opening = null;
+      reject(request.error);
+    };
+  });
+  return opening;
+}
+async function transact(storeName, mode, work) {
+  const db = await open();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, mode);
+    let result;
+    tx.oncomplete = () => resolve(result);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error("保存が中断されました"));
+    work(tx.objectStore(storeName), (value) => {
+      result = value;
+    });
+  });
+}
+function readAll(storeName) {
+  return transact(storeName, "readonly", (store, done) => {
+    const request = store.getAll();
+    request.onsuccess = () => done(request.result);
+  });
+}
+function readOne(storeName, key) {
+  return transact(storeName, "readonly", (store, done) => {
+    const request = store.get(key);
+    request.onsuccess = () => done(request.result ?? null);
+  });
+}
+async function getMeta(key) {
+  return (await readOne("meta", key))?.value ?? null;
+}
+function setMeta(key, value) {
+  return transact("meta", "readwrite", (store) => {
+    store.put({ key, value });
+  });
+}
+
+// insect-app/js/features/insects/repository.js
+var STORE = "insects";
+var listInsects = () => readAll(STORE);
+var getInsect = (id) => readOne(STORE, id);
+async function createInsect(fields) {
+  const insect = normalizeInsect(fields);
+  await transact(STORE, "readwrite", (store) => {
+    store.add(insect);
+  });
+  requestPersistence();
+  return insect;
+}
+async function updateInsect(id, patch) {
+  const updated = await transact(STORE, "readwrite", (store, done) => {
+    const request = store.get(id);
+    request.onsuccess = () => {
+      if (!request.result) {
+        done(null);
+        return;
+      }
+      const next = normalizeInsect({
+        ...request.result,
+        ...patch,
+        id,
+        updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+      });
+      store.put(next);
+      done(next);
+    };
+  });
+  requestPersistence();
+  return updated;
+}
+function deleteInsect(id) {
+  return transact(STORE, "readwrite", (store) => {
+    store.delete(id);
+  });
+}
+function saveInsects(insects, { replace: replace2 = false } = {}) {
+  return transact(STORE, "readwrite", (store) => {
+    if (replace2) store.clear();
+    for (const insect of insects) store.put(insect);
+  });
+}
+var asked = false;
+function requestPersistence() {
+  if (asked) return;
+  asked = true;
+  navigator.storage?.persist?.().catch(() => {
+  });
+}
+
+// insect-app/js/features/insects/components.js
+function monthBar(months) {
+  const now = (/* @__PURE__ */ new Date()).getMonth() + 1;
+  return h("div", { class: "month-bar", "aria-hidden": "true" }, MONTHS.map((month) => h("i", {
+    class: [months.includes(month) && "on", month === now && "now"].filter(Boolean).join(" ")
+  })));
+}
+function insectCard(insect) {
+  return h(
+    "a",
+    { class: "card", href: `#/insects/${encodeURIComponent(insect.id)}` },
+    h(
+      "div",
+      { class: "card-head" },
+      h("h3", {}, insect.name),
+      h("span", { class: `status status-${insect.status}` }, labelOf(STATUSES, insect.status))
+    ),
+    h(
+      "p",
+      { class: "card-sub" },
+      labelOf(CATEGORIES, insect.category),
+      insect.isGroup && h("span", { class: "tag" }, "分類群")
+    ),
+    monthBar(insect.months),
+    h(
+      "dl",
+      { class: "card-facts" },
+      h(
+        "div",
+        {},
+        h("dt", {}, "発生時期"),
+        h("dd", { class: insect.months.length ? "" : "is-blank" }, formatMonths(insect.months))
+      ),
+      h(
+        "div",
+        {},
+        h("dt", {}, "優先度"),
+        h("dd", { class: insect.priority ? `priority-${insect.priority}` : "is-blank" }, labelOf(PRIORITIES, insect.priority))
+      )
+    )
+  );
+}
+var cardList = (insects) => h("div", { class: "cards" }, insects.map(insectCard));
+
+// insect-app/js/features/insects/list-view.js
+var FACETS = [
+  { key: "category", label: "分類", options: CATEGORIES },
+  { key: "month", label: "発生時期", options: MONTH_FILTERS },
+  { key: "status", label: "採集状況", options: STATUSES },
+  { key: "priority", label: "優先度", options: PRIORITIES }
+];
+var state = { text: "", filters: emptyFilters(), sort: "created" };
+function presetFilters(filters) {
+  state.text = "";
+  state.filters = { ...emptyFilters(), ...filters };
+}
+async function listView() {
+  const insects = await listInsects();
+  const results = h("div");
+  const count = h("p", { class: "count", role: "status" });
+  const active = h("div", { class: "active-filters" });
+  const filterButton = h("button", { class: "btn btn-quiet", type: "button", onclick: openFilters });
+  const search = h("input", {
+    type: "search",
+    placeholder: "和名・メモなどで検索",
+    "aria-label": "昆虫を検索",
+    value: state.text,
+    oninput: (event) => {
+      state.text = event.target.value;
+      draw();
+    }
+  });
+  const sort = h(
+    "select",
+    { "aria-label": "並び替え", onchange: (event) => {
+      state.sort = event.target.value;
+      draw();
+    } },
+    SORTS.map((option) => h("option", { value: option.id }, option.label))
+  );
+  sort.value = state.sort;
+  const toggle = (key, id) => {
+    const selected = state.filters[key];
+    state.filters[key] = selected.includes(id) ? selected.filter((x) => x !== id) : [...selected, id];
+    draw();
+  };
+  const reset = () => {
+    state.filters = emptyFilters();
+    state.text = "";
+    search.value = "";
+    draw();
+  };
+  function draw() {
+    const found = queryInsects(insects, state);
+    const chosen = FACETS.flatMap((facet) => state.filters[facet.key].map((id) => ({ facet, id })));
+    count.textContent = found.length === insects.length ? `${insects.length}件` : `${insects.length}件中 ${found.length}件`;
+    replace(filterButton, icon("filter"), chosen.length ? `絞り込み（${chosen.length}）` : "絞り込み");
+    replace(active, chosen.map(({ facet, id }) => {
+      const name = facet.key === "priority" ? `優先度：${labelOf(facet.options, id)}` : labelOf(facet.options, id);
+      return h("button", { class: "chip is-on", type: "button", "aria-label": `${name}の絞り込みを外す`, onclick: () => toggle(facet.key, id) }, `${name} ×`);
+    }));
+    if (found.length) replace(results, cardList(found));
+    else if (insects.length) {
+      replace(results, h(
+        "div",
+        { class: "empty" },
+        h("p", {}, "条件に合う昆虫がいません。"),
+        h("button", { class: "btn", type: "button", onclick: reset }, "条件をすべて外す")
+      ));
+    } else {
+      replace(results, h(
+        "div",
+        { class: "empty" },
+        h("p", {}, "まだ昆虫が登録されていません。"),
+        h("a", { class: "btn", href: "#/insects/new" }, "昆虫を登録する")
+      ));
+    }
+  }
+  function openFilters() {
+    sheet("絞り込み", (close) => {
+      const show = h("button", { class: "btn btn-primary", type: "button", onclick: () => close() });
+      const refresh = () => {
+        show.textContent = `${queryInsects(insects, state).length}件を表示`;
+      };
+      const groups = h("div", { class: "sheet-scroll" });
+      const drawGroups = () => replace(groups, FACETS.map((facet) => h(
+        "fieldset",
+        { class: "chips" },
+        h("legend", {}, facet.label),
+        facet.options.map((option) => h(
+          "label",
+          { class: "chip-check" },
+          h("input", {
+            type: "checkbox",
+            checked: state.filters[facet.key].includes(option.id),
+            onchange: () => {
+              toggle(facet.key, option.id);
+              refresh();
+            }
+          }),
+          h("span", {}, option.label)
+        ))
+      )));
+      drawGroups();
+      refresh();
+      return h("div", {}, groups, h(
+        "div",
+        { class: "actions" },
+        h("button", { class: "btn btn-quiet", type: "button", onclick: () => {
+          state.filters = emptyFilters();
+          draw();
+          drawGroups();
+          refresh();
+        } }, "すべて外す"),
+        show
+      ));
+    });
+  }
+  draw();
+  return {
+    title: "ほしい虫リスト",
+    tab: "insects",
+    el: h(
+      "div",
+      { class: "page has-fab" },
+      pageHeader("ほしい虫リスト"),
+      h("div", { class: "toolbar" }, search, h("div", { class: "toolbar-row" }, filterButton, sort)),
+      active,
+      count,
+      results,
+      h("a", { class: "fab", href: "#/insects/new" }, icon("plus"), "登録")
+    )
+  };
+}
+
+// insect-app/js/features/insects/references.js
+function hostOf(url) {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return url;
+  }
+}
+function referencesEditor(initial, onchange) {
+  let items = [...initial];
+  const list = h("div", { class: "refs" });
+  async function commit(next) {
+    await onchange(next);
+    items = next;
+    draw();
+  }
+  async function edit(ref) {
+    const saved = await editSheet(ref);
+    if (!saved) return;
+    await commit(ref ? items.map((item) => item.id === ref.id ? { ...item, ...saved } : item) : [...items, { id: newId(), ...saved }]);
+  }
+  async function remove(ref) {
+    const name = ref.siteName || hostOf(ref.url);
+    if (await confirmSheet("参考情報を削除", `「${name}」を削除します。`, "削除する", { danger: true })) {
+      await commit(items.filter((item) => item.id !== ref.id));
+    }
+  }
+  function draw() {
+    replace(
+      list,
+      items.length === 0 && h("p", { class: "is-blank" }, "まだ登録されていません。"),
+      items.map((ref) => {
+        const href = normalizeUrl(ref.url);
+        const label = [
+          h(
+            "span",
+            { class: "ref-text" },
+            h("strong", {}, ref.siteName || hostOf(ref.url)),
+            h("span", { class: "ref-url" }, ref.url)
+          )
+        ];
+        return h(
+          "article",
+          { class: "ref" },
+          href ? h("a", { class: "ref-link", href, target: "_blank", rel: "noopener noreferrer" }, label, icon("open")) : h("div", { class: "ref-link" }, label),
+          ref.note && h("p", { class: "ref-note" }, ref.note),
+          h(
+            "div",
+            { class: "ref-actions" },
+            h("button", { class: "text-btn", type: "button", onclick: () => edit(ref) }, "編集"),
+            h("button", { class: "text-btn is-danger", type: "button", onclick: () => remove(ref) }, "削除")
+          )
+        );
+      })
+    );
+  }
+  draw();
+  return h(
+    "div",
+    {},
+    list,
+    h("button", { class: "btn btn-add", type: "button", onclick: () => edit(null) }, icon("plus"), "参考URLを追加")
+  );
+}
+function editSheet(ref) {
+  return sheet(ref ? "参考情報を編集" : "参考URLを追加", (close) => {
+    const url = h("input", { type: "text", inputmode: "url", autocapitalize: "off", autocomplete: "off", spellcheck: "false", placeholder: "https://", value: ref?.url ?? "", "aria-describedby": "ref-error" });
+    const siteName = h("input", { type: "text", placeholder: "例：個人採集ブログ", value: ref?.siteName ?? "" });
+    const note = h("textarea", { rows: 4, placeholder: "例：茨城県での採集記録。発生時期の参考になる。", value: ref?.note ?? "" });
+    const error = h("p", { class: "error", id: "ref-error", role: "alert" });
+    return h(
+      "form",
+      {
+        novalidate: true,
+        onsubmit: (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          const normalized = normalizeUrl(url.value);
+          if (!normalized) {
+            error.textContent = url.value.trim() ? "URLの形式を確認してください（例：https://example.com）。" : "URLを入力してください。";
+            url.setAttribute("aria-invalid", "true");
+            url.focus();
+            return;
+          }
+          close({ url: normalized, siteName: siteName.value.trim(), note: note.value.trim() });
+        }
+      },
+      h("label", { class: "field" }, h("span", {}, "URL"), url),
+      error,
+      h("label", { class: "field" }, h("span", {}, "サイト名"), siteName),
+      h("label", { class: "field" }, h("span", {}, "参考になる情報のメモ"), note),
+      h(
+        "div",
+        { class: "actions" },
+        h("button", { class: "btn btn-quiet", type: "button", onclick: () => close(null) }, "キャンセル"),
+        h("button", { class: "btn btn-primary", type: "submit" }, ref ? "保存する" : "追加する")
+      )
+    );
+  });
+}
+
+// insect-app/js/features/insects/detail-view.js
+var row = (label, value) => h(
+  "div",
+  {},
+  h("dt", {}, label),
+  h("dd", { class: value ? "" : "is-blank" }, value || "未登録")
+);
+var section = (title, ...children) => h("section", { class: "panel" }, h("h2", {}, title), children);
+async function detailView({ id }) {
+  const insect = await getInsect(id);
+  if (!insect) return missing("この昆虫は見つかりませんでした。削除された可能性があります。");
+  const save = async (patch) => {
+    if (!await updateInsect(id, patch)) throw new Error("保存先の昆虫が見つかりません");
+    toast("保存しました");
+  };
+  const memo = memoEditor(insect.memo, (value) => updateInsect(id, { memo: value }));
+  async function remove() {
+    const ok = await confirmSheet("昆虫を削除", `「${insect.name}」を、参考URLとメモも含めて削除します。元には戻せません。`, "削除する", { danger: true });
+    if (!ok) return;
+    memo.discard();
+    await deleteInsect(id);
+    toast(`「${insect.name}」を削除しました`);
+    back("/insects");
+  }
+  return {
+    title: insect.name,
+    tab: "insects",
+    cleanup: memo.flush,
+    el: h(
+      "div",
+      { class: "page has-bar" },
+      pageHeader(insect.name, { fallback: "/insects" }),
+      h(
+        "p",
+        { class: "lead" },
+        labelOf(CATEGORIES, insect.category),
+        insect.isGroup && h("span", { class: "tag" }, "複数種を含む分類群・管理名")
+      ),
+      h(
+        "section",
+        { class: "panel" },
+        segmented({ name: "status", label: "採集状況", options: STATUSES, value: insect.status, onchange: (status) => save({ status }) }),
+        segmented({ name: "priority", label: "採集優先度", options: PRIORITIES, value: insect.priority, onchange: (priority) => save({ priority }) })
+      ),
+      section("参考URL", referencesEditor(insect.references, (references) => save({ references }))),
+      section("メモ", memo.el),
+      section(
+        "発生時期",
+        h("p", { class: insect.months.length ? "months-text" : "is-blank" }, formatMonths(insect.months)),
+        h("div", { class: "month-grid", "aria-hidden": "true" }, MONTHS.map((month) => h("span", { class: insect.months.includes(month) ? "on" : "" }, `${month}月`)))
+      ),
+      section("生息・採集", h(
+        "dl",
+        { class: "facts" },
+        row("生息環境", insect.habitat),
+        row("寄主植物", insect.hostPlants),
+        row("採集方法", insect.method)
+      )),
+      section("基本情報", h(
+        "dl",
+        { class: "facts" },
+        row("和名", insect.name),
+        row("学名", insect.scientificName),
+        row("科", insect.family),
+        row("属", insect.genus)
+      )),
+      h("button", { class: "btn btn-delete", type: "button", onclick: remove }, "この昆虫を削除"),
+      h(
+        "div",
+        { class: "bottom-bar above-nav" },
+        h("a", { class: "btn btn-primary", href: `#/insects/${encodeURIComponent(id)}/edit` }, "基本情報・発生時期などを編集")
+      )
+    )
+  };
+}
+function memoEditor(initial, persist) {
+  let saved = initial;
+  let pending = Promise.resolve();
+  let timer;
+  const status = h("p", { class: "hint", role: "status" }, "入力すると自動で保存されます。");
+  const area = h("textarea", {
+    rows: 6,
+    "aria-label": "メモ",
+    placeholder: "採集地の情報、見つけ方、気づいたことなど",
+    value: initial,
+    oninput: () => {
+      status.textContent = "入力中…";
+      clearTimeout(timer);
+      timer = setTimeout(flush, 600);
+    },
+    onblur: () => flush()
+  });
+  function flush() {
+    pending = pending.then(saveNow);
+    return pending;
+  }
+  async function saveNow() {
+    clearTimeout(timer);
+    const value = area.value;
+    if (value === saved) return;
+    const before = saved;
+    saved = value;
+    try {
+      await persist(value);
+      if (area.value === value) status.textContent = "保存しました";
+    } catch (error) {
+      saved = before;
+      status.textContent = "保存できませんでした。もう一度入力してください。";
+      console.error(error);
+    }
+  }
+  const onHide = () => {
+    if (document.visibilityState === "hidden") flush();
+  };
+  document.addEventListener("visibilitychange", onHide);
+  const stop = () => document.removeEventListener("visibilitychange", onHide);
+  return {
+    el: h("div", {}, area, status),
+    flush: () => {
+      stop();
+      return flush();
+    },
+    discard: () => {
+      stop();
+      clearTimeout(timer);
+      saved = area.value;
+    }
+  };
+}
+
+// insect-app/js/features/insects/form-view.js
+async function formView({ id }) {
+  const existing = id ? await getInsect(id) : null;
+  if (id && !existing) return missing("この昆虫は見つかりませんでした。削除された可能性があります。");
+  const draft = existing ?? normalizeInsect({});
+  let { references, status, priority } = draft;
+  let dirty = false;
+  let saving = false;
+  const touch = () => {
+    dirty = true;
+  };
+  const input = (key, attrs = {}) => h("input", { type: "text", autocomplete: "off", value: draft[key], ...attrs });
+  const area = (key, attrs = {}) => h("textarea", { rows: 3, value: draft[key], ...attrs });
+  const field = (label, control) => h("label", { class: "field" }, h("span", {}, label), control);
+  const error = h("p", { class: "error", role: "alert", id: "name-error" });
+  const controls = {
+    name: input("name", {
+      "aria-required": "true",
+      "aria-describedby": "name-error",
+      oninput: (event) => {
+        error.textContent = "";
+        event.target.removeAttribute("aria-invalid");
+      }
+    }),
+    scientificName: input("scientificName", { autocapitalize: "off", spellcheck: "false" }),
+    family: input("family"),
+    genus: input("genus"),
+    habitat: area("habitat"),
+    hostPlants: area("hostPlants"),
+    method: area("method"),
+    memo: area("memo", { rows: 6, "aria-label": "メモ" })
+  };
+  const category = h("select", {}, CATEGORIES.map((option) => h("option", { value: option.id }, option.label)));
+  category.value = draft.category;
+  const isGroup = h("input", { type: "checkbox", checked: draft.isGroup });
+  const months = MONTHS.map((month) => h("input", { type: "checkbox", value: String(month), checked: draft.months.includes(month) }));
+  async function submit(event) {
+    event.preventDefault();
+    if (saving) return;
+    if (!controls.name.value.trim()) {
+      error.textContent = "和名を入力してください。";
+      controls.name.setAttribute("aria-invalid", "true");
+      controls.name.focus();
+      controls.name.scrollIntoView({ block: "center" });
+      return;
+    }
+    const fields = {
+      ...Object.fromEntries(Object.entries(controls).map(([key, control]) => [key, control.value])),
+      category: category.value,
+      isGroup: isGroup.checked,
+      months: months.filter((box) => box.checked).map((box) => Number(box.value)),
+      status,
+      priority,
+      references
+    };
+    saving = true;
+    try {
+      if (existing) {
+        if (!await updateInsect(id, fields)) throw new Error("保存先の昆虫が見つかりません");
+        dirty = false;
+        back(`/insects/${encodeURIComponent(id)}`);
+      } else {
+        const created = await createInsect(fields);
+        dirty = false;
+        await replaceWith(`/insects/${encodeURIComponent(created.id)}`);
+      }
+      toast(existing ? "変更を保存しました" : `「${fields.name.trim()}」を登録しました`);
+    } finally {
+      saving = false;
+    }
+  }
+  const fallback = existing ? `/insects/${encodeURIComponent(id)}` : "/insects";
+  return {
+    title: existing ? `${existing.name}を編集` : "昆虫を登録",
+    tab: "insects",
+    hideNav: true,
+    guard: () => !dirty || confirmSheet("入力内容を破棄しますか？", "保存していない変更があります。", "破棄する", { danger: true }),
+    el: h(
+      "form",
+      { class: "page has-bar", novalidate: true, onsubmit: submit, oninput: touch, onchange: touch },
+      pageHeader(existing ? "昆虫を編集" : "昆虫を登録", { fallback }),
+      h(
+        "section",
+        { class: "panel" },
+        h("h2", {}, "基本情報"),
+        field("和名（必須）", controls.name),
+        error,
+        h("label", { class: "check" }, isGroup, h("span", {}, "複数種を含む分類群・管理名")),
+        field("分類", category),
+        field("学名", controls.scientificName),
+        h("div", { class: "two" }, field("科", controls.family), field("属", controls.genus))
+      ),
+      h(
+        "section",
+        { class: "panel" },
+        h(
+          "fieldset",
+          { class: "month-picker" },
+          h("legend", {}, "発生時期"),
+          h("div", {}, months.map((box, i) => h("label", { class: "chip-check" }, box, h("span", {}, `${MONTHS[i]}月`))))
+        )
+      ),
+      h(
+        "section",
+        { class: "panel" },
+        segmented({ name: "status", label: "採集状況", options: STATUSES, value: status, onchange: (value) => {
+          status = value;
+        } }),
+        segmented({ name: "priority", label: "採集優先度", options: PRIORITIES, value: priority, onchange: (value) => {
+          priority = value;
+        } })
+      ),
+      h(
+        "section",
+        { class: "panel" },
+        h("h2", {}, "生息・採集"),
+        field("生息環境", controls.habitat),
+        field("寄主植物", controls.hostPlants),
+        field("採集方法", controls.method)
+      ),
+      h(
+        "section",
+        { class: "panel" },
+        h("h2", {}, "参考URL"),
+        referencesEditor(references, (next) => {
+          references = next;
+          touch();
+        })
+      ),
+      h("section", { class: "panel" }, h("h2", {}, "メモ"), h("label", { class: "field" }, controls.memo)),
+      h("div", { class: "bottom-bar" }, h(
+        "div",
+        { class: "actions" },
+        h("button", { class: "btn btn-quiet", type: "button", onclick: () => back(fallback) }, "キャンセル"),
+        h("button", { class: "btn btn-primary", type: "submit" }, existing ? "変更を保存" : "登録する")
+      ))
+    )
+  };
+}
+
+// insect-app/js/features/insects/index.js
+var insectRoutes = [
+  { path: "/insects", view: listView },
+  { path: "/insects/new", view: formView },
+  { path: "/insects/:id/edit", view: formView },
+  { path: "/insects/:id", view: detailView }
+];
+
+// insect-app/js/features/home/view.js
+async function homeView() {
+  const insects = await listInsects();
+  const month = (/* @__PURE__ */ new Date()).getMonth() + 1;
+  const candidates = insectsInMonth(insects, month);
+  const unregistered = insects.filter((insect) => insect.months.length === 0).length;
+  const openList = (filters) => {
+    presetFilters(filters);
+    go("/insects");
+  };
+  return {
+    tab: "home",
+    el: h(
+      "div",
+      { class: "page" },
+      h(
+        "header",
+        { class: "hero" },
+        h("h1", {}, "今月の採集候補"),
+        h("p", {}, h("b", {}, `${month}月`), h("span", {}, `${candidates.length}件`))
+      ),
+      candidates.length ? cardList(candidates) : h(
+        "div",
+        { class: "empty" },
+        h("p", {}, `発生時期に${month}月を含む昆虫は登録されていません。`)
+      ),
+      unregistered > 0 && h(
+        "button",
+        { class: "notice", type: "button", onclick: () => openList({ month: ["other"] }) },
+        h("span", {}, `発生時期が未登録の昆虫が${unregistered}件あります。登録すると採集候補に表示されます。`),
+        h("b", {}, "一覧を見る")
+      ),
+      h(
+        "section",
+        {},
+        h("h2", { class: "section-title" }, "月別採集カレンダー"),
+        h("div", { class: "calendar" }, MONTHS.map((m) => {
+          const count = insectsInMonth(insects, m).length;
+          return h(
+            "a",
+            { href: `#/calendar/${m}`, class: [count && "has", m === month && "now"].filter(Boolean).join(" ") },
+            h("b", {}, `${m}月`),
+            h("span", {}, `${count}件`)
+          );
+        }))
+      ),
+      h(
+        "section",
+        {},
+        h("h2", { class: "section-title" }, "採集の進み具合"),
+        h("div", { class: "progress" }, STATUSES.map((status) => h("button", {
+          type: "button",
+          class: `progress-${status.id}`,
+          onclick: () => openList({ status: [status.id] })
+        }, h("b", {}, String(insects.filter((insect) => insect.status === status.id).length)), h("span", {}, status.label))))
+      )
+    )
+  };
+}
+
+// insect-app/js/features/calendar/view.js
+async function calendarView({ month: raw }) {
+  const month = Number(raw);
+  if (!MONTHS.includes(month)) return missing();
+  const insects = await listInsects();
+  const found = insectsInMonth(insects, month);
+  return {
+    title: `${month}月の採集候補`,
+    tab: "home",
+    el: h(
+      "div",
+      { class: "page" },
+      pageHeader("月別採集カレンダー", { fallback: "/" }),
+      h("div", { class: "calendar calendar-small", role: "group", "aria-label": "月を選ぶ" }, MONTHS.map((m) => h("button", {
+        type: "button",
+        "aria-pressed": String(m === month),
+        class: insectsInMonth(insects, m).length ? "has" : "",
+        onclick: () => replaceWith(`/calendar/${m}`)
+      }, `${m}月`))),
+      h("h2", { class: "section-title", role: "status" }, `${month}月の採集候補　${found.length}件`),
+      found.length ? cardList(found) : h(
+        "div",
+        { class: "empty" },
+        h("p", {}, `発生時期に${month}月を含む昆虫は登録されていません。`)
+      )
+    )
+  };
+}
+
+// insect-app/js/features/data/backup.js
+var APP = "insect-notebook";
+var FORMAT_VERSION = 1;
+var SECTIONS = [
+  { key: "insects", label: "昆虫", list: listInsects, save: saveInsects, normalize: normalizeInsect, isValid: (item) => typeof item.name === "string" && item.name.trim() !== "" }
+];
+async function buildBackup() {
+  const data = {};
+  for (const section2 of SECTIONS) data[section2.key] = await section2.list();
+  const now = /* @__PURE__ */ new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+  const json = JSON.stringify({ app: APP, formatVersion: FORMAT_VERSION, exportedAt: now.toISOString(), data }, null, 2);
+  return new File([json], `insects-${stamp}.json`, { type: "application/json" });
+}
+function parseBackup(text2) {
+  let parsed;
+  try {
+    parsed = JSON.parse(text2.replace(/^\uFEFF/, ""));
+  } catch {
+    throw new Error("JSONとして読み取れませんでした。ファイルが壊れているか、別の形式です。");
+  }
+  if (parsed?.app !== APP || !parsed.data || typeof parsed.data !== "object") {
+    throw new Error("このアプリから書き出したファイルではありません。");
+  }
+  if (!(parsed.formatVersion <= FORMAT_VERSION)) {
+    throw new Error("新しい版のアプリで書き出されたファイルです。アプリを更新してから読み込んでください。");
+  }
+  const sections = SECTIONS.filter((section2) => Array.isArray(parsed.data[section2.key])).map((section2) => {
+    const source = parsed.data[section2.key];
+    const items = source.filter((item) => item && typeof item === "object" && section2.isValid(item)).map(section2.normalize);
+    return { section: section2, items, skipped: source.length - items.length };
+  });
+  if (!sections.some(({ items }) => items.length)) throw new Error("読み込める昆虫データが入っていません。");
+  return sections;
+}
+async function restoreBackup(sections, options) {
+  for (const { section: section2, items } of sections) await section2.save(items, options);
+}
+
+// insect-app/js/features/data/view.js
+var formatDate = (iso) => new Date(iso).toLocaleString("ja-JP", { dateStyle: "medium", timeStyle: "short" });
+async function dataView() {
+  const [insects, lastExport] = await Promise.all([listInsects(), getMeta("lastExportAt")]);
+  const total = h("dd", {}, `${insects.length}件`);
+  const last = h("dd", {}, lastExport ? formatDate(lastExport) : "まだありません");
+  const error = h("p", { class: "error", role: "alert" });
+  const picker = h("input", { type: "file", accept: ".json,application/json", hidden: true, onchange: importFile });
+  async function recordExport() {
+    const now = (/* @__PURE__ */ new Date()).toISOString();
+    await setMeta("lastExportAt", now);
+    last.textContent = formatDate(now);
+  }
+  async function download() {
+    const file = await buildBackup();
+    const url = URL.createObjectURL(file);
+    const link = h("a", { href: url, download: file.name });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 6e4);
+    await recordExport();
+    toast("JSONを書き出しました");
+  }
+  async function share() {
+    try {
+      await navigator.share({ files: [await buildBackup()] });
+      await recordExport();
+    } catch (reason) {
+      if (reason.name !== "AbortError") toast("共有できませんでした。「JSONを書き出す」を使ってください。");
+    }
+  }
+  async function importFile() {
+    const [file] = picker.files;
+    if (!file) return;
+    error.textContent = "";
+    try {
+      const sections = parseBackup(await file.text());
+      const count = sections.reduce((sum, { items }) => sum + items.length, 0);
+      const skipped = sections.reduce((sum, item) => sum + item.skipped, 0);
+      const mode = await sheet("データの読み込み", (close) => h(
+        "div",
+        {},
+        h("p", {}, `${count}件の昆虫が見つかりました。`, skipped > 0 && `和名のない${skipped}件は読み込みません。`),
+        h(
+          "button",
+          { class: "choice", type: "button", onclick: () => close("merge") },
+          h("b", {}, "今のデータに追加する"),
+          h("span", {}, "同じ昆虫がある場合は、ファイルの内容で上書きします。")
+        ),
+        h(
+          "button",
+          { class: "choice", type: "button", onclick: () => close("replace") },
+          h("b", {}, "すべて入れ替える"),
+          h("span", {}, "今のデータを消して、ファイルの内容だけにします。")
+        ),
+        h("button", { class: "btn btn-quiet", type: "button", onclick: () => close(null) }, "キャンセル")
+      ));
+      if (!mode) return;
+      if (mode === "replace" && !await confirmSheet("すべて入れ替えますか？", `今登録されているデータをすべて消し、ファイルの${count}件に入れ替えます。元には戻せません。`, "入れ替える", { danger: true })) return;
+      await restoreBackup(sections, { replace: mode === "replace" });
+      total.textContent = `${(await listInsects()).length}件`;
+      toast(`${count}件を読み込みました`);
+    } catch (reason) {
+      console.error(reason);
+      error.textContent = reason.message || "読み込めませんでした。";
+    } finally {
+      picker.value = "";
+    }
+  }
+  const canShare = (() => {
+    try {
+      return Boolean(navigator.canShare?.({ files: [new File(["{}"], "a.json", { type: "application/json" })] }));
+    } catch {
+      return false;
+    }
+  })();
+  const install = h("div");
+  const stopInstall = installSection((content) => replace(install, content));
+  return {
+    title: "データ管理",
+    tab: "data",
+    cleanup: stopInstall,
+    el: h(
+      "div",
+      { class: "page" },
+      pageHeader("データ管理"),
+      h("section", { class: "panel" }, h(
+        "dl",
+        { class: "facts" },
+        h("div", {}, h("dt", {}, "登録数"), total),
+        h("div", {}, h("dt", {}, "最後の書き出し"), last)
+      )),
+      h(
+        "section",
+        { class: "panel" },
+        h("h2", {}, "書き出し（エクスポート）"),
+        h("p", {}, "データはこの端末のブラウザ内だけに保存されています。機種変更や故障に備えて、ときどき書き出してください。"),
+        h(
+          "div",
+          { class: "stack" },
+          h("button", { class: "btn btn-primary", type: "button", onclick: download }, "JSONを書き出す"),
+          canShare && h("button", { class: "btn", type: "button", onclick: share }, "共有メニューから保存")
+        )
+      ),
+      h(
+        "section",
+        { class: "panel" },
+        h("h2", {}, "読み込み（インポート）"),
+        h("p", {}, "書き出したJSONを選びます。追加するか入れ替えるかは、次の画面で選べます。"),
+        h("button", { class: "btn", type: "button", onclick: () => picker.click() }, "JSONを選ぶ"),
+        picker,
+        error
+      ),
+      install
+    )
+  };
+}
+
+// insect-app/js/app.js
+var TABS = [
+  { id: "home", label: "ホーム", path: "/", icon: "home" },
+  { id: "insects", label: "ほしい虫リスト", path: "/insects", icon: "list" },
+  { id: "data", label: "データ管理", path: "/data", icon: "data" }
+];
+var routes2 = [
+  { path: "/", view: homeView },
+  { path: "/calendar/:month", view: calendarView },
+  { path: "/data", view: dataView },
+  ...insectRoutes
+];
+var nav = document.getElementById("nav");
+window.addEventListener("unhandledrejection", (event) => {
+  console.error(event.reason);
+  toast("保存できませんでした。もう一度お試しください。");
+});
+startRouter({
+  routes: routes2,
+  outlet: document.getElementById("view"),
+  onChange: (view) => {
+    nav.hidden = Boolean(view.hideNav);
+    replace(nav, TABS.map((tab) => h("a", {
+      href: `#${tab.path}`,
+      "aria-current": tab.id === view.tab ? "page" : null
+    }, icon(tab.icon), h("span", {}, tab.label))));
+  }
+});
+registerServiceWorker();
+</script>
 </body>
 </html>
