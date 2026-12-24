@@ -303,6 +303,68 @@ a.notice { color: inherit; text-decoration: none; }
 .group-check span { flex: 1; }
 .group-check small { display: block; color: var(--ink-soft); font-size: 14px; overflow: hidden; }
 .group-check em { flex: none; font-style: normal; }
+
+/* 記録・場所・ラベル */
+.btn-write { width: 100%; margin-bottom: 12px; }
+.memo-area { font-size: 17px; line-height: 1.8; }
+.howto summary { min-height: 44px; display: flex; align-items: center; color: var(--forest); font-weight: 700; cursor: pointer; }
+.howto ul { display: grid; gap: 6px; margin: 4px 0 0 1.2em; }
+details.panel { padding-block: 6px; }
+details.panel[open] { padding-bottom: 14px; }
+.items-title { margin: 18px 0 8px; font-size: 16px; }
+.record-items { display: grid; gap: 8px; }
+.record-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.record-item.is-undecided { border: 2px solid var(--bronze); }
+.item-name { grid-column: 1 / -1; min-height: 44px; padding: 0; border: 0; background: none; text-align: left; }
+.item-name b { display: block; font-size: 17px; }
+.item-state { display: block; font-size: 14px; color: var(--ink-soft); }
+.is-warn { color: var(--bronze) !important; }
+.item-tools { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; }
+.item-note { grid-column: 1 / -1; min-height: 44px !important; }
+.stepper { display: flex; align-items: center; }
+.stepper button { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 20px; }
+.stepper b { min-width: 58px; text-align: center; }
+.pick-list { display: grid; gap: 6px; margin: 10px 0; max-height: 50dvh; overflow-y: auto; }
+.pick-list button { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; text-align: left; }
+.pick-list span { flex: none; font-size: 14px; color: var(--ink-soft); }
+.pick-list .pick-new { display: block; border-style: dashed; border-color: var(--forest); color: var(--forest); }
+.pick-new span { display: block; }
+.record-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+.badge { min-width: 26px; padding: 0 7px; border-radius: 13px; background: var(--bronze); color: #fff; font-size: 14px; text-align: center; }
+.record { display: flex; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: inherit; text-decoration: none; }
+.record-date { flex: none; min-width: 52px; }
+.record-date b { font-size: 20px; line-height: 1.4; color: var(--forest); }
+.record-body { min-width: 0; flex: 1; }
+.record h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 17px; }
+.record h3 span, .year-sum { flex: none; margin-left: 10px; font-size: 14px; font-weight: 400; color: var(--ink-soft); }
+.record-memo { font-size: 15px; color: var(--ink-soft); white-space: pre-wrap; }
+.place-label { font-family: "Times New Roman", "Hiragino Mincho ProN", serif; }
+.sub-title { margin: 12px 0 2px; font-size: 15px; }
+.place-sums, .day-list { list-style: none; }
+.place-sums li, .day-list li { display: flex; align-items: center; gap: 12px; min-height: 44px; border-top: 1px solid var(--line); }
+.place-sums li:first-child, .day-list li:first-child { border-top: 0; }
+.place-sums a, .day-list a { color: var(--forest); padding: 8px 0; }
+.place-sums li > :first-child { flex: 1; min-width: 0; }
+.day-list a { flex: none; min-width: 92px; }
+.records .own-months { margin-bottom: 14px; }
+.own-months li { min-height: 26px; border-radius: 5px; background: var(--sunken); text-align: center; font-size: 14px; line-height: 26px; }
+.own-months .on { background: var(--bronze); color: #fff; font-weight: 700; }
+.label-rows { display: grid; gap: 8px; }
+.label-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.label-row label { display: flex; align-items: center; gap: 10px; min-height: 48px; min-width: 0; }
+.label-row input { width: 24px; height: 24px; flex: none; accent-color: var(--forest); }
+.label-row b, .label-row small { display: block; }
+.label-row small { font-size: 14px; color: var(--ink-soft); }
+.label-row > p { grid-column: 1 / -1; font-size: 14px; }
+.label-sample { margin-top: 12px; }
+.label-sample canvas { display: block; width: 100%; max-width: 340px; border: 1px dashed #a9b5a3; background: #fff; }
+.field-first { margin-top: 0; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.place-results { margin: 10px 0; }
+.place-results .choice { margin-bottom: 8px; padding: 10px 14px; }
+.label-row .stepper b { min-width: 48px; }
+.bottom-bar .actions > * { min-width: 0; padding-inline: 8px; }
+input[type=date] { min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; }
 </style>
 </head>
 <body>
@@ -346,6 +408,7 @@ var ICONS = {
   back: "M14.5 5.5 8 12l6.5 6.5",
   plus: "M12 5v14M5 12h14",
   open: "M13.5 5H19v5.5M19 5l-8 8M10 6H5v13h13v-5",
+  note: "M6 4h9l3.5 3.5V20H6zM9 10h6M9 13.5h6M9 17h4",
   bug: "M12 8.5c3 0 4.5 2.3 4.5 5.5S15 20 12 20s-4.5-2.8-4.5-6S9 8.5 12 8.5zM12 8.5V20M9.5 8.5C9.5 6.5 10.5 5.5 12 5.5s2.5 1 2.5 3M7.5 12.5H4.5M7.8 16.5 5 18.5M16.5 12.5h3M16.2 16.5l2.8 2M9 4 8 2.8M15 4l1-1.2",
   search: "M10.5 5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM15 15l4.5 4.5",
   grid: "M5 5h5.5v5.5H5zM13.5 5H19v5.5h-5.5zM5 13.5h5.5V19H5zM13.5 13.5H19V19h-5.5z",
@@ -821,8 +884,8 @@ function formatMonths(months) {
   if (months.length === 12) return "通年";
   const runs = [];
   for (const month of months) {
-    const last = runs.at(-1);
-    if (last && last[1] === month - 1) last[1] = month;
+    const last2 = runs.at(-1);
+    if (last2 && last2[1] === month - 1) last2[1] = month;
     else runs.push([month, month]);
   }
   if (runs.length > 1 && runs[0][0] === 1 && runs.at(-1)[1] === 12) {
@@ -875,6 +938,10 @@ var MIGRATIONS = [
   (db) => {
     db.createObjectStore("trees", { keyPath: "id" });
     db.createObjectStore("photos", { keyPath: "id" });
+  },
+  (db) => {
+    db.createObjectStore("places", { keyPath: "id" });
+    db.createObjectStore("records", { keyPath: "id" });
   }
 ];
 var opening = null;
@@ -1074,8 +1141,8 @@ function searchText(insect) {
   ].join("\n"));
 }
 var emptyFilters = () => ({ category: [], month: [], status: [], priority: [] });
-function queryInsects(insects, { text: text4 = "", filters = emptyFilters(), sort = "created", wanted = null } = {}) {
-  const words = fold(text4).split(/\s+/).filter(Boolean);
+function queryInsects(insects, { text: text6 = "", filters = emptyFilters(), sort = "created", wanted = null } = {}) {
+  const words = fold(text6).split(/\s+/).filter(Boolean);
   const allows = (selected, value) => selected.length === 0 || selected.includes(value);
   return insects.filter((insect) => {
     if (wanted !== null && insect.wanted !== wanted) return false;
@@ -1420,18 +1487,19 @@ function insectTile(insect) {
   );
 }
 var cardList = (insects) => h("div", { class: "cards" }, insects.map(insectCard));
-function recordChart(records) {
+function recordChart(records, own = null) {
   const total = records.counts.reduce((sum, n) => sum + n, 0);
   const max = Math.max(...records.counts);
-  if (!total) return h("p", { class: "hint" }, "日本での月別の記録は見つかりませんでした。");
+  if (!total && !own) return h("p", { class: "hint" }, "日本での月別の記録は見つかりませんでした。");
   return h(
     "figure",
     { class: "records" },
+    own && [h("figcaption", {}, "自分が採った月"), h("ol", { class: "own-months" }, own.map((n, i) => h("li", { class: n ? "on" : "", "aria-label": `${i + 1}月 ${n}頭` }, n ? String(n) : "")))],
     h("figcaption", {}, `月別の記録数（日本・合計${total.toLocaleString()}件）`),
     h("ol", {}, records.counts.map((n, i) => h(
       "li",
       { "aria-label": `${i + 1}月 ${n}件` },
-      h("span", { class: "bar" }, h("i", { style: `height:${n ? Math.max(4, n / max * 100) : 0}%`, class: n === max ? "max" : "" })),
+      h("span", { class: "bar" }, h("i", { style: `height:${n && max ? Math.max(4, n / max * 100) : 0}%`, class: n && n === max ? "max" : "" })),
       h("b", { "aria-hidden": "true" }, String(i + 1))
     ))),
     h("p", { class: "hint" }, "標本や観察の記録数です。幼虫・飼育・越冬中の記録も含むので、目安として見てください。")
@@ -1627,6 +1695,614 @@ async function listView() {
       h("a", { class: "fab", href: "#/insects/new" }, icon("plus"), "登録")
     )
   };
+}
+
+// insect-app/js/features/records/model.js
+var text3 = (value) => typeof value === "string" ? value.trim() : "";
+function today() {
+  const now = /* @__PURE__ */ new Date();
+  return toIso(now.getFullYear(), now.getMonth() + 1, now.getDate());
+}
+function toIso(year, month, day) {
+  const date = new Date(year, month - 1, day);
+  if (date.getMonth() !== month - 1 || date.getDate() !== day) return "";
+  return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+function normalizeItem(raw) {
+  const count = Math.round(Number(raw.count));
+  return {
+    ...raw,
+    id: text3(raw.id) || newId(),
+    insectId: text3(raw.insectId) || null,
+    name: text3(raw.name),
+    // 図鑑から消しても記録が残るよう、名前も持つ
+    count: count >= 1 && count <= 999 ? count : 1,
+    note: text3(raw.note),
+    printed: raw.printed === true
+  };
+}
+function normalizeRecord(raw) {
+  const now = (/* @__PURE__ */ new Date()).toISOString();
+  return {
+    ...raw,
+    id: text3(raw.id) || newId(),
+    date: /^\d{4}-\d{2}-\d{2}$/.test(raw.date) ? raw.date : today(),
+    placeId: text3(raw.placeId) || null,
+    elevation: Number.isFinite(raw.elevation) ? raw.elevation : null,
+    memo: text3(raw.memo),
+    items: (Array.isArray(raw.items) ? raw.items : []).filter((item) => item && text3(item.name)).map(normalizeItem),
+    createdAt: text3(raw.createdAt) || now,
+    updatedAt: text3(raw.updatedAt) || now
+  };
+}
+var showDate = (iso) => iso.split("-").map(Number).join("/");
+var headCount = (items) => items.reduce((sum, item) => sum + item.count, 0);
+
+// insect-app/js/features/records/repository.js
+var STORE3 = "records";
+var listRecords = async () => (await readAll(STORE3)).map(normalizeRecord).sort((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt));
+async function getRecord(id) {
+  const found = await readOne(STORE3, id);
+  return found && normalizeRecord(found);
+}
+function saveRecords(records, { replace: replace2 = false } = {}) {
+  return transact(STORE3, "readwrite", (store) => {
+    if (replace2) store.clear();
+    for (const record of records) store.put(record);
+  });
+}
+var deleteRecord = (id) => transact(STORE3, "readwrite", (store) => {
+  store.delete(id);
+});
+async function recordsOfInsect(insectId) {
+  return (await listRecords()).flatMap((record) => record.items.filter((item) => item.insectId === insectId).map((item) => ({ record, item })));
+}
+
+// insect-app/js/features/records/list-view.js
+function recordCard(record, place) {
+  const [, month, day] = record.date.split("-").map(Number);
+  const height = record.elevation ?? null;
+  return h(
+    "a",
+    { class: "record", href: `#/records/${encodeURIComponent(record.id)}` },
+    h("div", { class: "record-date" }, h("b", {}, `${month}/${day}`)),
+    h(
+      "div",
+      { class: "record-body" },
+      h("h3", {}, place?.name ?? "場所なし", height !== null && h("span", {}, `${height}m`)),
+      record.items.length > 0 && h("p", {}, record.items.map((item) => `${item.name}${item.count > 1 ? ` ${item.count}` : ""}`).join("、")),
+      record.memo && h("p", { class: "record-memo" }, record.memo)
+    )
+  );
+}
+async function recordsView() {
+  const [records, places] = await Promise.all([listRecords(), listPlaces()]);
+  const placeOf = new Map(places.map((place) => [place.id, place]));
+  const unprinted = records.reduce((sum, record) => sum + headCount(record.items.filter((item) => !item.printed)), 0);
+  const list = h("div");
+  const search = h("input", { type: "search", placeholder: "場所・虫・メモで検索", "aria-label": "記録を検索", oninput: () => draw() });
+  function draw() {
+    const words = fold(search.value).split(/\s+/).filter(Boolean);
+    const found = records.filter((record) => {
+      const text6 = fold([placeOf.get(record.placeId)?.name ?? "", record.date, record.memo, ...record.items.flatMap((item) => [item.name, item.note])].join("\n"));
+      return words.every((word) => text6.includes(word));
+    });
+    if (!records.length) {
+      replace(list, h(
+        "div",
+        { class: "empty" },
+        h("p", {}, "まだ記録がありません。「7/12 川上村　ルリボシカミキリ2」のように、メモ感覚で書けます。"),
+        h("a", { class: "btn", href: "#/records/new" }, "記録を書く")
+      ));
+      return;
+    }
+    const years = [...new Set(found.map((record) => record.date.slice(0, 4)))];
+    replace(
+      list,
+      found.length === 0 && h("div", { class: "empty" }, h("p", {}, "条件に合う記録がありません。")),
+      years.map((year) => {
+        const inYear = found.filter((record) => record.date.startsWith(year));
+        const kinds = new Set(inYear.flatMap((record) => record.items.map((item) => item.name))).size;
+        return h(
+          "section",
+          {},
+          h("h2", { class: "section-title" }, `${year}年`, h("span", { class: "year-sum" }, `${inYear.length}回・${kinds}種・${inYear.reduce((sum, record) => sum + headCount(record.items), 0)}頭`)),
+          h("div", { class: "cards" }, inYear.map((record) => recordCard(record, placeOf.get(record.placeId))))
+        );
+      })
+    );
+  }
+  draw();
+  return {
+    title: "記録",
+    tab: "records",
+    el: h(
+      "div",
+      { class: "page has-fab" },
+      pageHeader("採集記録"),
+      h(
+        "div",
+        { class: "record-links" },
+        h("a", { class: "btn btn-quiet", href: "#/labels" }, "ラベルを作る", unprinted > 0 && h("span", { class: "badge" }, String(unprinted))),
+        h("a", { class: "btn btn-quiet", href: "#/places" }, `場所帳（${places.length}）`)
+      ),
+      records.length > 0 && search,
+      list,
+      h("a", { class: "fab", href: "#/records/new" }, icon("plus"), "記録を書く")
+    )
+  };
+}
+
+// insect-app/js/features/places/model.js
+var text4 = (value) => typeof value === "string" ? value.trim() : "";
+var number = (value) => Number.isFinite(value) ? value : null;
+function normalizePlace(raw) {
+  const now = (/* @__PURE__ */ new Date()).toISOString();
+  return {
+    ...raw,
+    id: text4(raw.id) || newId(),
+    name: text4(raw.name),
+    // 記録簿に書く名前
+    label: text4(raw.label),
+    // ラベルに印刷する表記
+    confirmed: raw.confirmed === true,
+    // 表記を自分で確認したか
+    lat: number(raw.lat),
+    lng: number(raw.lng),
+    elevation: number(raw.elevation),
+    memo: text4(raw.memo),
+    createdAt: text4(raw.createdAt) || now,
+    updatedAt: text4(raw.updatedAt) || now
+  };
+}
+var plain2 = (value) => fold(value).replace(/\s+/g, "");
+var samePlace = (a, b) => plain2(a) === plain2(b);
+var mapUrl = (place) => place.lat === null || place.lng === null ? "" : `https://www.google.com/maps/search/?api=1&query=${place.lat},${place.lng}`;
+
+// insect-app/js/features/places/repository.js
+var STORE4 = "places";
+var listPlaces = async () => (await readAll(STORE4)).map(normalizePlace);
+async function getPlace(id) {
+  const found = await readOne(STORE4, id);
+  return found && normalizePlace(found);
+}
+function savePlaces(places, { replace: replace2 = false } = {}) {
+  return transact(STORE4, "readwrite", (store) => {
+    if (replace2) store.clear();
+    for (const place of places) store.put(place);
+  });
+}
+async function updatePlace(id, patch) {
+  const next = normalizePlace({ ...await getPlace(id), ...patch, id, updatedAt: (/* @__PURE__ */ new Date()).toISOString() });
+  await savePlaces([next]);
+  return next;
+}
+var deletePlace = (id) => transact(STORE4, "readwrite", (store) => {
+  store.delete(id);
+});
+async function resolvePlace(name) {
+  const found = (await listPlaces()).find((place2) => samePlace(place2.name, name));
+  if (found) return found;
+  const place = normalizePlace({ name });
+  await savePlaces([place]);
+  return place;
+}
+
+// insect-app/js/features/places/romaji.js
+var BASE = {
+  あ: "a",
+  い: "i",
+  う: "u",
+  え: "e",
+  お: "o",
+  か: "ka",
+  き: "ki",
+  く: "ku",
+  け: "ke",
+  こ: "ko",
+  さ: "sa",
+  し: "shi",
+  す: "su",
+  せ: "se",
+  そ: "so",
+  た: "ta",
+  ち: "chi",
+  つ: "tsu",
+  て: "te",
+  と: "to",
+  な: "na",
+  に: "ni",
+  ぬ: "nu",
+  ね: "ne",
+  の: "no",
+  は: "ha",
+  ひ: "hi",
+  ふ: "fu",
+  へ: "he",
+  ほ: "ho",
+  ま: "ma",
+  み: "mi",
+  む: "mu",
+  め: "me",
+  も: "mo",
+  や: "ya",
+  ゆ: "yu",
+  よ: "yo",
+  ら: "ra",
+  り: "ri",
+  る: "ru",
+  れ: "re",
+  ろ: "ro",
+  わ: "wa",
+  ゐ: "i",
+  ゑ: "e",
+  を: "o",
+  ん: "n",
+  が: "ga",
+  ぎ: "gi",
+  ぐ: "gu",
+  げ: "ge",
+  ご: "go",
+  ざ: "za",
+  じ: "ji",
+  ず: "zu",
+  ぜ: "ze",
+  ぞ: "zo",
+  だ: "da",
+  ぢ: "ji",
+  づ: "zu",
+  で: "de",
+  ど: "do",
+  ば: "ba",
+  び: "bi",
+  ぶ: "bu",
+  べ: "be",
+  ぼ: "bo",
+  ぱ: "pa",
+  ぴ: "pi",
+  ぷ: "pu",
+  ぺ: "pe",
+  ぽ: "po",
+  ゔ: "vu"
+};
+var GLIDE = { ゃ: "a", ゅ: "u", ょ: "o" };
+var ENDINGS = {
+  都: ["と"],
+  府: ["ふ"],
+  県: ["けん"],
+  市: ["し"],
+  区: ["く"],
+  町: ["ちょう", "まち"],
+  村: ["むら", "そん"],
+  郡: ["ぐん"],
+  島: ["しま", "じま", "とう"],
+  山: ["さん", "ざん", "せん", "やま"],
+  岳: ["だけ", "たけ"],
+  峠: ["とうげ"],
+  川: ["がわ", "かわ"],
+  湖: ["こ"],
+  沼: ["ぬま"],
+  池: ["いけ"],
+  沢: ["さわ", "ざわ"],
+  林道: ["りんどう"],
+  高原: ["こうげん"],
+  渓谷: ["けいこく"],
+  公園: ["こうえん"],
+  湿原: ["しつげん"],
+  海岸: ["かいがん"],
+  森: ["もり"]
+};
+var toHiragana = (value) => value.normalize("NFKC").replace(/[\u30a1-\u30f6]/g, (char) => String.fromCharCode(char.charCodeAt(0) - 96));
+function kanaToRomaji(kana2) {
+  const chars = [...toHiragana(kana2)].filter((char) => BASE[char] || GLIDE[char] || char === "っ" || char === "ー");
+  let out = "";
+  let double = false;
+  chars.forEach((char, i) => {
+    if (char === "っ") {
+      double = true;
+      return;
+    }
+    if (char === "ー" || GLIDE[char]) return;
+    let sound = BASE[char];
+    const glide = GLIDE[chars[i + 1]];
+    if (glide) sound = /^(sh|ch|j)/.test(sound) ? sound.slice(0, -1) + glide : `${sound.slice(0, -1)}y${glide}`;
+    if (double) {
+      sound = (sound.startsWith("ch") ? "t" : sound[0]) + sound;
+      double = false;
+    }
+    out += sound;
+  });
+  return out.replace(/o[ou]/g, "o").replace(/uu/g, "u");
+}
+var capital = (value) => value.charAt(0).toUpperCase() + value.slice(1);
+function placeRomaji(name, kana2) {
+  const reading = toHiragana(kana2).replace(/[^ぁ-ゖー]/g, "");
+  if (!reading) return "";
+  const ending = Object.keys(ENDINGS).sort((a, b) => b.length - a.length).find((word) => name.endsWith(word) && name !== word);
+  const tail = ending && ENDINGS[ending].find((sound) => reading.endsWith(sound) && reading !== sound);
+  if (!tail) return capital(kanaToRomaji(reading));
+  return `${capital(kanaToRomaji(reading.slice(0, -tail.length)))}-${kanaToRomaji(tail)}`;
+}
+
+// insect-app/js/features/places/lookup.js
+var PREFECTURES = ["Hokkai-do", "Aomori-ken", "Iwate-ken", "Miyagi-ken", "Akita-ken", "Yamagata-ken", "Fukushima-ken", "Ibaraki-ken", "Tochigi-ken", "Gunma-ken", "Saitama-ken", "Chiba-ken", "Tokyo-to", "Kanagawa-ken", "Niigata-ken", "Toyama-ken", "Ishikawa-ken", "Fukui-ken", "Yamanashi-ken", "Nagano-ken", "Gifu-ken", "Shizuoka-ken", "Aichi-ken", "Mie-ken", "Shiga-ken", "Kyoto-fu", "Osaka-fu", "Hyogo-ken", "Nara-ken", "Wakayama-ken", "Tottori-ken", "Shimane-ken", "Okayama-ken", "Hiroshima-ken", "Yamaguchi-ken", "Tokushima-ken", "Kagawa-ken", "Ehime-ken", "Kochi-ken", "Fukuoka-ken", "Saga-ken", "Nagasaki-ken", "Kumamoto-ken", "Oita-ken", "Miyazaki-ken", "Kagoshima-ken", "Okinawa-ken"];
+async function get2(url) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(2e4) });
+  if (!response.ok) throw new Error(`${new URL(url).hostname} ${response.status}`);
+  return response;
+}
+var last = 0;
+async function osm(query, limit) {
+  const wait = last + 1100 - Date.now();
+  if (wait > 0) await new Promise((resolve) => {
+    setTimeout(resolve, wait);
+  });
+  last = Date.now();
+  const params = new URLSearchParams({ format: "json", addressdetails: "1", namedetails: "1", "accept-language": "ja", countrycodes: "jp", limit: String(limit), q: query });
+  return (await get2(`https://nominatim.openstreetmap.org/search?${params}`)).json();
+}
+async function findPlaces(name) {
+  const found = await osm(name, 8);
+  const kept = [];
+  for (const item of found) {
+    const lat = Number(item.lat);
+    const lng = Number(item.lon);
+    const near = kept.find((other) => Math.hypot(other.lat - lat, other.lng - lng) < 0.03);
+    const kind = item.type;
+    if (near) {
+      if (/station|stop/.test(near.kind) && !/station|stop/.test(kind)) Object.assign(near, candidate(item, lat, lng));
+      continue;
+    }
+    kept.push(candidate(item, lat, lng));
+  }
+  return kept;
+}
+function candidate(item, lat, lng) {
+  return {
+    lat,
+    lng,
+    kind: item.type,
+    title: item.namedetails?.name || item.display_name.split(",")[0],
+    address: item.display_name.replace(/, 日本$/, "").replace(/, \d{3}-\d{4}/, ""),
+    kana: item.namedetails?.["name:ja-Hira"] || item.namedetails?.["name:ja_kana"] || "",
+    county: item.address?.county ?? ""
+  };
+}
+var cities = null;
+async function cityByCode(code) {
+  cities ??= get2("https://cdn.jsdelivr.net/gh/code4fukui/localgovjp@master/localgovjp-utf8.csv").then((response) => response.text()).then((csv) => new Map(csv.split("\n").slice(1).map((line) => line.split(",")).filter((row2) => row2.length > 6).map(([pref, , cid, city, kana2]) => [Number(cid), { pref: Number(pref), city, kana: kana2 }]))).catch((error) => {
+    cities = null;
+    throw error;
+  });
+  return (await cities).get(Number(code)) ?? null;
+}
+async function describe(name, { lat, lng, kana: kana2, county, title, address: found }) {
+  const [address, height] = await Promise.all([
+    get2(`https://mreversegeocoder.gsi.go.jp/reverse-geocoder/LonLatToAddress?lat=${lat}&lon=${lng}`).then((r) => r.json()),
+    get2(`https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php?lon=${lng}&lat=${lat}&outtype=JSON`).then((r) => r.json()).catch(() => null)
+  ]);
+  const city = address.results?.muniCd ? await cityByCode(address.results.muniCd) : null;
+  let gun = "";
+  if (city && !found.includes(city.city)) {
+    county = "";
+    if (/[町村]$/.test(city.city)) {
+      const hits = await osm(city.city, 5).catch(() => []);
+      county = hits.find((hit) => hit.address?.county && hit.display_name.startsWith(city.city) && Math.hypot(hit.lat - lat, hit.lon - lng) < 0.4)?.address.county ?? "";
+    }
+  }
+  if (county.endsWith("郡")) {
+    const hit = (await osm(county, 1).catch(() => []))[0];
+    gun = placeRomaji(county, hit?.namedetails?.["name:ja-Hira"] ?? "");
+  }
+  return {
+    lat,
+    lng,
+    kana: title && !name.includes(title) && !title.includes(name) ? "" : kana2,
+    elevation: Number.isFinite(height?.elevation) ? Math.round(height.elevation) : null,
+    city,
+    gun
+  };
+}
+function buildLabel(name, kana2, { city, gun }) {
+  if (!city) return "";
+  const names = city.city.split(" ");
+  const readings = city.kana.split(" ");
+  const parts = names.map((part, i) => placeRomaji(part, readings[i] ?? "")).reverse();
+  const isCity = names.some((part) => name === part || name.endsWith(part));
+  const own = isCity ? "" : placeRomaji(name, kana2);
+  return `[JAPAN:${PREFECTURES[city.pref - 1]}] ${[own, ...parts, gun].filter(Boolean).join(", ")},`;
+}
+
+// insect-app/js/features/places/sheet.js
+async function editPlace(id) {
+  const place = await getPlace(id);
+  if (!place) return null;
+  const saved = await sheet(`「${place.name}」の場所`, (close) => {
+    let detail = null;
+    let { lat, lng, elevation } = place;
+    const words = h("input", { type: "search", value: place.name, "aria-label": "探す場所" });
+    const results = h("div", { class: "place-results" });
+    const name = h("input", { type: "text", value: place.name });
+    const kana2 = h("input", { type: "text", placeholder: "例：たかおさん", oninput: () => {
+      if (detail) label.value = buildLabel(name.value.trim(), kana2.value, detail);
+    } });
+    const label = h("textarea", { rows: 3, value: place.label, placeholder: "[JAPAN:Nagano-ken] Kawakami-mura, Minamisaku-gun,", autocapitalize: "off", spellcheck: "false" });
+    const height = h("input", { type: "number", inputmode: "numeric", value: elevation ?? "" });
+    const status = h("p", { class: "hint", role: "status" });
+    async function find(event) {
+      event?.preventDefault();
+      replace(results, h("p", { class: "hint" }, "探しています…"));
+      try {
+        const found = await findPlaces(words.value.trim());
+        replace(results, found.length ? [h("p", { class: "hint" }, "どの場所ですか？"), found.map((item) => h(
+          "button",
+          { class: "choice", type: "button", onclick: () => choose(item) },
+          h("b", {}, item.title),
+          h("span", {}, item.address)
+        ))] : h("p", { class: "hint" }, "見つかりませんでした。市町村名を足すか、近くの大きな地名で探してください。下の欄に直接書くこともできます。"));
+      } catch (error) {
+        console.warn(error);
+        replace(results, h("p", { class: "hint" }, "探せませんでした。電波のある場所で試すか、下の欄に直接書いてください。"));
+      }
+    }
+    async function choose(item) {
+      replace(results, h("p", { class: "hint" }, `${item.title}（${item.address}）を調べています…`));
+      try {
+        detail = await describe(name.value.trim(), item);
+        ({ lat, lng } = detail);
+        kana2.value = detail.kana;
+        height.value = detail.elevation ?? "";
+        label.value = buildLabel(name.value.trim(), kana2.value, detail);
+        replace(results, h("p", { class: "hint" }, `選んだ場所：${item.title}（${item.address}）`));
+        status.textContent = detail.kana ? "読み方が合っているか確認してください。" : "読みがなが見つかりませんでした。入れるとローマ字に反映されます。";
+      } catch (error) {
+        console.warn(error);
+        replace(results, h("p", { class: "hint" }, "調べられませんでした。もう一度試すか、下の欄に直接書いてください。"));
+      }
+    }
+    if (!place.label && navigator.onLine) find();
+    return h(
+      "div",
+      {},
+      h("form", { class: "inline-add", onsubmit: find }, words, h("button", { class: "btn", type: "submit" }, "探す")),
+      results,
+      h(
+        "form",
+        { onsubmit: (event) => {
+          event.preventDefault();
+          if (!name.value.trim()) return;
+          const typed = height.value.trim();
+          close({ name: name.value, label: label.value, lat, lng, elevation: typed ? Number(typed) : null, confirmed: Boolean(label.value.trim()) });
+        } },
+        h("label", { class: "field" }, h("span", {}, "記録簿での名前"), name),
+        h("label", { class: "field" }, h("span", {}, "読みがな"), kana2),
+        status,
+        h("label", { class: "field" }, h("span", {}, "ラベルの表記"), label),
+        h("label", { class: "field" }, h("span", {}, "標高（m）"), height),
+        h("p", { class: "hint" }, "地名：© OpenStreetMap contributors、国土地理院、code4fukui"),
+        h(
+          "div",
+          { class: "actions" },
+          h("button", { class: "btn btn-quiet", type: "button", onclick: () => close(null) }, "あとで"),
+          h("button", { class: "btn btn-primary", type: "submit" }, "保存する")
+        )
+      )
+    );
+  });
+  if (!saved) return null;
+  const next = await updatePlace(id, saved);
+  toast("場所を保存しました");
+  return next;
+}
+
+// insect-app/js/features/places/view.js
+async function placesView() {
+  const [places, records] = await Promise.all([listPlaces(), listRecords()]);
+  const times = (place) => records.filter((record) => record.placeId === place.id).length;
+  return {
+    title: "場所帳",
+    tab: "records",
+    el: h(
+      "div",
+      { class: "page" },
+      pageHeader("場所帳", { fallback: "/records" }),
+      places.length === 0 && h("div", { class: "empty" }, h("p", {}, "記録を書くと、場所がここにたまります。")),
+      h("div", { class: "cards" }, places.map((place) => [place, times(place)]).sort((a, b) => b[1] - a[1]).map(([place, count]) => h("a", { class: "record", href: `#/places/${encodeURIComponent(place.id)}` }, h(
+        "div",
+        { class: "record-body" },
+        h("h3", {}, place.name, h("span", {}, `${count}回`)),
+        h("p", { class: place.label ? "place-label" : "is-warn" }, place.label || "ラベルの表記がまだありません")
+      ))))
+    )
+  };
+}
+async function placeView({ id }) {
+  const place = await getPlace(id);
+  if (!place) return missing("この場所は見つかりませんでした。");
+  const records = (await listRecords()).filter((record) => record.placeId === id);
+  const kinds = /* @__PURE__ */ new Map();
+  for (const record of records) for (const item of record.items) kinds.set(item.name, { id: item.insectId, count: (kinds.get(item.name)?.count ?? 0) + item.count });
+  async function remove() {
+    if (!await confirmSheet("場所を削除", `「${place.name}」を削除します。`, "削除する", { danger: true })) return;
+    await deletePlace(id);
+    await back("/places");
+    toast("場所を削除しました");
+  }
+  return {
+    title: place.name,
+    tab: "records",
+    el: h(
+      "div",
+      { class: "page" },
+      pageHeader(place.name, { fallback: "/places" }),
+      h(
+        "section",
+        { class: "panel" },
+        h("h2", {}, "ラベルの表記"),
+        h("p", { class: place.label ? "place-label" : "is-warn" }, place.label || "まだありません。編集で付けられます。"),
+        h(
+          "div",
+          { class: "photo-tools" },
+          h("button", { class: "btn", type: "button", onclick: async () => {
+            if (await editPlace(id)) reload();
+          } }, "編集"),
+          mapUrl(place) && h("a", { class: "btn btn-quiet", href: mapUrl(place), target: "_blank", rel: "noopener noreferrer" }, "地図で見る")
+        ),
+        place.elevation !== null && h("p", { class: "hint" }, `標高 ${place.elevation}m`)
+      ),
+      kinds.size > 0 && h(
+        "section",
+        { class: "panel" },
+        h("h2", {}, `ここで採れた虫　${kinds.size}種`),
+        h("ul", { class: "place-sums" }, [...kinds].sort((a, b) => b[1].count - a[1].count).map(([name, { id: insectId, count }]) => h("li", {}, insectId ? h("a", { href: `#/insects/${encodeURIComponent(insectId)}` }, name) : name, h("span", {}, `${count}頭`))))
+      ),
+      h("h2", { class: "section-title" }, `記録　${records.length}件`),
+      h("div", { class: "cards" }, records.map((record) => recordCard(record, place))),
+      records.length === 0 && h("button", { class: "btn btn-delete", type: "button", onclick: remove }, "この場所を削除")
+    )
+  };
+}
+
+// insect-app/js/features/places/index.js
+var placeRoutes = [
+  { path: "/places", view: placesView },
+  { path: "/places/:id", view: placeView }
+];
+
+// insect-app/js/features/records/insect-panel.js
+async function insectRecords(insectId) {
+  const [found, places] = await Promise.all([recordsOfInsect(insectId), listPlaces()]);
+  const placeOf = new Map(places.map((place) => [place.id, place]));
+  const months = Array(12).fill(0);
+  for (const { record, item } of found) months[Number(record.date.slice(5, 7)) - 1] += item.count;
+  const byPlace = /* @__PURE__ */ new Map();
+  for (const { record, item } of found) {
+    const sum = byPlace.get(record.placeId) ?? { place: placeOf.get(record.placeId), count: 0, days: /* @__PURE__ */ new Set() };
+    sum.count += item.count;
+    sum.days.add(record.date);
+    byPlace.set(record.placeId, sum);
+  }
+  const el = found.length === 0 ? null : h(
+    "section",
+    { class: "panel" },
+    h("h2", {}, "自分の採集記録", h("span", { class: "year-sum" }, `${found.length}回・${headCount(found.map(({ item }) => item))}頭`)),
+    h("h3", { class: "sub-title" }, "採れた場所"),
+    h("ul", { class: "place-sums" }, [...byPlace.values()].sort((a, b) => b.count - a.count).map(({ place, count, days }) => h(
+      "li",
+      {},
+      place ? h("a", { href: `#/places/${encodeURIComponent(place.id)}` }, place.name) : "場所なし",
+      h("span", {}, `${days.size}日・${count}頭`),
+      place && mapUrl(place) && h("a", { class: "map-link", href: mapUrl(place), target: "_blank", rel: "noopener noreferrer" }, "地図")
+    ))),
+    h("h3", { class: "sub-title" }, "日付"),
+    h("ul", { class: "day-list" }, found.map(({ record, item }) => h(
+      "li",
+      {},
+      h("a", { href: `#/records/${encodeURIComponent(record.id)}` }, showDate(record.date)),
+      h("span", {}, [placeOf.get(record.placeId)?.name ?? "場所なし", record.elevation !== null && `${record.elevation}m`, `${item.count}頭`, item.note].filter(Boolean).join("　"))
+    )))
+  );
+  return { el, months, total: found.length };
 }
 
 // insect-app/js/features/photos/gallery.js
@@ -1848,36 +2524,36 @@ function editSheet(ref) {
 }
 
 // insect-app/js/features/trees/model.js
-var text3 = (value) => typeof value === "string" ? value.trim() : "";
+var text5 = (value) => typeof value === "string" ? value.trim() : "";
 function normalizeTree(raw) {
   const now = (/* @__PURE__ */ new Date()).toISOString();
   return {
     ...raw,
-    id: text3(raw.id) || newId(),
-    name: text3(raw.name),
-    features: text3(raw.features),
+    id: text5(raw.id) || newId(),
+    name: text5(raw.name),
+    features: text5(raw.features),
     // 葉や樹皮の見分け方
-    photoQuery: text3(raw.photoQuery),
+    photoQuery: text5(raw.photoQuery),
     // 写真を探すときの言葉（学名など）。空なら樹木名を使う
     photosChecked: raw.photosChecked === true,
     // 自動で写真を探し終えたか
     photos: normalizePhotos(raw.photos),
-    createdAt: text3(raw.createdAt) || now,
-    updatedAt: text3(raw.updatedAt) || now
+    createdAt: text5(raw.createdAt) || now,
+    updatedAt: text5(raw.updatedAt) || now
   };
 }
 var sameName = (a, b) => fold(a.trim()) === fold(b.trim());
 var imageSearchUrl = (name, part) => `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(`${name} ${part}`)}`;
 
 // insect-app/js/features/trees/repository.js
-var STORE3 = "trees";
-var listTrees = async () => (await readAll(STORE3)).map(normalizeTree);
+var STORE5 = "trees";
+var listTrees = async () => (await readAll(STORE5)).map(normalizeTree);
 async function treesByIds(ids) {
   const all = new Map((await listTrees()).map((tree) => [tree.id, tree]));
   return ids.map((id) => all.get(id)).filter(Boolean);
 }
 async function updateTree(id, change) {
-  const saved = await transact(STORE3, "readwrite", (store, done) => {
+  const saved = await transact(STORE5, "readwrite", (store, done) => {
     const request = store.get(id);
     request.onsuccess = () => {
       if (!request.result) {
@@ -1895,7 +2571,7 @@ async function updateTree(id, change) {
   return saved;
 }
 function saveTrees(trees, { replace: replace2 = false } = {}) {
-  return transact(STORE3, "readwrite", (store) => {
+  return transact(STORE5, "readwrite", (store) => {
     if (replace2) store.clear();
     for (const tree of trees) store.put(tree);
   });
@@ -1904,7 +2580,7 @@ async function resolveTrees(items) {
   const known = await listTrees();
   const created = [];
   const ids = items.map((item) => {
-    let tree = known.find((candidate) => sameName(candidate.name, item.name));
+    let tree = known.find((candidate2) => sameName(candidate2.name, item.name));
     if (!tree) {
       tree = normalizeTree({ name: item.name, features: item.features, photoQuery: item.photoQuery });
       known.push(tree);
@@ -2066,7 +2742,7 @@ var section = (title, ...children) => h("section", { class: "panel" }, h("h2", {
 async function detailView({ id }) {
   const insect = await getInsect(id);
   if (!insect) return missing("この昆虫は見つかりませんでした。削除された可能性があります。");
-  const trees = await treesByIds(insect.treeIds);
+  const [trees, own] = await Promise.all([treesByIds(insect.treeIds), insectRecords(id)]);
   const save = async (patch) => {
     if (!await updateInsect(id, patch)) throw new Error("保存先の昆虫が見つかりません");
     toast("保存しました");
@@ -2168,6 +2844,7 @@ async function detailView({ id }) {
         segmented({ name: "status", label: "採集状況", options: STATUSES, value: insect.status, onchange: (status) => save({ status }) }),
         segmented({ name: "priority", label: "採集優先度", options: PRIORITIES, value: insect.priority, onchange: (priority) => save({ priority }) })
       ),
+      own.el,
       section("参考URL", referencesEditor(insect.references, (references) => save({ references }))),
       section("メモ", memo.el),
       section(
@@ -2176,7 +2853,7 @@ async function detailView({ id }) {
         h("div", { class: "month-grid", "aria-hidden": "true" }, MONTHS.map((month) => h("span", { class: insect.months.includes(month) ? "on" : "" }, `${month}月`))),
         insect.monthsSource === "gbif" && h("p", { class: "hint" }, "記録数から自動で入れた目安です。違っていれば編集で直せます。"),
         !insect.months.length && insect.records && h("p", { class: "hint" }, "記録が少ないか、ほぼ一年中あるため、時期は自動で決めていません。グラフを参考に、編集で選べます。"),
-        insect.records && recordChart(insect.records)
+        (insect.records || own.total > 0) && recordChart(insect.records ?? { counts: Array(12).fill(0) }, own.total ? own.months : null)
       ),
       section("利用する樹木", trees.length ? h("div", { class: "trees" }, trees.map(treeCard)) : h("p", { class: "is-blank" }, "未登録")),
       section("生息・採集", h(
@@ -2769,6 +3446,7 @@ async function homeView() {
         h("h1", {}, "今月の採集候補"),
         h("p", {}, h("b", {}, `${month}月`), h("span", {}, `${candidates.length}件`))
       ),
+      h("a", { class: "btn btn-primary btn-write", href: "#/records/new" }, icon("plus"), "採集の記録を書く"),
       banner.el,
       researchNotice(() => replaceWith("/")),
       catalogNotice(all),
@@ -2861,12 +3539,488 @@ async function calendarView({ month: raw }) {
   };
 }
 
+// insect-app/js/features/records/parse.js
+var DATE = /^(?:(\d{4})\s*[/\-.年]\s*)?(\d{1,2})\s*[/\-.月]\s*(\d{1,2})\s*日?(?=$|[\s(（])\s*(?:[(（][日月火水木金土][)）])?\s*/;
+var ELEVATION = /^(?:標高|alt\.?)?(\d{1,4})(?:m|メートル)$/i;
+var NOTHING = /^(?:なし|無し|空振り|坊主|ボウズ|採集なし)$/;
+var COUNT = /^[×xX*]?(\d{1,3})(?:頭|匹|ex|exs|exs\.)?$/;
+var SEXES = /^(?:\d{0,3}[♂♀]\s*)+$/;
+function matchInsects(name, insects) {
+  const key = fold(name);
+  const by = (test) => insects.filter((insect) => test(fold(insect.name)));
+  const exact = by((value) => value === key);
+  if (exact.length) return exact;
+  if ([...key].length < 2) return [];
+  const starts = by((value) => value.startsWith(key));
+  return starts.length ? starts : by((value) => value.includes(key));
+}
+function readDate(line, base) {
+  const found = line.match(DATE);
+  if (!found) return null;
+  const month = Number(found[2]);
+  const day = Number(found[3]);
+  let year = Number(found[1] ?? base.slice(0, 4));
+  if (!found[1] && toIso(year, month, day) > base) year -= 1;
+  const date = toIso(year, month, day);
+  return date ? { date, rest: line.slice(found[0].length) } : null;
+}
+var looksLikeInsect = (word) => /^[ァ-ヶー]{3,}$/.test(word);
+function parseMemo(memo, { insects, places = [], lastPlace = "", base = today() }) {
+  const outings = [];
+  let current2 = null;
+  const isPlace = (word) => places.some((place2) => fold(place2) === fold(word));
+  const start = (date) => {
+    current2 = { date, place: "", elevation: null, memo: [], items: [], nothing: false };
+    outings.push(current2);
+  };
+  const isInsect = (word) => {
+    const name = word.replace(/[×xX*]?\d{1,3}(?:頭|匹)?$/, "");
+    if (isPlace(word)) return false;
+    return looksLikeInsect(name) || (/[ァ-ヶー]/.test(name) || [...name].length >= 3) && matchInsects(name, insects).length > 0;
+  };
+  function addInsect(words) {
+    const [first, ...rest] = words;
+    const glued = first.match(/^(.*?)[×xX*]?(\d{1,3})(?:頭|匹)?$/);
+    const name = glued ? glued[1] : first;
+    let count = glued ? Number(glued[2]) : 0;
+    const notes = [];
+    for (const word of rest) {
+      const number2 = word.match(COUNT);
+      if (number2 && !count) count = Number(number2[1]);
+      else {
+        if (SEXES.test(word) && !count) count = [...word.matchAll(/(\d*)[♂♀]/g)].reduce((sum, [, n]) => sum + (Number(n) || 1), 0);
+        notes.push(word);
+      }
+    }
+    current2.items.push({ name, count: count || 1, note: notes.join(" "), candidates: matchInsects(name, insects) });
+  }
+  function readHeader(rest) {
+    const known = [...places].sort((a, b) => b.length - a.length).find((place2) => fold(rest) === fold(place2) || fold(rest).startsWith(`${fold(place2)} `));
+    let words = rest.split(" ").filter(Boolean);
+    if (known) {
+      current2.place = known;
+      words = rest.slice(known.length).split(" ").filter(Boolean);
+    }
+    readWords(words);
+  }
+  function readWords(words) {
+    let pending2 = null;
+    const flush = () => {
+      if (pending2) addInsect(pending2);
+      pending2 = null;
+    };
+    for (const word of words) {
+      const height = word.match(ELEVATION);
+      if (height && !pending2) current2.elevation = Number(height[1]);
+      else if (NOTHING.test(word)) {
+        flush();
+        current2.nothing = true;
+      } else if (isInsect(word)) {
+        flush();
+        pending2 = [word];
+      } else if (pending2) pending2.push(word);
+      else if (!current2.place) current2.place = word;
+      else current2.memo.push(word);
+    }
+    flush();
+  }
+  for (const raw of memo.split(/\r?\n/)) {
+    const line = raw.normalize("NFKC").replace(/[、,]/g, " ").replace(/^[\s・\-*●○]+/, "").replace(/\s+/g, " ").trim();
+    if (!line) continue;
+    const dated = readDate(line, base);
+    if (dated) {
+      start(dated.date);
+      readHeader(dated.rest);
+      continue;
+    }
+    if (!current2) {
+      start(base);
+      readHeader(line);
+      continue;
+    }
+    const words = line.split(" ");
+    if (isInsect(words[0]) || !current2.place && !current2.items.length || words.every((word) => NOTHING.test(word) || ELEVATION.test(word))) readWords(words);
+    else current2.memo.push(line);
+  }
+  let place = lastPlace;
+  for (const outing of outings) {
+    if (outing.place) place = outing.place;
+    else {
+      outing.place = place;
+      outing.placeGuessed = Boolean(place);
+    }
+    outing.memo = [outing.nothing && !outing.items.length ? "採集なし" : "", ...outing.memo].filter(Boolean).join("\n");
+    delete outing.nothing;
+  }
+  return outings;
+}
+
+// insect-app/js/features/records/editor.js
+var serial = 0;
+function pickInsect(initial, insects) {
+  return sheet("虫を選ぶ", (close) => {
+    const input = h("input", { type: "search", value: initial, placeholder: "虫の名前", "aria-label": "虫の名前", oninput: () => draw() });
+    const list = h("div", { class: "pick-list" });
+    function draw() {
+      const name = input.value.trim();
+      const found = name ? matchInsects(name, insects) : [];
+      const exact = found.some((insect) => insect.name === name);
+      replace(
+        list,
+        found.slice(0, 30).map((insect) => h(
+          "button",
+          { type: "button", onclick: () => close({ insectId: insect.id, name: insect.name }) },
+          h("b", {}, insect.name),
+          h("span", {}, labelOf(CATEGORIES, insect.category))
+        )),
+        name && !exact && h(
+          "button",
+          { type: "button", class: "pick-new", onclick: () => close({ insectId: null, name }) },
+          h("b", {}, `「${name}」を新しく図鑑に追加`),
+          h("span", {}, "写真や学名は自動で調べます")
+        )
+      );
+    }
+    draw();
+    return h(
+      "div",
+      {},
+      input,
+      list,
+      h("button", { class: "btn btn-quiet btn-wide", type: "button", onclick: () => close(null) }, "閉じる")
+    );
+  });
+}
+function recordEditor(value, { insects, places, onremove = null, onchange = () => {
+} }) {
+  serial += 1;
+  const listId = `places-${serial}`;
+  let items = value.items.map(({ candidates, ...item }) => {
+    if (!candidates) return { ...item, decided: true };
+    if (candidates.length === 1) return { ...item, insectId: candidates[0].id, name: candidates[0].name, decided: true };
+    return { ...item, insectId: null, decided: candidates.length === 0, choices: candidates.length };
+  });
+  const date = h("input", { type: "date", value: value.date, required: true, onchange });
+  const place = h("input", { type: "text", value: value.place, list: listId, placeholder: "例：川上村", autocomplete: "off", oninput: onchange });
+  const elevation = h("input", { type: "number", inputmode: "numeric", value: value.elevation ?? "", placeholder: "任意", oninput: onchange });
+  const memo = h("textarea", { rows: 2, value: value.memo, placeholder: "採り方、木、天気など（任意）", oninput: onchange });
+  const list = h("div", { class: "record-items" });
+  async function choose(item) {
+    const picked = await pickInsect(item.name, insects);
+    if (!picked) return;
+    Object.assign(item, picked, { decided: true, choices: 0 });
+    onchange();
+    draw();
+  }
+  async function addItem() {
+    const picked = await pickInsect("", insects);
+    if (!picked) return;
+    items.push({ ...picked, count: 1, note: "", decided: true });
+    onchange();
+    draw();
+  }
+  function row2(item) {
+    const count = h("b", { class: "stepper-count" }, `${item.count}頭`);
+    const step = (by) => {
+      item.count = Math.min(999, Math.max(1, item.count + by));
+      count.textContent = `${item.count}頭`;
+      onchange();
+    };
+    const state2 = !item.decided ? h("span", { class: "item-state is-warn" }, `候補が${item.choices}種あります。タップして選ぶ`) : !item.insectId && h("span", { class: "item-state" }, "新しく図鑑に追加します");
+    return h(
+      "div",
+      { class: `record-item${item.decided ? "" : " is-undecided"}` },
+      h("button", { class: "item-name", type: "button", onclick: () => choose(item) }, h("b", {}, item.name), state2),
+      h(
+        "div",
+        { class: "item-tools" },
+        h(
+          "div",
+          { class: "stepper" },
+          h("button", { type: "button", "aria-label": `${item.name}を1頭減らす`, onclick: () => step(-1) }, "−"),
+          count,
+          h("button", { type: "button", "aria-label": `${item.name}を1頭増やす`, onclick: () => step(1) }, "＋")
+        ),
+        h("button", { class: "text-btn is-danger", type: "button", onclick: () => {
+          items = items.filter((other) => other !== item);
+          onchange();
+          draw();
+        } }, "外す")
+      ),
+      h("input", { type: "text", class: "item-note", value: item.note, placeholder: "メモ（任意）", "aria-label": `${item.name}のメモ`, oninput: (event) => {
+        item.note = event.target.value;
+        onchange();
+      } })
+    );
+  }
+  const draw = () => replace(list, items.map(row2));
+  draw();
+  return {
+    el: h(
+      "section",
+      { class: "panel record-editor" },
+      h("datalist", { id: listId }, places.map((item) => h("option", { value: item.name }))),
+      h(
+        "div",
+        { class: "two" },
+        h("label", { class: "field" }, h("span", {}, "日付"), date),
+        h("label", { class: "field" }, h("span", {}, "標高（m）"), elevation)
+      ),
+      h("label", { class: "field" }, h("span", {}, "場所"), place),
+      value.placeGuessed && h("p", { class: "hint" }, "場所が書かれていなかったので、直前の場所を入れました。"),
+      h("h3", { class: "items-title" }, "採れた虫"),
+      list,
+      h("button", { class: "btn btn-add", type: "button", onclick: addItem }, icon("plus"), "虫を追加"),
+      h("label", { class: "field" }, h("span", {}, "メモ"), memo),
+      onremove && h("button", { class: "text-btn is-danger", type: "button", onclick: onremove }, "この日の分を取り消す")
+    ),
+    read: () => {
+      const height = elevation.value.trim();
+      return {
+        date: date.value,
+        place: place.value.trim(),
+        elevation: height ? Number(height) : null,
+        memo: memo.value,
+        items: items.map(({ decided, choices, ...item }) => item),
+        undecided: items.filter((item) => !item.decided).map((item) => item.name)
+      };
+    }
+  };
+}
+
+// insect-app/js/features/records/save.js
+function problemOf(value) {
+  if (!value.date) return "日付を入れてください。";
+  if (!value.place) return "場所を入れてください。";
+  if (value.undecided.length) return `「${value.undecided[0]}」は候補が複数あります。タップして選んでください。`;
+  return "";
+}
+async function storeRecords(values) {
+  const byName2 = new Map((await listInsects()).map((insect) => [fold(insect.name), insect]));
+  const created = [];
+  const records = [];
+  const unlabeled = /* @__PURE__ */ new Map();
+  const base = Date.now();
+  for (const [i, { place: placeName, undecided, ...value }] of values.entries()) {
+    const place = await resolvePlace(placeName);
+    if (!place.label) unlabeled.set(place.id, place);
+    const items = value.items.map((item) => {
+      if (item.insectId) return item;
+      let insect = byName2.get(fold(item.name));
+      if (!insect) {
+        const at = new Date(base + created.length).toISOString();
+        insect = normalizeInsect({ id: newId(), name: item.name, wanted: false, status: "collected", lookup: { state: "pending" }, createdAt: at, updatedAt: at });
+        byName2.set(fold(insect.name), insect);
+        created.push(insect);
+      }
+      return { ...item, insectId: insect.id, name: insect.name };
+    });
+    records.push(normalizeRecord({
+      createdAt: new Date(base + i).toISOString(),
+      ...value,
+      placeId: place.id,
+      items,
+      updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+    }));
+  }
+  if (created.length) await saveInsects(created);
+  await saveRecords(records);
+  const caught = new Set(records.flatMap((record) => record.items.map((item) => item.insectId)));
+  for (const id of caught) await updateInsect(id, (insect) => insect.status === "collected" ? {} : { status: "collected" }, { quiet: true });
+  return { records, unlabeled: [...unlabeled.values()], created: created.length };
+}
+
+// insect-app/js/features/records/write-view.js
+var DRAFT = "record-draft";
+var loadDraft = () => {
+  try {
+    return localStorage.getItem(DRAFT) ?? "";
+  } catch {
+    return "";
+  }
+};
+var keepDraft = (value) => {
+  try {
+    if (value) localStorage.setItem(DRAFT, value);
+    else localStorage.removeItem(DRAFT);
+  } catch {
+  }
+};
+async function writeView() {
+  const [insects, places, records] = await Promise.all([listInsects(), listPlaces(), listRecords()]);
+  const lastPlace = places.find((place) => place.id === records[0]?.placeId)?.name ?? "";
+  let editors = [];
+  let saving = false;
+  const area = h("textarea", {
+    rows: 9,
+    value: loadDraft(),
+    "aria-label": "採集のメモ",
+    class: "memo-area",
+    placeholder: "7/12 川上村\nルリボシカミキリ2\nアカハナ 3\n\n7/19 高尾山\nノコギリクワガタ ♂ 灯火",
+    oninput: () => keepDraft(area.value)
+  });
+  const preview = h("div");
+  const error = h("p", { class: "error", role: "alert" });
+  const bar = h("div", { class: "actions" });
+  function showMemo() {
+    editors = [];
+    error.textContent = "";
+    replace(
+      preview,
+      h(
+        "section",
+        { class: "panel" },
+        area,
+        h("p", { class: "hint" }, "1行目に日付と場所、その下に虫の名前。名前は途中まででもOKです。頭数を書かなければ1頭になります。")
+      ),
+      h(
+        "details",
+        { class: "panel howto" },
+        h("summary", {}, "書き方の例"),
+        h(
+          "ul",
+          {},
+          h("li", {}, "頭数：「ルリボシ2」「ルリボシ ×2」「ルリボシ 2♂1♀」"),
+          h("li", {}, "標高：「7/12 川上村 1200m」"),
+          h("li", {}, "メモ：虫の後ろに「灯火」「ミズナラの樹液」など"),
+          h("li", {}, "空振り：「7/5 川上村 なし」"),
+          h("li", {}, "日付を省くと今日、場所を省くと直前の場所になります")
+        )
+      )
+    );
+    replace(
+      bar,
+      h("button", { class: "btn btn-quiet", type: "button", onclick: () => back("/records") }, "キャンセル"),
+      h("button", { class: "btn btn-primary", type: "button", onclick: read }, "読み取る")
+    );
+    window.scrollTo(0, 0);
+  }
+  function read() {
+    const outings = parseMemo(area.value, { insects, places: places.map((place) => place.name), lastPlace });
+    if (!outings.length) {
+      area.focus();
+      toast("メモを書いてください");
+      return;
+    }
+    editors = outings.map((outing) => {
+      const editor = recordEditor(outing, { insects, places, onremove: () => {
+        editors = editors.filter((other) => other !== editor);
+        editor.el.remove();
+        if (!editors.length) showMemo();
+      } });
+      return editor;
+    });
+    replace(preview, h("p", { class: "lead" }, "こう読み取りました。違うところは直してください。"), editors.map((editor) => editor.el), error);
+    replace(
+      bar,
+      h("button", { class: "btn btn-quiet", type: "button", onclick: showMemo }, "メモに戻る"),
+      h("button", { class: "btn btn-primary", type: "button", onclick: save }, "記録する")
+    );
+    window.scrollTo(0, 0);
+  }
+  async function save() {
+    if (saving) return;
+    const values = editors.map((editor) => editor.read());
+    const bad = values.findIndex((value) => problemOf(value));
+    error.textContent = bad < 0 ? "" : problemOf(values[bad]);
+    if (bad >= 0) {
+      const target = editors[bad].el.querySelector(".is-undecided") ?? editors[bad].el;
+      target.scrollIntoView({ block: "center" });
+      toast(error.textContent);
+      return;
+    }
+    saving = true;
+    try {
+      const result = await storeRecords(values);
+      area.value = "";
+      keepDraft("");
+      editors = [];
+      await replaceWith("/records");
+      toast(`${result.records.length}件を記録しました`);
+      runLookups();
+      if (navigator.onLine) {
+        for (const place of result.unlabeled) if (!await editPlace(place.id)) break;
+      }
+    } finally {
+      saving = false;
+    }
+  }
+  showMemo();
+  return {
+    title: "記録を書く",
+    tab: "records",
+    hideNav: true,
+    guard: () => !editors.length || confirmSheet("記録をやめますか？", "読み取った内容はまだ保存していません。メモは残ります。", "やめる", { danger: true }),
+    el: h("div", { class: "page has-bar" }, pageHeader("記録を書く", { fallback: "/records" }), preview, h("div", { class: "bottom-bar" }, bar))
+  };
+}
+
+// insect-app/js/features/records/edit-view.js
+async function editView({ id }) {
+  const [record, insects, places] = await Promise.all([getRecord(id), listInsects(), listPlaces()]);
+  if (!record) return missing("この記録は見つかりませんでした。");
+  let dirty = false;
+  const editor = recordEditor(
+    { ...record, place: places.find((place) => place.id === record.placeId)?.name ?? "" },
+    { insects, places, onchange: () => {
+      dirty = true;
+    } }
+  );
+  const error = h("p", { class: "error", role: "alert" });
+  async function save() {
+    const value = editor.read();
+    error.textContent = problemOf(value);
+    if (error.textContent) return;
+    await storeRecords([{ ...record, ...value }]);
+    dirty = false;
+    await back("/records");
+    toast("記録を保存しました");
+    runLookups();
+  }
+  async function remove() {
+    if (!await confirmSheet("記録を削除", "この日の記録を削除します。元には戻せません。図鑑の虫は消えません。", "削除する", { danger: true })) return;
+    await deleteRecord(id);
+    dirty = false;
+    await back("/records");
+    toast("記録を削除しました");
+  }
+  return {
+    title: "記録を編集",
+    tab: "records",
+    hideNav: true,
+    guard: () => !dirty || confirmSheet("変更を破棄しますか？", "保存していない変更があります。", "破棄する", { danger: true }),
+    el: h(
+      "div",
+      { class: "page has-bar" },
+      pageHeader("記録を編集", { fallback: "/records" }),
+      editor.el,
+      error,
+      h("button", { class: "btn btn-delete", type: "button", onclick: remove }, "この記録を削除"),
+      h("div", { class: "bottom-bar" }, h(
+        "div",
+        { class: "actions" },
+        h("button", { class: "btn btn-quiet", type: "button", onclick: () => back("/records") }, "キャンセル"),
+        h("button", { class: "btn btn-primary", type: "button", onclick: save }, "変更を保存")
+      ))
+    )
+  };
+}
+
+// insect-app/js/features/records/index.js
+var recordRoutes = [
+  { path: "/records", view: recordsView },
+  { path: "/records/new", view: writeView },
+  { path: "/records/:id", view: editView }
+];
+
 // insect-app/js/features/data/backup.js
 var APP = "insect-notebook";
 var FORMAT_VERSION = 1;
 var hasName = (item) => typeof item.name === "string" && item.name.trim() !== "";
 var SECTIONS = [
   { key: "trees", label: "樹木", list: listTrees, save: saveTrees, normalize: normalizeTree, isValid: hasName },
+  { key: "places", label: "場所", list: listPlaces, save: savePlaces, normalize: normalizePlace, isValid: hasName },
+  { key: "records", label: "採集記録", list: listRecords, save: saveRecords, normalize: normalizeRecord, isValid: (item) => typeof item.date === "string" },
   { key: "insects", label: "昆虫", list: listInsects, save: saveInsects, normalize: normalizeInsect, isValid: hasName }
 ];
 async function buildBackup({ photos = false } = {}) {
@@ -2879,10 +4033,10 @@ async function buildBackup({ photos = false } = {}) {
   const json = JSON.stringify({ app: APP, formatVersion: FORMAT_VERSION, exportedAt: now.toISOString(), data }, null, 2);
   return new File([json], `insects-${stamp}.json`, { type: "application/json" });
 }
-function parseBackup(text4) {
+function parseBackup(text6) {
   let parsed;
   try {
-    parsed = JSON.parse(text4.replace(/^\uFEFF/, ""));
+    parsed = JSON.parse(text6.replace(/^\uFEFF/, ""));
   } catch {
     throw new Error("JSONとして読み取れませんでした。ファイルが壊れているか、別の形式です。");
   }
@@ -2911,13 +4065,13 @@ var formatDate = (iso) => new Date(iso).toLocaleString("ja-JP", { dateStyle: "me
 async function dataView() {
   const [insects, lastExport] = await Promise.all([listInsects(), getMeta("lastExportAt")]);
   const total = h("dd", {}, `${insects.length}件`);
-  const last = h("dd", {}, lastExport ? formatDate(lastExport) : "まだありません");
+  const last2 = h("dd", {}, lastExport ? formatDate(lastExport) : "まだありません");
   const error = h("p", { class: "error", role: "alert" });
   const picker = h("input", { type: "file", accept: ".json,application/json", hidden: true, onchange: importFile });
   async function recordExport() {
     const now = (/* @__PURE__ */ new Date()).toISOString();
     await setMeta("lastExportAt", now);
-    last.textContent = formatDate(now);
+    last2.textContent = formatDate(now);
   }
   async function download(options) {
     const file = await buildBackup(options);
@@ -2998,7 +4152,7 @@ async function dataView() {
         "dl",
         { class: "facts" },
         h("div", {}, h("dt", {}, "登録数"), total),
-        h("div", {}, h("dt", {}, "最後の書き出し"), last)
+        h("div", {}, h("dt", {}, "最後の書き出し"), last2)
       )),
       researchSection(async () => {
         total.textContent = `${(await listInsects()).length}件`;
@@ -3007,7 +4161,7 @@ async function dataView() {
         "section",
         { class: "panel" },
         h("h2", {}, "書き出し（エクスポート）"),
-        h("p", {}, "データはこの端末のブラウザ内だけに保存されています。機種変更や故障に備えて、ときどき書き出してください。自分で追加した写真も残したいときは「写真も含めて」を選びます。"),
+        h("p", {}, "データはこの端末のブラウザ内だけに保存されています。機種変更や故障に備えて、ときどき書き出してください。採集した場所も入るので、人に渡すときは注意してください。自分で追加した写真も残したいときは「写真も含めて」を選びます。"),
         h(
           "div",
           { class: "stack" },
@@ -3030,17 +4184,427 @@ async function dataView() {
   };
 }
 
+// insect-app/js/features/labels/draw.js
+var DPI = 600;
+var mm = (value) => Math.round(value / 25.4 * DPI);
+var ptToPx = (pt2) => pt2 / 72 * DPI;
+var SERIF = '"Times New Roman", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif';
+var ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+function labelDate(iso) {
+  const [year, month, day] = iso.split("-").map(Number);
+  return `${day}.${ROMAN[month - 1]}.${year}`;
+}
+function splitScientificName(value) {
+  const found = value.match(/^([A-Z][a-zà-ÿ]+(?:\s+\([A-Z][a-zà-ÿ]+\))?(?:\s+[a-zà-ÿ-]+){1,2})(?=$|[\s,])(.*)$/);
+  return found ? [found[1], found[2]] : [value, ""];
+}
+function labelLines({ label, date, elevation, scientificName, name }, { collector, year = (/* @__PURE__ */ new Date()).getFullYear() }) {
+  const place = elevation === null || !label ? label : `${label.replace(/,\s*$/, "")}, alt. ${elevation}m,`;
+  const lines = [{ text: place, wrap: true }, { text: `${labelDate(date)}  ${collector} leg.` }];
+  if (scientificName) {
+    const [italic, rest] = splitScientificName(scientificName);
+    lines.push({ text: italic, italic: true, rest });
+  }
+  if (name) lines.push({ text: `(${name}) det. ${collector}, ${year}` });
+  return lines;
+}
+function drawLabel(lines, { width, height, fontSize }) {
+  const canvas = document.createElement("canvas");
+  canvas.width = mm(width);
+  canvas.height = mm(height);
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#000";
+  ctx.textBaseline = "alphabetic";
+  const left = mm(1.2);
+  const space = canvas.width - left * 2;
+  const room = canvas.height - mm(0.8) * 2;
+  const font = (px2, italic) => {
+    ctx.font = `${italic ? "italic " : ""}${px2}px ${SERIF}`;
+  };
+  function layout(px2) {
+    return lines.flatMap((line) => {
+      font(px2, false);
+      if (line.wrap) return wrap(line.text, space).map((text6) => ({ px: px2, runs: [[text6, false]] }));
+      const runs = [[line.text, line.italic === true], ...line.rest ? [[line.rest, false]] : []];
+      const full = runs.reduce((sum, [text6, italic]) => {
+        font(px2, italic);
+        return sum + ctx.measureText(text6).width;
+      }, 0);
+      const fitted = Math.max(px2 * 0.72, px2 * Math.min(1, space / full));
+      if (full * (fitted / px2) <= space + 1 || runs.length === 1) return [{ px: fitted, runs }];
+      return runs.map((run) => ({ px: px2, runs: [[run[0].trim(), run[1]]] }));
+    });
+  }
+  function wrap(text6, limit) {
+    const out = [];
+    let line = "";
+    for (const word of text6.split(" ")) {
+      const next = line ? `${line} ${word}` : word;
+      if (line && ctx.measureText(next).width > limit) {
+        out.push(line);
+        line = word;
+      } else line = next;
+    }
+    return line ? [...out, line] : out;
+  }
+  let px = ptToPx(fontSize);
+  let rows = layout(px);
+  while (rows.reduce((sum, row2) => sum + row2.px * 1.2, 0) > room && px > ptToPx(3.5)) {
+    px *= 0.95;
+    rows = layout(px);
+  }
+  let y = mm(0.8);
+  for (const row2 of rows) {
+    y += row2.px * 1.2;
+    let x = left;
+    for (const [text6, italic] of row2.runs) {
+      font(row2.px, italic);
+      ctx.fillText(text6, x, y - row2.px * 0.25);
+      x += ctx.measureText(text6).width;
+    }
+  }
+  return canvas;
+}
+
+// insect-app/js/features/labels/pdf.js
+var A4 = { width: 210, height: 297 };
+var MARGIN = 8;
+var RULER = 9;
+var pt = (mm2) => (mm2 * 72 / 25.4).toFixed(3);
+function pageGrid({ width, height }) {
+  return {
+    cols: Math.max(1, Math.floor((A4.width - MARGIN * 2) / width)),
+    rows: Math.max(1, Math.floor((A4.height - MARGIN * 2 - RULER) / height))
+  };
+}
+function buildPdf(images, order, size) {
+  const { cols, rows } = pageGrid(size);
+  const perPage = cols * rows;
+  const pages = Math.ceil(order.length / perPage);
+  const encoder = new TextEncoder();
+  const chunks = [];
+  const offsets = [];
+  let length = 0;
+  const push = (data) => {
+    const bytes = typeof data === "string" ? encoder.encode(data) : data;
+    chunks.push(bytes);
+    length += bytes.length;
+  };
+  const object = (id, body, stream = null) => {
+    offsets[id] = length;
+    push(`${id} 0 obj
+${body}
+`);
+    if (stream) {
+      push("stream\n");
+      push(stream);
+      push("\nendstream\n");
+    }
+    push("endobj\n");
+  };
+  const imageId = (i) => 4 + i;
+  const pageId = (i) => 4 + images.length + i * 2;
+  push("%PDF-1.4\n");
+  push(new Uint8Array([37, 226, 227, 207, 211, 10]));
+  object(1, "<< /Type /Catalog /Pages 2 0 R /ViewerPreferences << /PrintScaling /None >> >>");
+  object(2, `<< /Type /Pages /Count ${pages} /Kids [${Array.from({ length: pages }, (_, i) => `${pageId(i)} 0 R`).join(" ")}] >>`);
+  object(3, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
+  images.forEach((image, i) => object(imageId(i), `<< /Type /XObject /Subtype /Image /Width ${image.width} /Height ${image.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${image.bytes.length} >>`, image.bytes));
+  for (let page = 0; page < pages; page += 1) {
+    const cells = order.slice(page * perPage, (page + 1) * perPage);
+    let content = "";
+    cells.forEach((image, i) => {
+      const x = MARGIN + i % cols * size.width;
+      const y = A4.height - MARGIN - (Math.floor(i / cols) + 1) * size.height;
+      content += `q ${pt(size.width)} 0 0 ${pt(size.height)} ${pt(x)} ${pt(y)} cm /I${image} Do Q
+`;
+    });
+    content += "0.6 G 0.3 w [1 1.5] 0 d\n";
+    cells.forEach((_, i) => {
+      const x = MARGIN + i % cols * size.width;
+      const y = A4.height - MARGIN - (Math.floor(i / cols) + 1) * size.height;
+      content += `${pt(x)} ${pt(y)} ${pt(size.width)} ${pt(size.height)} re S
+`;
+    });
+    content += "0 G 0.5 w [] 0 d\n";
+    content += `${pt(MARGIN)} ${pt(MARGIN)} m ${pt(MARGIN + 50)} ${pt(MARGIN)} l S
+`;
+    for (let i = 0; i <= 5; i += 1) content += `${pt(MARGIN + i * 10)} ${pt(MARGIN)} m ${pt(MARGIN + i * 10)} ${pt(MARGIN + 3)} l S
+`;
+    content += `BT /F1 7 Tf ${pt(MARGIN + 53)} ${pt(MARGIN)} Td (50 mm = 100% / actual size) Tj ET
+`;
+    const used = [...new Set(cells)];
+    object(pageId(page), `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pt(A4.width)} ${pt(A4.height)}] /Contents ${pageId(page) + 1} 0 R /Resources << /Font << /F1 3 0 R >> /XObject << ${used.map((i) => `/I${i} ${imageId(i)} 0 R`).join(" ")} >> >> >>`);
+    object(pageId(page) + 1, `<< /Length ${encoder.encode(content).length} >>`, encoder.encode(content));
+  }
+  const start = length;
+  push(`xref
+0 ${offsets.length}
+0000000000 65535 f 
+${offsets.slice(1).map((offset) => `${String(offset).padStart(10, "0")} 00000 n 
+`).join("")}`);
+  push(`trailer
+<< /Size ${offsets.length} /Root 1 0 R >>
+startxref
+${start}
+%%EOF
+`);
+  return new Blob(chunks, { type: "application/pdf" });
+}
+
+// insect-app/js/features/labels/view.js
+var SETTINGS = "labelSettings";
+var DEFAULTS = { collector: "", width: 34, height: 20, fontSize: 5.6, withElevation: false };
+var onlyNew2 = true;
+async function labelsView() {
+  const [records, places, insects, stored] = await Promise.all([listRecords(), listPlaces(), listInsects(), getMeta(SETTINGS)]);
+  const settings = { ...DEFAULTS, ...stored };
+  const placeOf = new Map(places.map((place) => [place.id, place]));
+  const insectOf = new Map(insects.map((insect) => [insect.id, insect]));
+  const rows = records.flatMap((record) => record.items.map((item) => {
+    const insect = insectOf.get(item.insectId);
+    const place = placeOf.get(record.placeId);
+    return {
+      record,
+      item,
+      place,
+      copies: item.count,
+      on: !item.printed,
+      entry: {
+        label: place?.label ?? "",
+        date: record.date,
+        name: insect?.name ?? item.name,
+        scientificName: insect?.scientificName ?? "",
+        elevation: settings.withElevation ? record.elevation ?? place?.elevation ?? null : null
+      }
+    };
+  }));
+  const shown = () => rows.filter((row2) => !onlyNew2 || !row2.item.printed);
+  const picked = () => shown().filter((row2) => row2.on);
+  const collector = h("input", { type: "text", value: settings.collector, placeholder: "例：Yamada Taro", autocapitalize: "words", autocomplete: "off", onchange: () => store({ collector: collector.value.trim() }) });
+  const list = h("div", { class: "label-rows" });
+  const sample = h("div", { class: "label-sample" });
+  const summary = h("p", { class: "hint", role: "status" });
+  const make = h("button", { class: "btn btn-primary", type: "button", onclick: makePdf });
+  const copyButton = h("button", { class: "btn btn-quiet", type: "button", onclick: copyRows }, "表をコピー");
+  async function store(patch) {
+    Object.assign(settings, patch);
+    await setMeta(SETTINGS, settings);
+    drawSummary();
+  }
+  function drawSummary() {
+    const chosen = picked();
+    const total = chosen.reduce((sum, row2) => sum + row2.copies, 0);
+    const { cols, rows: lines } = pageGrid(settings);
+    make.disabled = total === 0;
+    copyButton.disabled = total === 0;
+    make.textContent = total ? `${total}枚のPDFを作る` : "PDFを作る";
+    summary.textContent = total ? `A4で${Math.ceil(total / (cols * lines))}枚（1枚に${cols * lines}ラベル）` : "印刷する虫を選んでください。";
+    const first = chosen[0] ?? shown()[0];
+    replace(sample, first && [h("p", { class: "hint" }, "見本"), (() => {
+      const canvas = drawLabel(labelLines(first.entry, settings), settings);
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", `${first.entry.name}のラベルの見本`);
+      return canvas;
+    })()]);
+  }
+  function drawRows() {
+    const visible = shown();
+    replace(
+      list,
+      visible.length === 0 && h("div", { class: "empty" }, h("p", {}, rows.length ? "まだ印刷していない虫はありません。" : "記録を書くと、ここに虫が並びます。")),
+      visible.map((row2) => {
+        const count = h("b", {}, `${row2.copies}枚`);
+        const step = (by) => {
+          row2.copies = Math.min(200, Math.max(1, row2.copies + by));
+          count.textContent = `${row2.copies}枚`;
+          drawSummary();
+        };
+        const missing2 = [!row2.entry.label && "場所の表記", !row2.entry.scientificName && "学名"].filter(Boolean);
+        return h(
+          "div",
+          { class: "label-row" },
+          h(
+            "label",
+            {},
+            h("input", { type: "checkbox", checked: row2.on, onchange: (event) => {
+              row2.on = event.target.checked;
+              drawSummary();
+            } }),
+            h("span", {}, h("b", {}, row2.entry.name), h("small", {}, `${showDate(row2.record.date)}　${row2.place?.name ?? "場所なし"}${row2.item.printed ? "　印刷済み" : ""}`))
+          ),
+          h(
+            "div",
+            { class: "stepper" },
+            h("button", { type: "button", "aria-label": `${row2.entry.name}を1枚減らす`, onclick: () => step(-1) }, "−"),
+            count,
+            h("button", { type: "button", "aria-label": `${row2.entry.name}を1枚増やす`, onclick: () => step(1) }, "＋")
+          ),
+          missing2.length > 0 && h(
+            "p",
+            { class: "is-warn" },
+            `${missing2.join("と")}がまだありません。`,
+            !row2.entry.label && row2.place && h("button", { class: "text-btn", type: "button", onclick: async () => {
+              if (await editPlace(row2.place.id)) reload();
+            } }, "場所を設定"),
+            row2.entry.label && !row2.entry.scientificName && row2.item.insectId && h("a", { class: "text-btn", href: `#/insects/${encodeURIComponent(row2.item.insectId)}` }, "虫を開く")
+          )
+        );
+      })
+    );
+  }
+  async function markPrinted(chosen) {
+    const ids = new Set(chosen.map((row2) => row2.item.id));
+    const changed = records.filter((record) => record.items.some((item) => ids.has(item.id))).map((record) => ({ ...record, items: record.items.map((item) => ids.has(item.id) ? { ...item, printed: true } : item) }));
+    await saveRecords(changed);
+    toast("印刷済みにしました");
+    reload();
+  }
+  async function makePdf() {
+    if (!settings.collector) {
+      collector.focus();
+      collector.scrollIntoView({ block: "center" });
+      toast("採集者の名前を入れてください");
+      return;
+    }
+    const chosen = picked();
+    make.disabled = true;
+    make.textContent = "作っています…";
+    try {
+      const images = [];
+      const order = [];
+      for (const row2 of chosen) {
+        const canvas = drawLabel(labelLines(row2.entry, settings), settings);
+        const blob = await new Promise((resolve) => {
+          canvas.toBlob(resolve, "image/jpeg", 0.92);
+        });
+        images.push({ bytes: new Uint8Array(await blob.arrayBuffer()), width: canvas.width, height: canvas.height });
+        order.push(...Array(row2.copies).fill(images.length - 1));
+        canvas.width = 0;
+      }
+      const now = /* @__PURE__ */ new Date();
+      const file = new File([buildPdf(images, order, settings)], `labels-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}.pdf`, { type: "application/pdf" });
+      await deliver(file, chosen);
+    } catch (error) {
+      console.error(error);
+      toast("PDFを作れませんでした。枚数を減らして試してください。");
+    } finally {
+      drawSummary();
+    }
+  }
+  function deliver(file, chosen) {
+    let canShare = false;
+    try {
+      canShare = Boolean(navigator.canShare?.({ files: [file] }));
+    } catch {
+    }
+    return sheet("PDFができました", (close) => {
+      const url = URL.createObjectURL(file);
+      return h(
+        "div",
+        {},
+        h("p", {}, "印刷するときは、必ず「実際のサイズ」か「100%」を選んでください。紙の下にある5cmの目盛りを定規で測ると確かめられます。"),
+        h(
+          "div",
+          { class: "stack" },
+          canShare && h("button", { class: "btn btn-primary", type: "button", onclick: () => navigator.share({ files: [file] }).catch((error) => {
+            if (error.name !== "AbortError") toast("共有できませんでした");
+          }) }, "共有・印刷する"),
+          h("a", { class: "btn", href: url, download: file.name }, "PDFを保存する"),
+          h("button", { class: "btn", type: "button", onclick: () => {
+            close(null);
+            markPrinted(chosen);
+          } }, "印刷できたので、印刷済みにする"),
+          h("button", { class: "btn btn-quiet", type: "button", onclick: () => close(null) }, "閉じる")
+        )
+      );
+    });
+  }
+  async function copyRows() {
+    const text6 = picked().flatMap((row2) => Array(row2.copies).fill([showDate(row2.record.date), row2.entry.name, row2.place?.name ?? ""].join("	"))).join("\n");
+    try {
+      await navigator.clipboard.writeText(text6);
+      toast("コピーしました。パソコンのラベル作成の表に貼れます");
+    } catch (error) {
+      console.warn(error);
+      toast("コピーできませんでした");
+    }
+  }
+  const sizeInput = (key, label, min, max, step) => h("label", { class: "field" }, h("span", {}, label), h("input", {
+    type: "number",
+    inputmode: "decimal",
+    min,
+    max,
+    step,
+    value: settings[key],
+    onchange: (event) => {
+      const value = Number(event.target.value);
+      if (value >= min && value <= max) store({ [key]: value });
+      else {
+        event.target.value = settings[key];
+        toast(`${min}〜${max}で入れてください`);
+      }
+    }
+  }));
+  drawRows();
+  drawSummary();
+  return {
+    title: "ラベルを作る",
+    tab: "records",
+    hideNav: true,
+    el: h(
+      "div",
+      { class: "page has-bar" },
+      pageHeader("ラベルを作る", { fallback: "/records" }),
+      h(
+        "section",
+        { class: "panel" },
+        h("label", { class: "field field-first" }, h("span", {}, "採集者・同定者（ローマ字）"), collector),
+        sample,
+        h(
+          "details",
+          { class: "howto" },
+          h("summary", {}, "大きさなどの設定"),
+          h("div", { class: "three" }, sizeInput("width", "横（mm）", 8, 90, 0.5), sizeInput("height", "縦（mm）", 5, 60, 0.5), sizeInput("fontSize", "文字（pt）", 3.5, 12, 0.1)),
+          h("label", { class: "check" }, h("input", { type: "checkbox", checked: settings.withElevation, onchange: async (event) => {
+            await store({ withElevation: event.target.checked });
+            reload();
+          } }), h("span", {}, "標高も入れる"))
+        )
+      ),
+      h("div", { class: "tabs", role: "group", "aria-label": "表示する虫" }, [true, false].map((value) => h("button", {
+        type: "button",
+        "aria-pressed": String(value === onlyNew2),
+        onclick: () => {
+          onlyNew2 = value;
+          reload();
+        }
+      }, value ? "未印刷" : "すべて"))),
+      list,
+      summary,
+      h("div", { class: "bottom-bar" }, h("div", { class: "actions" }, copyButton, make))
+    )
+  };
+}
+var labelRoutes = [{ path: "/labels", view: labelsView }];
+
 // insect-app/js/app.js
 var TABS2 = [
   { id: "home", label: "ホーム", path: "/", icon: "home" },
   { id: "insects", label: "図鑑", path: "/insects", icon: "list" },
+  { id: "records", label: "記録", path: "/records", icon: "note" },
   { id: "data", label: "データ管理", path: "/data", icon: "data" }
 ];
 var routes2 = [
   { path: "/", view: homeView },
   { path: "/calendar/:month", view: calendarView },
   { path: "/data", view: dataView },
-  ...insectRoutes
+  ...insectRoutes,
+  ...recordRoutes,
+  ...placeRoutes,
+  ...labelRoutes
 ];
 var nav = document.getElementById("nav");
 window.addEventListener("unhandledrejection", (event) => {
