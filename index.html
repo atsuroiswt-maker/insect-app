@@ -365,6 +365,7 @@ details.panel[open] { padding-bottom: 14px; }
 .label-row .stepper b { min-width: 48px; }
 .bottom-bar .actions > * { min-width: 0; padding-inline: 8px; }
 input[type=date] { min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; }
+.photo-results .photo-note { grid-column: 1 / -1; }
 </style>
 </head>
 <body>
@@ -1165,7 +1166,14 @@ var LICENSES = ["CC0_1_0", "CC_BY_4_0", "CC_BY_NC_4_0"];
 async function get(path, params = {}) {
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) for (const one of [value].flat()) query.append(key, one);
-  const response = await fetch(`${API2}${path}?${query}`, { signal: AbortSignal.timeout(2e4) });
+  let response;
+  for (let i = 0; i < 4; i += 1) {
+    if (i) await new Promise((resolve) => {
+      setTimeout(resolve, 800 * i);
+    });
+    response = await fetch(`${API2}${path}?${query}`, { signal: AbortSignal.timeout(2e4) });
+    if (response.status !== 429 && response.status < 500) break;
+  }
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`GBIF ${response.status}`);
   return response.json();
@@ -1187,6 +1195,12 @@ async function findByJapaneseName(name) {
     return hit.rank === "SUBSPECIES" && taxon.speciesKey ? accepted(taxon.speciesKey) : taxon;
   }
   return null;
+}
+async function findByRecords(name) {
+  const found = await get("occurrence/search", { q: plainName(name), limit: 0, facet: "speciesKey", facetLimit: 5 });
+  const counts = found?.facets?.[0]?.counts ?? [];
+  const total = counts.reduce((sum, item) => sum + item.count, 0);
+  return total >= 3 && counts[0].count >= total * 0.8 ? accepted(counts[0].name) : null;
 }
 async function findByScientificName(name) {
   const match2 = await get("species/match", { kingdom: "Animalia", name });
@@ -1258,6 +1272,7 @@ async function scientificNameOf(name) {
 var PHOTOS = { wanted: 3, others: 1 };
 var WORKERS = 3;
 var MIN_RECORDS = 20;
+var RULE = 2;
 var BUTTERFLIES = ["Papilionidae", "Pieridae", "Lycaenidae", "Nymphalidae", "Hesperiidae", "Riodinidae"];
 var FAMILIES = {
   Cerambycidae: "longhorn",
@@ -1307,13 +1322,17 @@ async function findTaxon(insect) {
     const taxon2 = await findByScientificName(insect.scientificName);
     if (taxon2) return taxon2;
   }
-  const taxon = await findByJapaneseName(insect.name);
+  const taxon = await findByJapaneseName(insect.name) ?? await findByRecords(insect.name);
   if (taxon) return taxon;
   const scientific = await scientificNameOf(insect.name);
   return scientific ? findByScientificName(scientific) : null;
 }
-async function findPhotos(taxon, wanted) {
+async function photosOf(taxon, wanted) {
   const photos = await insectPhotos(taxon.key, wanted);
+  return photos.length || !taxon.speciesKey || taxon.speciesKey === taxon.key ? photos : insectPhotos(taxon.speciesKey, wanted);
+}
+async function findPhotos(taxon, wanted) {
+  const photos = await photosOf(taxon, wanted);
   if (photos.length) return photos;
   try {
     return (await searchPhotos(`"${taxon.canonicalName}"`, 6)).slice(0, wanted);
@@ -1327,7 +1346,7 @@ async function lookUpInsect(id) {
   const taxon = await findTaxon(insect);
   const at = (/* @__PURE__ */ new Date()).toISOString();
   if (!taxon) {
-    await updateInsect(id, { lookup: { state: "notfound", at } }, { quiet: true });
+    await updateInsect(id, { lookup: { state: "notfound", at, rule: RULE } }, { quiet: true });
     return false;
   }
   const [family, counts, photos] = await Promise.all([
@@ -1355,11 +1374,16 @@ async function lookUpInsect(id) {
   }, { quiet: true });
   return true;
 }
-async function insectPhotoCandidates(words) {
-  const taxon = /[ぁ-んァ-ヶ一-龠]/.test(words) ? await findTaxon({ name: words }) : await findByScientificName(words);
-  const lists = await Promise.allSettled([taxon ? insectPhotos(taxon.key, 24) : [], searchPhotos(taxon?.canonicalName ?? words, 12)]);
-  if (lists.every((list) => list.status === "rejected")) throw lists[0].reason;
-  return lists.flatMap((list) => list.value ?? []);
+async function insectPhotoCandidates(words, insect = null) {
+  const japanese = /[ぁ-んァ-ヶ一-龠]/.test(words);
+  const known = insect && words === insect.name ? insect.scientificName : "";
+  const taxon = japanese ? await findTaxon({ name: words, scientificName: known }) : await findByScientificName(words);
+  const lists = await Promise.allSettled([taxon ? photosOf(taxon, 40) : [], searchPhotos(taxon ? `"${taxon.canonicalName}"` : words, 20)]);
+  const photos = lists.flatMap((list) => list.value ?? []);
+  const failed2 = lists.find((list) => list.status === "rejected");
+  if (!photos.length && failed2) throw failed2.reason;
+  const note = taxon ? `${taxon.canonicalName} の写真：${photos.length}枚` : `「${words}」という名前の種を特定できませんでした。${japanese ? "学名で" : "つづりを確かめて"}試してください。`;
+  return Object.assign(photos, { note });
 }
 var listeners = /* @__PURE__ */ new Set();
 var running = false;
@@ -1370,7 +1394,7 @@ function onLookup(listener) {
   return () => listeners.delete(listener);
 }
 var notify = (id = null) => listeners.forEach((listener) => listener(progress, id));
-var isWaiting = (insect) => !insect.isGroup && (!insect.lookup || insect.lookup.state === "pending");
+var isWaiting = (insect) => !insect.isGroup && (!insect.lookup || insect.lookup.state === "pending" || insect.lookup.state === "notfound" && insect.lookup.rule !== RULE);
 async function runLookups() {
   if (running || !navigator.onLine) return;
   running = true;
@@ -2368,7 +2392,7 @@ function gallery({ name, photos: initial, query, hint, search, save }) {
           const found = await search(words.value.trim());
           replace(
             results,
-            found.length === 0 && h("p", {}, "見つかりませんでした。言葉を変えて試してください。"),
+            (found.note || !found.length) && h("p", { class: "photo-note" }, found.note ?? "見つかりませんでした。言葉を変えて試してください。"),
             found.map((photo) => h(
               "button",
               { type: "button", onclick: () => close(photo) },
@@ -2753,7 +2777,7 @@ async function detailView({ id }) {
     photos: insect.photos,
     query: () => insect.scientificName || insect.name,
     hint: "学名か和名で探せます。使う写真をタップしてください。",
-    search: insectPhotoCandidates,
+    search: async (words) => insectPhotoCandidates(words, await getInsect(id)),
     save: async (change) => (await updateInsect(id, (now) => ({ photos: change(now.photos) }))).photos
   });
   const lookupStatus = h("p", { class: "hint", role: "status" });
