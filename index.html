@@ -366,6 +366,68 @@ details.panel[open] { padding-bottom: 14px; }
 .bottom-bar .actions > * { min-width: 0; padding-inline: 8px; }
 input[type=date] { min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; }
 .photo-results .photo-note { grid-column: 1 / -1; }
+
+/* 採集マップ */
+.record-links .icon { margin-right: 4px; }
+.map-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; }
+.map-head b { margin: 0 3px 0 0; font-size: 22px; color: var(--forest); }
+.map-head p b:not(:first-child) { margin-left: 14px; }
+.map-head select { width: auto; min-height: 44px; }
+.map { position: relative; height: min(62dvh, 560px); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #dfe7ea; isolation: isolate; }
+.map-surface { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.map-tiles, .map-marks { position: absolute; inset: 0; }
+.map-tiles img { position: absolute; left: 0; top: 0; max-width: none; pointer-events: none; }
+.map-marks { pointer-events: none; }
+.mark { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; pointer-events: auto; touch-action: none; }
+.mark i { display: grid; place-items: center; flex: none; border: 2px solid #fff; border-radius: 50%; background: rgb(31 68 52 / .82); color: #fff; font-size: 14px; font-style: normal; font-weight: 700; box-shadow: 0 1px 5px rgb(0 0 0 / .35); }
+.mark > * { grid-area: 1 / 1; }
+.mark span { position: absolute; top: calc(50% + var(--side) / 2 + 2px); padding: 0 6px; border-radius: 6px; background: rgb(255 255 255 / .9); color: var(--ink); font-size: 13px; line-height: 1.5; white-space: nowrap; }
+.mark[aria-pressed=true] i { background: var(--bronze); }
+.mark-none i { background: #fff; border: 3px solid var(--forest); }
+.map-buttons { position: absolute; right: 10px; top: 10px; z-index: 2; display: grid; gap: 6px; }
+.map-buttons button { min-width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 20px; }
+.map-buttons .map-all { font-size: 14px; }
+.map-credit { margin: 4px 0 10px; font-size: 13px; text-align: right; color: var(--ink-soft); }
+.map-credit a { color: inherit; }
+
+/* 標本箱 */
+.german-box { margin: 14px 0 26px; padding: 12px; border-radius: 6px; background: linear-gradient(135deg, #7d5230, #5b3819 45%, #6f4727); box-shadow: 0 6px 16px rgb(40 25 10 / .3), inset 0 1px 0 rgb(255 255 255 / .25); }
+.german-box h2 { display: flex; justify-content: center; align-items: baseline; gap: 10px; width: fit-content; max-width: 100%; margin: 0 auto 10px; padding: 2px 16px; border: 1px solid #8d6a1d; border-radius: 3px; background: linear-gradient(#f0d78c, #d2ab4b); color: #3a270c; font-size: 16px; }
+.german-box h2 span { flex: none; font-size: 14px; font-weight: 400; }
+.box-inside { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 16px 10px; align-items: start; align-content: start; min-height: 150px; padding: 18px 10px; border-radius: 2px; background: #f8f4e6; box-shadow: inset 0 3px 10px rgb(60 40 10 / .4), inset 0 0 0 1px rgb(60 40 10 / .3); }
+.specimen { display: grid; gap: 7px; min-width: 0; color: inherit; text-decoration: none; }
+.mount { position: relative; display: grid; place-items: center; aspect-ratio: 1; background: #ece5cf; color: #a49a7c; box-shadow: 1px 4px 7px rgb(60 40 10 / .35); }
+.mount img { width: 100%; height: 100%; object-fit: cover; }
+.mount .icon { width: 42px; height: 42px; }
+.pin { position: absolute; top: -5px; left: calc(50% - 5px); width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, #d39a22 45%, #8a5f0d); box-shadow: 1px 3px 3px rgb(0 0 0 / .4); }
+.slip { display: grid; padding: 3px 5px; border: 1px solid #d8d0ba; background: #fff; box-shadow: 1px 2px 3px rgb(60 40 10 / .2); font: 12px/1.45 "Times New Roman", "Hiragino Mincho ProN", "Yu Mincho", serif; color: #2b2b26; }
+.slip b { font-size: 13px; line-height: 1.35; }
+
+/* 初採集のお祝い */
+.celebrate { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--forest); color: #fff; overflow: hidden auto; }
+.celebrate[open] { display: grid; place-items: center; }
+.celebrate-body { position: relative; display: grid; justify-items: center; gap: 10px; width: min(100%, 420px); padding: 24px 24px calc(24px + env(safe-area-inset-bottom)); text-align: center; }
+.celebrate h2 { font-size: 34px; color: #efc04a; }
+.celebrate-wanted { color: #efc04a; font-weight: 700; }
+.celebrate-name { font-size: 22px; font-weight: 700; }
+.celebrate-photo { width: 200px; height: 150px; object-fit: cover; border: 5px solid #fffdf4; border-radius: 4px; }
+.celebrate ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.celebrate li { padding: 3px 10px; border: 1px solid rgb(255 255 255 / .45); border-radius: 6px; }
+.celebrate .stack { width: 100%; margin-top: 12px; justify-items: center; }
+.celebrate .text-btn { color: #fff; }
+.celebrate-ok { width: 100%; background: #efc04a; border-color: #efc04a; color: #1b2820; }
+.pond { position: relative; display: grid; place-items: center; width: 216px; height: 216px; border: 6px solid #fffdf4; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 40%, #a9ded2, #6db8ab); }
+.gengorou { position: relative; width: 138px; height: 126px; overflow: hidden; animation: swim 2.6s ease-in-out infinite; }
+.gengorou img { position: absolute; left: 0; top: 0; width: 276px; height: 126px; max-width: none; image-rendering: pixelated; animation: paddle .7s steps(1) infinite; }
+.ripple { position: absolute; left: 50%; top: 50%; width: 180px; height: 130px; margin: -65px 0 0 -90px; border: 3px solid #e4f6f1; border-radius: 50%; animation: ripple 2.6s ease-out infinite; }
+.ripple-late { animation-delay: 1.3s; }
+.confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.confetti i { position: absolute; top: -14px; width: 10px; height: 10px; animation: fall 3s linear infinite; }
+@keyframes swim { 0%, 100% { transform: translate(-10px, 6px) rotate(-7deg); } 50% { transform: translate(10px, -8px) rotate(7deg); } }
+@keyframes paddle { 0% { left: 0; } 50% { left: -138px; } }
+@keyframes ripple { from { transform: scale(.45); opacity: .9; } to { transform: scale(1.3); opacity: 0; } }
+@keyframes fall { to { transform: translate(var(--drift), 110dvh) rotate(540deg); } }
+@media (prefers-reduced-motion: reduce) { .gengorou, .gengorou img, .ripple { animation: none; } .confetti { display: none; } }
 </style>
 </head>
 <body>
@@ -409,6 +471,8 @@ var ICONS = {
   back: "M14.5 5.5 8 12l6.5 6.5",
   plus: "M12 5v14M5 12h14",
   open: "M13.5 5H19v5.5M19 5l-8 8M10 6H5v13h13v-5",
+  map: "M9 5 4 7v12l5-2 6 2 5-2V5l-5 2zM9 5v12M15 7v12",
+  box: "M4 5h16v14H4zM7 8h10v8H7zM12 10v4M10.5 12h3",
   note: "M6 4h9l3.5 3.5V20H6zM9 10h6M9 13.5h6M9 17h4",
   bug: "M12 8.5c3 0 4.5 2.3 4.5 5.5S15 20 12 20s-4.5-2.8-4.5-6S9 8.5 12 8.5zM12 8.5V20M9.5 8.5C9.5 6.5 10.5 5.5 12 5.5s2.5 1 2.5 3M7.5 12.5H4.5M7.8 16.5 5 18.5M16.5 12.5h3M16.2 16.5l2.8 2M9 4 8 2.8M15 4l1-1.2",
   search: "M10.5 5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM15 15l4.5 4.5",
@@ -438,6 +502,7 @@ var current = null;
 var position = 0;
 var token = 0;
 var ignoreNext = false;
+var afterBack = null;
 function startRouter(options) {
   ({ routes, outlet, onChange } = options);
   history.scrollRestoration = "manual";
@@ -460,8 +525,11 @@ async function reload() {
   window.scrollTo(0, y);
 }
 function back(fallback) {
-  if (position > 0) history.back();
-  else replaceWith(fallback);
+  if (position <= 0) return replaceWith(fallback);
+  return new Promise((resolve) => {
+    afterBack = resolve;
+    history.back();
+  });
 }
 async function handleChange() {
   if (ignoreNext) {
@@ -479,6 +547,8 @@ async function handleChange() {
   position = isNew ? position + 1 : target;
   if (isNew) history.replaceState({ position }, "");
   await render(!isNew);
+  afterBack?.();
+  afterBack = null;
 }
 function match(path) {
   for (const route of routes) {
@@ -1734,10 +1804,10 @@ function today() {
   const now = /* @__PURE__ */ new Date();
   return toIso(now.getFullYear(), now.getMonth() + 1, now.getDate());
 }
-function toIso(year, month, day) {
-  const date = new Date(year, month - 1, day);
+function toIso(year2, month, day) {
+  const date = new Date(year2, month - 1, day);
   if (date.getMonth() !== month - 1 || date.getDate() !== day) return "";
-  return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+  return `${year2}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 }
 function normalizeItem(raw) {
   const count = Math.round(Number(raw.count));
@@ -1831,13 +1901,13 @@ async function recordsView() {
     replace(
       list,
       found.length === 0 && h("div", { class: "empty" }, h("p", {}, "条件に合う記録がありません。")),
-      years.map((year) => {
-        const inYear = found.filter((record) => record.date.startsWith(year));
+      years.map((year2) => {
+        const inYear = found.filter((record) => record.date.startsWith(year2));
         const kinds = new Set(inYear.flatMap((record) => record.items.map((item) => item.name))).size;
         return h(
           "section",
           {},
-          h("h2", { class: "section-title" }, `${year}年`, h("span", { class: "year-sum" }, `${inYear.length}回・${kinds}種・${inYear.reduce((sum, record) => sum + headCount(record.items), 0)}頭`)),
+          h("h2", { class: "section-title" }, `${year2}年`, h("span", { class: "year-sum" }, `${inYear.length}回・${kinds}種・${inYear.reduce((sum, record) => sum + headCount(record.items), 0)}頭`)),
           h("div", { class: "cards" }, inYear.map((record) => recordCard(record, placeOf.get(record.placeId))))
         );
       })
@@ -1855,7 +1925,9 @@ async function recordsView() {
         "div",
         { class: "record-links" },
         h("a", { class: "btn btn-quiet", href: "#/labels" }, "ラベルを作る", unprinted > 0 && h("span", { class: "badge" }, String(unprinted))),
-        h("a", { class: "btn btn-quiet", href: "#/places" }, `場所帳（${places.length}）`)
+        h("a", { class: "btn btn-quiet", href: "#/places" }, `場所帳（${places.length}）`),
+        h("a", { class: "btn btn-quiet", href: "#/map" }, icon("map"), "採集マップ"),
+        h("a", { class: "btn btn-quiet", href: "#/box" }, icon("box"), "標本箱")
       ),
       records.length > 0 && search,
       list,
@@ -3478,6 +3550,12 @@ async function homeView() {
         h("p", {}, h("b", {}, `${month}月`), h("span", {}, `${candidates.length}件`))
       ),
       h("a", { class: "btn btn-primary btn-write", href: "#/records/new" }, icon("plus"), "採集の記録を書く"),
+      h(
+        "div",
+        { class: "record-links" },
+        h("a", { class: "btn btn-quiet", href: "#/box" }, icon("box"), "標本箱"),
+        h("a", { class: "btn btn-quiet", href: "#/map" }, icon("map"), "採集マップ")
+      ),
       banner.el,
       researchNotice(() => replaceWith("/")),
       catalogNotice(all),
@@ -3570,6 +3648,55 @@ async function calendarView({ month: raw }) {
   };
 }
 
+// insect-app/js/features/celebrate/sprite.js
+var GENGOROU = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFwAAAAqCAYAAAA+lDyEAAACp0lEQVR42u2asU7DMBBAzxZfwA8gsbMxMDAiJiQqVWLq0AHBQrcs/YIsbGEp6sCQoUJCAomhQh0ZGLqxMCH1B/iFMFmEKE7ss32+QG7p4p7fne/OZzsAvXRDdo72i52j/SLW//8bNxogOnDHuX8B+RjTc3uCZwtNzC2o4DertQDgvSdRcEufadcWKdTpy5HbyOGb1Vo0KVx+LIrZTdKqZ3aTwPJj0Wicz4jiyC1djVIgl1fXrWPVmCZ4KonFLWzTs7qS2BKg0+O7ZnLjFhgDlPL3212nFd+7+BQhSglnboGFfz77AgCAk/ttFHT5/1QdDAdu6Trp4PwUBuen1jqUwUoXhXDglj4MeZw/dfI+KAa3dUqo+odNSV3UqboYSrhwS+iFVLZcV7hrEptb2PSwNml5eHwAAACvL2/W6enak3Pm3jLpW38OCV8kF0jleW2dzp3b+C6lqgDTUmHm8a0vNrc0PcLWpaUveKWzegLEOJ87N2rTVMCc+u+6uxFddIfiNmGQf+VBGyK/Mpky9H04sUhur9WY1/QuZaDEGE5Ru10Xum7jCs1tsslL7lGDYUnGQ8jytKB8uN6s1iLL0yIZD+0crjNQnaZCHI3bLoJsnF41OAZ3k9Mltql/nD+xOPyUx25WazEZTQUAgPql4i7PORlNRZWr1uF1kZTlKXl5qZvTNMqzPC10zqaQyWgqmnwmXdLTxyaESUtAvkFScKPbQmVwjGhRc5o6XaVsjGxsy1LtSbOasjpH+9yE2qKkytBWViajqeDCreOQTS1OSHgTaJvWzmQcBXcbk/RVFzm+Y3Lklr7gTQwoj4vhbA7ctTUyGQ+tN8vynXD1KatslC1wlqfF9d1DsE+eQ3FbOdzFMN1nZC7Aob47DM3d2du3LtwI9tJLL71EkG/SB3qbKYBPRwAAAABJRU5ErkJggg==";
+
+// insect-app/js/features/celebrate/index.js
+var COLORS = ["#efc04a", "#d5e4cf", "#7fae7a", "#f1e4c4", "#d3765a"];
+var SHOWN = 6;
+var confetti = () => h("div", { class: "confetti", "aria-hidden": "true" }, Array.from({ length: 36 }, (_, i) => h("i", {
+  style: `left:${Math.random() * 100}%;background:${COLORS[i % COLORS.length]};animation-delay:${(Math.random() * 1.6).toFixed(2)}s;animation-duration:${(2.4 + Math.random() * 1.8).toFixed(2)}s;--drift:${Math.round(Math.random() * 80 - 40)}px`
+})));
+function celebrate(firsts) {
+  return new Promise((resolve) => {
+    let toBox = false;
+    const wanted = firsts.filter((insect) => insect.wanted);
+    const single = firsts.length === 1 ? firsts[0] : null;
+    const title = firsts.length > 1 ? `初採集 ${firsts.length}種！` : "初採集！";
+    const dialog = h("dialog", { class: "celebrate", "aria-label": title });
+    const close = (value) => {
+      toBox = value;
+      dialog.close();
+    };
+    dialog.append(confetti(), h(
+      "div",
+      { class: "celebrate-body" },
+      h(
+        "div",
+        { class: "pond", "aria-hidden": "true" },
+        h("i", { class: "ripple" }),
+        h("i", { class: "ripple ripple-late" }),
+        h("div", { class: "gengorou" }, h("img", { src: GENGOROU, alt: "" }))
+      ),
+      h("h2", {}, title),
+      wanted.length > 0 && h("p", { class: "celebrate-wanted" }, wanted.length === firsts.length ? "ほしい虫、ついに採れました" : `うち${wanted.length}種はほしい虫！`),
+      single ? [single.photos[0] && photoImage(single.photos[0], { class: "celebrate-photo" }), h("p", { class: "celebrate-name" }, single.name)] : h("ul", {}, firsts.slice(0, SHOWN).map((insect) => h("li", {}, insect.name)), firsts.length > SHOWN && h("li", {}, `ほか${firsts.length - SHOWN}種`)),
+      h(
+        "div",
+        { class: "stack" },
+        h("button", { class: "btn celebrate-ok", type: "button", onclick: () => close(false) }, "やった！"),
+        h("button", { class: "text-btn", type: "button", onclick: () => close(true) }, "標本箱を見る")
+      )
+    ));
+    dialog.addEventListener("close", () => {
+      dialog.remove();
+      resolve(toBox);
+    });
+    document.body.append(dialog);
+    dialog.showModal();
+  });
+}
+
 // insect-app/js/features/records/parse.js
 var DATE = /^(?:(\d{4})\s*[/\-.年]\s*)?(\d{1,2})\s*[/\-.月]\s*(\d{1,2})\s*日?(?=$|[\s(（])\s*(?:[(（][日月火水木金土][)）])?\s*/;
 var ELEVATION = /^(?:標高|alt\.?)?(\d{1,4})(?:m|メートル)$/i;
@@ -3590,9 +3717,9 @@ function readDate(line, base) {
   if (!found) return null;
   const month = Number(found[2]);
   const day = Number(found[3]);
-  let year = Number(found[1] ?? base.slice(0, 4));
-  if (!found[1] && toIso(year, month, day) > base) year -= 1;
-  const date = toIso(year, month, day);
+  let year2 = Number(found[1] ?? base.slice(0, 4));
+  if (!found[1] && toIso(year2, month, day) > base) year2 -= 1;
+  const date = toIso(year2, month, day);
   return date ? { date, rest: line.slice(found[0].length) } : null;
 }
 var looksLikeInsect = (word) => /^[ァ-ヶー]{3,}$/.test(word);
@@ -3827,7 +3954,12 @@ function problemOf(value) {
   return "";
 }
 async function storeRecords(values) {
-  const byName2 = new Map((await listInsects()).map((insect) => [fold(insect.name), insect]));
+  const insects = await listInsects();
+  const byName2 = new Map(insects.map((insect) => [fold(insect.name), insect]));
+  const known = /* @__PURE__ */ new Set([
+    ...insects.filter((insect) => insect.status === "collected").map((insect) => insect.id),
+    ...(await listRecords()).flatMap((record) => record.items.map((item) => item.insectId))
+  ]);
   const created = [];
   const records = [];
   const unlabeled = /* @__PURE__ */ new Map();
@@ -3858,7 +3990,8 @@ async function storeRecords(values) {
   await saveRecords(records);
   const caught = new Set(records.flatMap((record) => record.items.map((item) => item.insectId)));
   for (const id of caught) await updateInsect(id, (insect) => insect.status === "collected" ? {} : { status: "collected" }, { quiet: true });
-  return { records, unlabeled: [...unlabeled.values()], created: created.length };
+  const firsts = [...insects, ...created].filter((insect) => caught.has(insect.id) && !known.has(insect.id));
+  return { firsts, records, unlabeled: [...unlabeled.values()], created: created.length };
 }
 
 // insect-app/js/features/records/write-view.js
@@ -3969,9 +4102,11 @@ async function writeView() {
       await replaceWith("/records");
       toast(`${result.records.length}件を記録しました`);
       runLookups();
+      const toBox = result.firsts.length > 0 && await celebrate(result.firsts);
       if (navigator.onLine) {
         for (const place of result.unlabeled) if (!await editPlace(place.id)) break;
       }
+      if (toBox) go("/box");
     } finally {
       saving = false;
     }
@@ -4002,11 +4137,12 @@ async function editView({ id }) {
     const value = editor.read();
     error.textContent = problemOf(value);
     if (error.textContent) return;
-    await storeRecords([{ ...record, ...value }]);
+    const { firsts } = await storeRecords([{ ...record, ...value }]);
     dirty = false;
     await back("/records");
     toast("記録を保存しました");
     runLookups();
+    if (firsts.length && await celebrate(firsts)) go("/box");
   }
   async function remove() {
     if (!await confirmSheet("記録を削除", "この日の記録を削除します。元には戻せません。図鑑の虫は消えません。", "削除する", { danger: true })) return;
@@ -4215,6 +4351,316 @@ async function dataView() {
   };
 }
 
+// insect-app/js/features/map/tiles.js
+var TILE = 256;
+var ZOOM = { min: 4.2, max: 16 };
+var JAPAN = { west: 122, east: 154, south: 20, north: 46.5 };
+var clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+var project = (lat, lng) => ({ x: (lng + 180) / 360, y: (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 });
+var NW = project(JAPAN.north, JAPAN.west);
+var SE = project(JAPAN.south, JAPAN.east);
+function tileMap({ label, onzoom, onmove }) {
+  const tiles = h("div", { class: "map-tiles", "aria-hidden": "true" });
+  const marks = h("div", { class: "map-marks" });
+  const surface = h("div", { class: "map-surface", role: "group", "aria-label": label }, tiles, marks);
+  const shown = /* @__PURE__ */ new Map();
+  const view = { ...project(37.5, 137.5), z: 4.6 };
+  let size = { w: 0, h: 0 };
+  let zoomShown = null;
+  let frame = 0;
+  const world = () => TILE * 2 ** view.z;
+  const toScreen = (point2) => ({ x: (point2.x - view.x) * world() + size.w / 2, y: (point2.y - view.y) * world() + size.h / 2 });
+  function draw() {
+    frame = 0;
+    if (!size.w) return;
+    view.z = clamp(view.z, ZOOM.min, ZOOM.max);
+    view.x = clamp(view.x, NW.x, SE.x);
+    view.y = clamp(view.y, NW.y, SE.y);
+    const tz = Math.round(view.z);
+    const n = 2 ** tz;
+    const side = world() / n;
+    const from = { x: Math.floor((view.x - size.w / 2 / world()) * n), y: Math.floor((view.y - size.h / 2 / world()) * n) };
+    const to = { x: Math.floor((view.x + size.w / 2 / world()) * n), y: Math.floor((view.y + size.h / 2 / world()) * n) };
+    const needed = /* @__PURE__ */ new Set();
+    for (let y = Math.max(0, from.y); y <= Math.min(n - 1, to.y); y += 1) {
+      for (let x = Math.max(0, from.x); x <= Math.min(n - 1, to.x); x += 1) {
+        const key = `${tz}/${x}/${y}`;
+        needed.add(key);
+        if (shown.has(key)) continue;
+        const tile = { tz, x, y, ready: false };
+        const done = () => {
+          tile.ready = true;
+          request();
+        };
+        tile.el = h("img", { alt: "", draggable: "false", src: `https://cyberjapandata.gsi.go.jp/xyz/pale/${key}.png`, onload: done, onerror: () => {
+          tile.el.style.visibility = "hidden";
+          done();
+        } });
+        shown.set(key, tile);
+        tiles.append(tile.el);
+      }
+    }
+    const complete = [...needed].every((key) => shown.get(key).ready);
+    for (const [key, tile] of shown) {
+      if (!needed.has(key) && (tile.tz === tz || complete)) {
+        tile.el.remove();
+        shown.delete(key);
+        continue;
+      }
+      const scale = world() / 2 ** tile.tz;
+      const at = toScreen({ x: tile.x / 2 ** tile.tz, y: tile.y / 2 ** tile.tz });
+      tile.el.style.cssText = `width:${scale + 0.6}px;height:${scale + 0.6}px;transform:translate(${at.x}px,${at.y}px);z-index:${tile.tz === tz ? 1 : 0};${tile.el.style.visibility === "hidden" ? "visibility:hidden" : ""}`;
+    }
+    if (zoomShown === null || Math.abs(zoomShown - view.z) > 0.02) {
+      zoomShown = view.z;
+      onzoom();
+    }
+    onmove(toScreen);
+  }
+  const request = () => {
+    frame ||= requestAnimationFrame(draw);
+  };
+  function zoomAt(z, px, py) {
+    const before = world();
+    const next = clamp(z, ZOOM.min, ZOOM.max);
+    const after = TILE * 2 ** next;
+    view.x += (px - size.w / 2) * (1 / before - 1 / after);
+    view.y += (py - size.h / 2) * (1 / before - 1 / after);
+    view.z = next;
+    request();
+  }
+  function fit(points) {
+    if (!size.w || !points.length) {
+      request();
+      return;
+    }
+    const xs = points.map((point2) => point2.x);
+    const ys = points.map((point2) => point2.y);
+    const wide = Math.max(Math.max(...xs) - Math.min(...xs), 1e-9);
+    const tall = Math.max(Math.max(...ys) - Math.min(...ys), 1e-9);
+    view.x = (Math.max(...xs) + Math.min(...xs)) / 2;
+    view.y = (Math.max(...ys) + Math.min(...ys)) / 2;
+    view.z = Math.min(Math.log2((size.w - 90) / wide / TILE), Math.log2((size.h - 100) / tall / TILE), 10);
+    request();
+  }
+  const fingers = /* @__PURE__ */ new Map();
+  let dragged = false;
+  const point = (event) => {
+    const box = surface.getBoundingClientRect();
+    return { x: event.clientX - box.left, y: event.clientY - box.top };
+  };
+  surface.addEventListener("pointerdown", (event) => {
+    if (fingers.size === 0) dragged = false;
+    const at = point(event);
+    fingers.set(event.pointerId, { ...at, startX: at.x, startY: at.y });
+  });
+  surface.addEventListener("pointermove", (event) => {
+    const old = fingers.get(event.pointerId);
+    if (!old) return;
+    const now = { ...point(event), startX: old.startX, startY: old.startY };
+    if (!dragged) {
+      if (fingers.size < 2 && Math.hypot(now.x - now.startX, now.y - now.startY) < 6) return;
+      dragged = true;
+    }
+    if (!surface.hasPointerCapture(event.pointerId)) surface.setPointerCapture(event.pointerId);
+    const other = [...fingers].find(([id]) => id !== event.pointerId)?.[1];
+    if (other) {
+      const was = Math.hypot(old.x - other.x, old.y - other.y);
+      const is = Math.hypot(now.x - other.x, now.y - other.y);
+      if (was > 0 && is > 0) zoomAt(view.z + Math.log2(is / was), (now.x + other.x) / 2, (now.y + other.y) / 2);
+      view.x -= (now.x - old.x) / 2 / world();
+      view.y -= (now.y - old.y) / 2 / world();
+    } else {
+      view.x -= (now.x - old.x) / world();
+      view.y -= (now.y - old.y) / world();
+    }
+    fingers.set(event.pointerId, now);
+    request();
+  });
+  for (const type of ["pointerup", "pointercancel"]) surface.addEventListener(type, (event) => fingers.delete(event.pointerId));
+  surface.addEventListener("click", (event) => {
+    if (dragged) {
+      event.stopPropagation();
+      event.preventDefault();
+      dragged = false;
+    }
+  }, true);
+  surface.addEventListener("wheel", (event) => {
+    event.preventDefault();
+    const at = point(event);
+    zoomAt(view.z - event.deltaY / 300, at.x, at.y);
+  }, { passive: false });
+  surface.addEventListener("dblclick", (event) => {
+    const at = point(event);
+    zoomAt(view.z + 1, at.x, at.y);
+  });
+  let started = null;
+  const watch = new ResizeObserver(() => {
+    size = { w: surface.clientWidth, h: surface.clientHeight };
+    if (started && size.w) {
+      const run = started;
+      started = null;
+      run();
+    }
+    request();
+  });
+  watch.observe(surface);
+  return {
+    el: surface,
+    marks,
+    toScreen,
+    fit,
+    onready: (run) => {
+      started = run;
+    },
+    zoomBy: (by) => zoomAt(view.z + by, size.w / 2, size.h / 2),
+    zoom: () => view.z,
+    stop: () => {
+      watch.disconnect();
+      cancelAnimationFrame(frame);
+    }
+  };
+}
+
+// insect-app/js/features/map/view.js
+var NEAR = 24;
+var year = "";
+var prefectureOf = (place) => place.label.match(/\[JAPAN:([^\]]+)\]/)?.[1] ?? "";
+function summarize(places, records) {
+  return places.flatMap((place) => {
+    const own = records.filter((record) => record.placeId === place.id);
+    if (!own.length) return [];
+    const kinds = /* @__PURE__ */ new Map();
+    for (const item of own.flatMap((record) => record.items)) {
+      const kind = kinds.get(item.name) ?? { name: item.name, id: item.insectId, count: 0 };
+      kind.count += item.count;
+      kinds.set(item.name, kind);
+    }
+    return [{ place, times: own.length, heads: headCount(own.flatMap((record) => record.items)), kinds: [...kinds.values()].sort((a, b) => b.count - a.count) }];
+  });
+}
+var placeCard = ({ place, times, heads, kinds }) => h(
+  "section",
+  { class: "panel map-place" },
+  h("h2", {}, place.name, h("span", { class: "year-sum" }, `${times}回・${kinds.length}種・${heads}頭`)),
+  kinds.length === 0 && h("p", { class: "is-blank" }, "まだここでは採れていません。"),
+  h("ul", { class: "place-sums" }, kinds.map((kind) => h(
+    "li",
+    {},
+    kind.id ? h("a", { href: `#/insects/${encodeURIComponent(kind.id)}` }, kind.name) : h("span", {}, kind.name),
+    h("span", {}, `${kind.count}頭`)
+  ))),
+  h("a", { class: "btn btn-quiet btn-wide", href: `#/places/${encodeURIComponent(place.id)}` }, "この場所の記録を見る")
+);
+async function mapView() {
+  const [allRecords, places] = await Promise.all([listRecords(), listPlaces()]);
+  const years = [...new Set(allRecords.map((record) => record.date.slice(0, 4)))];
+  if (year && !years.includes(year)) year = "";
+  const sums = summarize(places, allRecords.filter((record) => record.date.startsWith(year)));
+  const onMap = sums.filter(({ place: place2 }) => place2.lat !== null && place2.lng !== null).map((sum) => ({ ...sum, point: project(sum.place.lat, sum.place.lng) })).sort((a, b) => b.heads - a.heads);
+  const missing2 = sums.filter(({ place: place2 }) => place2.lat === null || place2.lng === null);
+  const max = Math.max(1, ...onMap.map((sum) => sum.heads));
+  const prefectures = new Set(onMap.map(({ place: place2 }) => prefectureOf(place2)).filter(Boolean)).size;
+  const detail = h("div", { class: "map-detail", role: "status" });
+  const intro = onMap.length ? "丸を押すと、そこで採れた虫が出ます。" : "記録した場所の位置が決まると、ここに丸が出ます。";
+  replace(detail, h("p", { class: "hint" }, intro));
+  let groups = [];
+  let chosen = null;
+  const map = tileMap({ label: "採集した場所の地図", onzoom: group, onmove: place });
+  function group() {
+    groups = [];
+    for (const sum of onMap) {
+      const at = map.toScreen(sum.point);
+      const near = groups.find((other) => {
+        const p = map.toScreen(other.point);
+        return Math.hypot(p.x - at.x, p.y - at.y) < NEAR;
+      });
+      if (near) near.members.push(sum);
+      else groups.push({ point: sum.point, members: [sum] });
+    }
+    const named = map.zoom() >= 7.5 || groups.length <= 6;
+    replace(map.marks, groups.map((item, i) => {
+      const heads = item.members.reduce((total, sum) => total + sum.heads, 0);
+      const side = heads ? Math.min(74, 24 + 44 * Math.sqrt(heads / max)) : 16;
+      const title = `${item.members[0].place.name}${item.members.length > 1 ? ` ほか${item.members.length - 1}か所` : ""}`;
+      item.el = h("button", {
+        type: "button",
+        class: `mark${heads ? "" : " mark-none"}`,
+        style: `z-index:${i + 1};--side:${side}px`,
+        "aria-label": `${title} ${heads}頭`,
+        "aria-pressed": String(item.members.some((sum) => sum.place.id === chosen)),
+        onclick: () => choose(item)
+      }, h("i", { style: `width:${side}px;height:${side}px` }, heads ? String(heads) : ""), named && h("span", {}, title));
+      return item.el;
+    }));
+  }
+  function place(toScreen) {
+    for (const item of groups) {
+      const at = toScreen(item.point);
+      item.el.style.transform = `translate(${at.x}px,${at.y}px)`;
+    }
+  }
+  function choose(item) {
+    chosen = item.members[0].place.id;
+    for (const other of groups) other.el.setAttribute("aria-pressed", String(other === item));
+    replace(detail, item.members.map(placeCard));
+    detail.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  map.onready(() => map.fit(onMap.map((sum) => sum.point)));
+  return {
+    title: "採集マップ",
+    tab: "records",
+    cleanup: map.stop,
+    el: h(
+      "div",
+      { class: "page" },
+      pageHeader("採集マップ", { fallback: "/records" }),
+      h(
+        "div",
+        { class: "map-head" },
+        h("p", {}, h("b", {}, String(onMap.length)), "か所", prefectures > 0 && [h("b", {}, String(prefectures)), "都道府県"]),
+        years.length > 1 && h(
+          "select",
+          { "aria-label": "表示する年", onchange: (event) => {
+            year = event.target.value;
+            reload();
+          } },
+          h("option", { value: "" }, "すべての年"),
+          years.map((value) => h("option", { value, selected: value === year }, `${value}年`))
+        )
+      ),
+      h(
+        "div",
+        { class: "map" },
+        map.el,
+        h(
+          "div",
+          { class: "map-buttons" },
+          h("button", { type: "button", "aria-label": "拡大", onclick: () => map.zoomBy(1) }, "＋"),
+          h("button", { type: "button", "aria-label": "縮小", onclick: () => map.zoomBy(-1) }, "−"),
+          onMap.length > 0 && h("button", { type: "button", class: "map-all", onclick: () => map.fit(onMap.map((sum) => sum.point)) }, "全体")
+        )
+      ),
+      h("p", { class: "map-credit" }, "地図：", h("a", { href: "https://maps.gsi.go.jp/development/ichiran.html", target: "_blank", rel: "noopener noreferrer" }, "国土地理院")),
+      detail,
+      missing2.length > 0 && h(
+        "section",
+        { class: "panel" },
+        h("h2", {}, "位置が決まっていない場所"),
+        h("ul", { class: "place-sums" }, missing2.map(({ place: item }) => h(
+          "li",
+          {},
+          h("span", {}, item.name),
+          h("button", { class: "text-btn", type: "button", onclick: async () => {
+            if (await editPlace(item.id)) reload();
+          } }, "位置を決める")
+        )))
+      )
+    )
+  };
+}
+var mapRoutes = [{ path: "/map", view: mapView }];
+
 // insect-app/js/features/labels/draw.js
 var DPI = 600;
 var mm = (value) => Math.round(value / 25.4 * DPI);
@@ -4222,21 +4668,21 @@ var ptToPx = (pt2) => pt2 / 72 * DPI;
 var SERIF = '"Times New Roman", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif';
 var ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 function labelDate(iso) {
-  const [year, month, day] = iso.split("-").map(Number);
-  return `${day}.${ROMAN[month - 1]}.${year}`;
+  const [year2, month, day] = iso.split("-").map(Number);
+  return `${day}.${ROMAN[month - 1]}.${year2}`;
 }
 function splitScientificName(value) {
   const found = value.match(/^([A-Z][a-zà-ÿ]+(?:\s+\([A-Z][a-zà-ÿ]+\))?(?:\s+[a-zà-ÿ-]+){1,2})(?=$|[\s,])(.*)$/);
   return found ? [found[1], found[2]] : [value, ""];
 }
-function labelLines({ label, date, elevation, scientificName, name }, { collector, year = (/* @__PURE__ */ new Date()).getFullYear() }) {
+function labelLines({ label, date, elevation, scientificName, name }, { collector, year: year2 = (/* @__PURE__ */ new Date()).getFullYear() }) {
   const place = elevation === null || !label ? label : `${label.replace(/,\s*$/, "")}, alt. ${elevation}m,`;
   const lines = [{ text: place, wrap: true }, { text: `${labelDate(date)}  ${collector} leg.` }];
   if (scientificName) {
     const [italic, rest] = splitScientificName(scientificName);
     lines.push({ text: italic, italic: true, rest });
   }
-  if (name) lines.push({ text: `(${name}) det. ${collector}, ${year}` });
+  if (name) lines.push({ text: `(${name}) det. ${collector}, ${year2}` });
   return lines;
 }
 function drawLabel(lines, { width, height, fontSize }) {
@@ -4298,6 +4744,85 @@ function drawLabel(lines, { width, height, fontSize }) {
   }
   return canvas;
 }
+
+// insect-app/js/features/box/view.js
+var WAYS = [{ id: "category", label: "仲間" }, { id: "year", label: "年" }, { id: "place", label: "場所" }];
+var way = "category";
+function boxes(insects, records, placeOf) {
+  const insectOf = new Map(insects.map((insect) => [insect.id, insect]));
+  const all = /* @__PURE__ */ new Map();
+  const add = (key, title, order, name, insect, count, record) => {
+    if (!all.has(key)) all.set(key, { title, order, specimens: /* @__PURE__ */ new Map() });
+    const inside = all.get(key).specimens;
+    const id = insect?.id ?? name;
+    const found = inside.get(id);
+    if (found) {
+      found.count += count;
+      if (record) found.record = record;
+    } else inside.set(id, { insect, name, count, record });
+  };
+  const categoryBox = (insect) => {
+    const at = CATEGORIES.findIndex((item) => item.id === (insect?.category ?? "other"));
+    return [CATEGORIES[at].id, CATEGORIES[at].label, at];
+  };
+  for (const record of records) {
+    for (const item of record.items) {
+      const insect = insectOf.get(item.insectId);
+      const name = insect?.name ?? item.name;
+      const place = placeOf.get(record.placeId);
+      const [key, title, order] = way === "category" ? categoryBox(insect) : way === "year" ? [record.date.slice(0, 4), `${record.date.slice(0, 4)}年`, -Number(record.date.slice(0, 4))] : [record.placeId, place?.name ?? "場所なし", 0];
+      add(key, title, order, name, insect, item.count, record);
+    }
+  }
+  if (way === "category") {
+    const recorded = new Set(records.flatMap((record) => record.items.map((item) => item.insectId)));
+    for (const insect of insects) if (insect.status === "collected" && !recorded.has(insect.id)) add(...categoryBox(insect), insect.name, insect, 0, null);
+  }
+  return [...all.values()].map((box) => ({ ...box, specimens: [...box.specimens.values()].reverse() })).sort((a, b) => a.order - b.order || b.specimens.length - a.specimens.length);
+}
+function specimen({ insect, name, count, record }, placeOf) {
+  const place = record && placeOf.get(record.placeId)?.name;
+  const body = [
+    h("span", { class: "mount" }, insect?.photos[0] ? photoImage(insect.photos[0]) : icon("bug"), h("i", { class: "pin", "aria-hidden": "true" })),
+    h("span", { class: "slip" }, h("b", {}, name), record && h("span", {}, labelDate(record.date)), place && h("span", {}, place), count > 1 && h("span", {}, `${count}頭`))
+  ];
+  return insect ? h("a", { class: "specimen", href: `#/insects/${encodeURIComponent(insect.id)}` }, body) : h("div", { class: "specimen" }, body);
+}
+async function boxView() {
+  const [insects, records, places] = await Promise.all([listInsects(), listRecords(), listPlaces()]);
+  const placeOf = new Map(places.map((place) => [place.id, place]));
+  const list = boxes(insects, records, placeOf);
+  const kinds = (/* @__PURE__ */ new Set([...insects.filter((insect) => insect.status === "collected").map((insect) => insect.name), ...records.flatMap((record) => record.items.map((item) => item.name))])).size;
+  const photos = list.flatMap((box) => box.specimens.map(({ insect }) => insect?.photos[0])).filter((photo) => photo?.url);
+  const credits = [...new Set(photos.map(credit))];
+  return {
+    title: "標本箱",
+    tab: "records",
+    el: h(
+      "div",
+      { class: "page" },
+      pageHeader("標本箱", { fallback: "/records" }),
+      h("div", { class: "tabs", role: "group", "aria-label": "箱の分け方" }, WAYS.map(({ id, label }) => h("button", {
+        type: "button",
+        "aria-pressed": String(id === way),
+        onclick: () => {
+          way = id;
+          reload();
+        }
+      }, label))),
+      way === "category" && kinds > 0 && h("p", { class: "count" }, `全部で${kinds}種`),
+      list.length === 0 && h("div", { class: "empty" }, h("p", {}, "まだ空っぽです。採集を記録すると、虫がここに並びます。"), h("a", { class: "btn", href: "#/records/new" }, "記録を書く")),
+      list.map((box) => h(
+        "section",
+        { class: "german-box" },
+        h("h2", {}, box.title, h("span", {}, `${box.specimens.length}種`)),
+        h("div", { class: "box-inside" }, box.specimens.map((item) => specimen(item, placeOf)))
+      )),
+      credits.length > 0 && h("details", { class: "howto" }, h("summary", {}, "写真の撮影者"), h("p", { class: "hint" }, credits.join("、")))
+    )
+  };
+}
+var boxRoutes = [{ path: "/box", view: boxView }];
 
 // insect-app/js/features/labels/pdf.js
 var A4 = { width: 210, height: 297 };
@@ -4635,7 +5160,9 @@ var routes2 = [
   ...insectRoutes,
   ...recordRoutes,
   ...placeRoutes,
-  ...labelRoutes
+  ...labelRoutes,
+  ...mapRoutes,
+  ...boxRoutes
 ];
 var nav = document.getElementById("nav");
 window.addEventListener("unhandledrejection", (event) => {
@@ -4652,7 +5179,7 @@ startRouter({
       "aria-current": tab.id === view.tab ? "page" : null
     }, icon(tab.icon), h("span", {}, tab.label))));
   }
-}).then(applyCorrections).then((changed) => changed && reload()).then(runLookups);
+}).then(applyCorrections).then((changed) => changed && !document.querySelector("dialog[open]") && reload()).then(runLookups);
 registerServiceWorker();
 </script>
 </body>
