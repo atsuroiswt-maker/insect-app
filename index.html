@@ -294,6 +294,15 @@ textarea { display: block; resize: vertical; line-height: 1.7; }
 .zukan-link b { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
 .photo-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
 .photo-tools .btn { min-height: 44px; padding: 4px 8px; border-color: var(--line); font-size: 15px; }
+
+a.notice { color: inherit; text-decoration: none; }
+.group-check { display: flex; align-items: center; gap: 12px; min-height: 56px; border-top: 1px solid var(--line); }
+.group-check:first-of-type { border-top: 0; }
+.group-check input { width: 26px; height: 26px; flex: none; accent-color: var(--forest); }
+.group-check b { display: block; }
+.group-check span { flex: 1; }
+.group-check small { display: block; color: var(--ink-soft); font-size: 14px; overflow: hidden; }
+.group-check em { flex: none; font-style: normal; }
 </style>
 </head>
 <body>
@@ -711,8 +720,11 @@ var CATEGORIES = [
   { id: "stag", label: "クワガタムシ" },
   { id: "jewel", label: "タマムシ" },
   { id: "diving", label: "ゲンゴロウ" },
+  { id: "aquatic", label: "その他の水生昆虫" },
+  { id: "rhino", label: "カブトムシ" },
+  { id: "dung", label: "糞虫" },
   { id: "scarab", label: "コガネムシ" },
-  { id: "ground", label: "ゴミムシ" },
+  { id: "ground", label: "オサムシ・ゴミムシ" },
   { id: "beetle", label: "その他の甲虫" },
   { id: "butterfly", label: "チョウ" },
   { id: "moth", label: "ガ" },
@@ -823,34 +835,32 @@ function formatMonths(months) {
 
 // insect-app/js/features/insects/seed.js
 var INITIAL = [
-  ["トゲフタオタマムシ", "jewel"],
-  ["エゾゲンゴロウモドキモドキ", "diving"],
-  ["オオイチモンジシマゲンゴロウ", "diving"],
-  ["メススジゲンゴロウ", "diving"],
-  ["オオチャイロハナムグリ", "scarab"],
-  ["ヒメオオクワガタ", "stag"],
-  ["ツジウス等ヒゲナガコバネカミキリ系", "longhorn", true],
-  ["ヒラヤマコブハナカミキリ", "longhorn"],
-  ["イッシキキモンカミキリ", "longhorn"],
-  ["ヘリウスハナカミキリ", "longhorn"],
-  ["ミヤマツヤハダクワガタ", "stag"],
-  ["ルリクワガタ", "stag"],
-  ["春の三大蛾", "moth", true],
-  ["セアカオサムシ", "ground"],
-  ["オオヒョウタンゴミムシ", "ground"]
+  ["トゲフタオタマムシ", "jewel", "initial-01"],
+  ["エゾゲンゴロウモドキモドキ", "diving", "initial-02"],
+  ["オオイチモンジシマゲンゴロウ", "diving", "initial-03"],
+  ["メススジゲンゴロウ", "diving", "initial-04"],
+  ["オオチャイロハナムグリ", "scarab", "initial-05"],
+  ["ヒメオオクワガタ", "stag", "initial-06"],
+  ["オニヒゲナガコバネカミキリ", "longhorn", "split-oni"],
+  ["コジマヒゲナガコバネカミキリ", "longhorn", "split-kojima"],
+  ["クロツヤヒゲナガコバネカミキリ", "longhorn", "split-kurotsuya"],
+  ["ホソツヤヒゲナガコバネカミキリ", "longhorn", "split-hosotsuya"],
+  ["ヒラヤマコブハナカミキリ", "longhorn", "initial-08"],
+  ["イッシキキモンカミキリ", "longhorn", "initial-09"],
+  ["ヘリウスハナカミキリ", "longhorn", "initial-10"],
+  ["ミヤマツヤハダクワガタ", "stag", "initial-11"],
+  ["ルリクワガタ", "stag", "initial-12"],
+  ["イボタガ", "moth", "split-ibota"],
+  ["オオシモフリスズメ", "moth", "split-oosimofuri"],
+  ["エゾヨツメ", "moth", "split-ezoyotsume"],
+  ["セアカオサムシ", "ground", "initial-14"],
+  ["オオヒョウタンゴミムシ", "ground", "initial-15"]
 ];
 function seedInsects() {
   const base = Date.now();
-  return INITIAL.map(([name, category, isGroup = false], i) => {
+  return INITIAL.map(([name, category, id], i) => {
     const at = new Date(base + i).toISOString();
-    return normalizeInsect({
-      id: `initial-${String(i + 1).padStart(2, "0")}`,
-      name,
-      category,
-      isGroup,
-      createdAt: at,
-      updatedAt: at
-    });
+    return normalizeInsect({ id, name, category, createdAt: at, updatedAt: at });
   });
 }
 
@@ -1178,7 +1188,8 @@ async function scientificNameOf(name) {
 }
 
 // insect-app/js/features/lookup/index.js
-var PHOTOS = 3;
+var PHOTOS = { wanted: 3, others: 1 };
+var WORKERS = 3;
 var MIN_RECORDS = 20;
 var BUTTERFLIES = ["Papilionidae", "Pieridae", "Lycaenidae", "Nymphalidae", "Hesperiidae", "Riodinidae"];
 var FAMILIES = {
@@ -1186,6 +1197,9 @@ var FAMILIES = {
   Lucanidae: "stag",
   Buprestidae: "jewel",
   Dytiscidae: "diving",
+  Noteridae: "diving",
+  Geotrupidae: "dung",
+  Bolboceratidae: "dung",
   Scarabaeidae: "scarab",
   Cetoniidae: "scarab",
   Rutelidae: "scarab",
@@ -1193,8 +1207,27 @@ var FAMILIES = {
   Dynastidae: "scarab",
   Carabidae: "ground"
 };
+var AQUATIC = ["Hydrophilidae", "Gyrinidae", "Haliplidae", "Nepidae", "Belostomatidae", "Notonectidae", "Corixidae", "Gerridae", "Naucoridae", "Aphelocheiridae"];
+var GENERA = {
+  Trypoxylus: "rhino",
+  Eophileurus: "rhino",
+  Oryctes: "rhino",
+  Onthophagus: "dung",
+  Parascatonomus: "dung",
+  Copris: "dung",
+  Caccobius: "dung",
+  Liatongus: "dung",
+  Panelus: "dung",
+  Aphodius: "dung",
+  Phaeaphodius: "dung",
+  Labarrus: "dung"
+};
 var ORDERS = { Coleoptera: "beetle", Lepidoptera: "moth", Odonata: "dragonfly", Hemiptera: "bug", Orthoptera: "grasshopper" };
-var categoryOf = (taxon) => BUTTERFLIES.includes(taxon.family) ? "butterfly" : FAMILIES[taxon.family] ?? ORDERS[taxon.order] ?? "other";
+function categoryOf(taxon) {
+  if (BUTTERFLIES.includes(taxon.family)) return "butterfly";
+  if (AQUATIC.includes(taxon.family)) return "aquatic";
+  return GENERA[taxon.genus] ?? FAMILIES[taxon.family] ?? ORDERS[taxon.order] ?? "other";
+}
 function monthsFromRecords(counts) {
   if (counts.reduce((sum, n) => sum + n, 0) < MIN_RECORDS) return [];
   const line = Math.max(2, Math.max(...counts) * 0.1);
@@ -1212,11 +1245,11 @@ async function findTaxon(insect) {
   const scientific = await scientificNameOf(insect.name);
   return scientific ? findByScientificName(scientific) : null;
 }
-async function findPhotos(taxon) {
-  const photos = await insectPhotos(taxon.key, PHOTOS);
+async function findPhotos(taxon, wanted) {
+  const photos = await insectPhotos(taxon.key, wanted);
   if (photos.length) return photos;
   try {
-    return (await searchPhotos(`"${taxon.canonicalName}"`, 6)).slice(0, PHOTOS);
+    return (await searchPhotos(`"${taxon.canonicalName}"`, 6)).slice(0, wanted);
   } catch {
     return [];
   }
@@ -1233,13 +1266,13 @@ async function lookUpInsect(id) {
   const [family, counts, photos] = await Promise.all([
     familyName(taxon),
     monthlyRecords(taxon.key),
-    insect.photos.length ? [] : findPhotos(taxon)
+    insect.photos.length ? [] : findPhotos(taxon, insect.wanted ? PHOTOS.wanted : PHOTOS.others)
   ]);
   await Promise.all(photos.map(keepOffline));
   const page = `https://www.gbif.org/species/${taxon.key}`;
   await updateInsect(id, (now) => {
     const patch = { lookup: { state: "done", at }, records: { counts, at, url: page } };
-    if (!now.scientificName) patch.scientificName = taxon.scientificName;
+    if (!now.scientificName || now.scientificName === taxon.canonicalName) patch.scientificName = taxon.scientificName;
     if (!now.family) patch.family = family;
     if (!now.genus) patch.genus = taxon.genus ?? "";
     if (now.category === "other") patch.category = categoryOf(taxon);
@@ -1274,29 +1307,35 @@ var isWaiting = (insect) => !insect.isGroup && (!insect.lookup || insect.lookup.
 async function runLookups() {
   if (running || !navigator.onLine) return;
   running = true;
-  const failed2 = /* @__PURE__ */ new Set();
+  const tried = /* @__PURE__ */ new Set();
   let failures = 0;
   let done = 0;
   try {
-    for (; ; ) {
-      const waiting = (await listInsects()).filter((insect2) => isWaiting(insect2) && !failed2.has(insect2.id));
-      if (!waiting.length || failures >= 3) break;
-      const [insect] = waiting;
-      progress = { active: true, done, total: done + waiting.length, name: insect.name };
-      notify();
-      try {
-        await lookUpInsect(insect.id);
-        failures = 0;
-      } catch (error) {
-        console.warn("調べられませんでした", insect.name, error);
-        failed2.add(insect.id);
-        failures += 1;
-      }
-      done += 1;
-      notify(insect.id);
-      await new Promise((resolve) => {
-        setTimeout(resolve, 250);
-      });
+    while (failures < 5) {
+      const waiting = (await listInsects()).filter((insect) => isWaiting(insect) && !tried.has(insect.id)).sort((a, b) => Number(b.wanted) - Number(a.wanted));
+      if (!waiting.length) break;
+      const total = done + waiting.length;
+      const work = async () => {
+        while (waiting.length && failures < 5) {
+          const insect = waiting.shift();
+          tried.add(insect.id);
+          progress = { active: true, done, total, name: insect.name };
+          notify();
+          try {
+            await lookUpInsect(insect.id);
+            failures = 0;
+          } catch (error) {
+            console.warn("調べられませんでした", insect.name, error);
+            failures += 1;
+          }
+          done += 1;
+          notify(insect.id);
+          await new Promise((resolve) => {
+            setTimeout(resolve, 250);
+          });
+        }
+      };
+      await Promise.all(Array.from({ length: WORKERS }, work));
     }
   } finally {
     running = false;
@@ -2438,6 +2477,7 @@ async function bulkView() {
       "form",
       { class: "page has-bar", onsubmit: save },
       pageHeader("まとめて追加", { fallback: "/insects" }),
+      h("a", { class: "notice", href: "#/insects/catalog" }, h("span", {}, "タマムシ・カミキリ・クワガタ・水生昆虫・糞虫などは、用意した一覧から一気に追加できます。"), h("b", {}, "一覧から追加する")),
       h("section", { class: "panel" }, h("h2", {}, "虫の名前"), area, summary),
       h(
         "section",
@@ -2460,10 +2500,124 @@ async function bulkView() {
   };
 }
 
+// insect-app/js/features/insects/catalog-view.js
+var SEEN = "catalogVersion";
+async function load() {
+  try {
+    const response = await fetch("catalog.json", { cache: "no-store" });
+    if (!response.ok) return null;
+    const data = await response.json();
+    return data?.app === "insect-notebook" && data.kind === "catalog" && Array.isArray(data.groups) ? data : null;
+  } catch {
+    return null;
+  }
+}
+function onlyNew(data, insects) {
+  const names = new Set(insects.map((insect) => fold(insect.name)));
+  return data.groups.map((group) => ({ ...group, items: group.items.filter(([name]) => !names.has(fold(name))) }));
+}
+function catalogNotice(insects) {
+  const slot = h("div", { class: "notice-slot" });
+  Promise.all([load(), getMeta(SEEN)]).then(([data, seen]) => {
+    if (!data || data.version === seen) return;
+    const count = onlyNew(data, insects).reduce((sum, group) => sum + group.items.length, 0);
+    if (count) replace(slot, h("a", { class: "notice", href: "#/insects/catalog" }, h("span", {}, `日本の虫${count}種を、図鑑に一気に追加できます。`), h("b", {}, "一覧を見て追加する")));
+  }).catch((error) => console.error(error));
+  return slot;
+}
+async function catalogView() {
+  const [data, insects] = await Promise.all([load(), listInsects()]);
+  const header = pageHeader("一覧から追加", { fallback: "/insects" });
+  if (!data) {
+    return {
+      title: "一覧から追加",
+      tab: "insects",
+      el: h("div", { class: "page" }, header, h("div", { class: "empty" }, h("p", {}, "一覧を読み込めませんでした。電波のある場所で開いてください。")))
+    };
+  }
+  const groups = onlyNew(data, insects);
+  const chosen = new Set(groups.filter((group) => group.items.length).map((group) => group.id));
+  const submit = h("button", { class: "btn btn-primary", type: "submit" });
+  let saving = false;
+  const picked = () => groups.filter((group) => chosen.has(group.id));
+  function draw() {
+    const count = picked().reduce((sum, group) => sum + group.items.length, 0);
+    submit.disabled = count === 0;
+    submit.textContent = count ? `${count}種を追加` : "追加する虫がありません";
+  }
+  async function save(event) {
+    event.preventDefault();
+    if (saving) return;
+    saving = true;
+    try {
+      const base = Date.now();
+      const added = picked().flatMap((group) => group.items.map(([name, scientificName, law]) => ({
+        name,
+        scientificName,
+        category: group.category,
+        wanted: false,
+        lookup: { state: "pending" },
+        memo: law ? data.lawNote : ""
+      }))).map((insect, i) => {
+        const at = new Date(base + i).toISOString();
+        return normalizeInsect({ ...insect, createdAt: at, updatedAt: at });
+      });
+      await saveInsects(added);
+      await setMeta(SEEN, data.version);
+      presetFilters({}, false);
+      await replaceWith("/insects");
+      toast(`${added.length}種を追加しました。写真や時期を順番に調べます`);
+      runLookups();
+    } finally {
+      saving = false;
+    }
+  }
+  draw();
+  return {
+    title: "一覧から追加",
+    tab: "insects",
+    hideNav: true,
+    el: h(
+      "form",
+      { class: "page has-bar", onsubmit: save },
+      header,
+      h("p", { class: "lead" }, "チェックした仲間を「それ以外」に追加します。登録済みの虫は重なりません。"),
+      h("section", { class: "panel" }, groups.map((group) => h(
+        "label",
+        { class: "group-check" },
+        h("input", {
+          type: "checkbox",
+          checked: chosen.has(group.id),
+          disabled: !group.items.length,
+          onchange: (event) => {
+            if (event.target.checked) chosen.add(group.id);
+            else chosen.delete(group.id);
+            draw();
+          }
+        }),
+        h("span", {}, h("b", {}, group.label), h("small", {}, group.items.length ? `${group.items.slice(0, 3).map(([name]) => name).join("、")} など` : "すべて登録済み")),
+        h("em", {}, `${group.items.length}種`)
+      ))),
+      h("p", { class: "hint" }, "日本で記録の多い種を中心に選んでいます。法律で捕獲が禁止されている種は外しましたが、自治体の条例や保護区の規制は調べていません。採集の前に確認してください。"),
+      h("p", { class: "hint" }, "写真と時期は、アプリを開いている間に順番に調べます。数が多いと時間と通信量がかかるので、Wi-Fiがおすすめです。閉じても、次に開いたときに続きから調べます。"),
+      h("div", { class: "bottom-bar" }, h(
+        "div",
+        { class: "actions" },
+        h("button", { class: "btn btn-quiet", type: "button", onclick: async () => {
+          await setMeta(SEEN, data.version);
+          back("/insects");
+        } }, "今はしない"),
+        submit
+      ))
+    )
+  };
+}
+
 // insect-app/js/features/insects/index.js
 var insectRoutes = [
   { path: "/insects", view: listView },
   { path: "/insects/new", view: formView },
+  { path: "/insects/catalog", view: catalogView },
   { path: "/insects/bulk", view: bulkView },
   { path: "/insects/:id/edit", view: formView },
   { path: "/insects/:id", view: detailView }
@@ -2471,7 +2625,7 @@ var insectRoutes = [
 
 // insect-app/js/features/research/index.js
 var APPLIED = "researchVersion";
-async function load() {
+async function load2() {
   try {
     const response = await fetch("research.json", { cache: "no-store" });
     if (!response.ok) return null;
@@ -2482,9 +2636,45 @@ async function load() {
   }
 }
 async function applyCorrections() {
-  for (const { id, field, from, to } of (await load())?.corrections ?? []) {
-    if ((await getInsect(id))?.[field] === from) await updateInsect(id, { [field]: to }, { quiet: true });
+  const data = await load2();
+  let changed = false;
+  for (const { id, field, from, to } of data?.corrections ?? []) {
+    if ((await getInsect(id))?.[field] === from) {
+      await updateInsect(id, { [field]: to }, { quiet: true });
+      changed = true;
+    }
   }
+  for (const split2 of data?.splits ?? []) changed = await splitGroup(split2, data.insects) || changed;
+  return changed;
+}
+async function splitGroup({ from, label, oldNote, oldUrls, into }, details) {
+  const group = await getInsect(from);
+  if (!group || group.splitDone) return false;
+  const all = await listInsects();
+  const created = [];
+  for (const [i, id] of into.entries()) {
+    const found = details.find((item) => item.id === id);
+    if (!found || all.some((insect2) => insect2.id === id || insect2.name === found.name)) continue;
+    const at = new Date(Date.parse(group.createdAt) + i / 10).toISOString();
+    const insect = normalizeInsect({
+      id,
+      name: found.name,
+      category: found.category,
+      wanted: group.wanted,
+      priority: group.priority,
+      lookup: { state: "pending" },
+      createdAt: at,
+      updatedAt: at
+    });
+    created.push(fillBlanks(insect, found, await resolveTrees(found.trees ?? [])));
+  }
+  await saveInsects(created);
+  const memo = group.memo.trim();
+  const mine = memo && memo !== oldNote.trim() || group.status !== "uncollected" || group.name !== label || group.photos.length > 0 || group.references.some((ref) => !oldUrls.includes(ref.url));
+  if (mine) await updateInsect(from, { wanted: false, splitDone: true }, { quiet: true });
+  else await deleteInsect(from);
+  toast(`「${label}」を${into.length}種に分けました`);
+  return true;
 }
 var FILLABLE = ["scientificName", "family", "genus", "hostPlants", "habitat", "method"];
 function fillBlanks(insect, found, treeIds) {
@@ -2524,7 +2714,7 @@ async function confirmAndApply(data, done) {
 }
 function researchNotice(done) {
   const slot = h("div", { class: "notice-slot" });
-  Promise.all([load(), getMeta(APPLIED)]).then(([data, applied]) => {
+  Promise.all([load2(), getMeta(APPLIED)]).then(([data, applied]) => {
     if (!data || data.version === applied) return;
     replace(slot, h(
       "button",
@@ -2537,7 +2727,7 @@ function researchNotice(done) {
 }
 function researchSection(done) {
   const slot = h("div");
-  Promise.all([load(), getMeta(APPLIED)]).then(([data, applied]) => {
+  Promise.all([load2(), getMeta(APPLIED)]).then(([data, applied]) => {
     if (!data) return;
     replace(slot, h(
       "section",
@@ -2581,6 +2771,7 @@ async function homeView() {
       ),
       banner.el,
       researchNotice(() => replaceWith("/")),
+      catalogNotice(all),
       candidates.length ? cardList(candidates) : h(
         "div",
         { class: "empty" },
@@ -2866,7 +3057,7 @@ startRouter({
       "aria-current": tab.id === view.tab ? "page" : null
     }, icon(tab.icon), h("span", {}, tab.label))));
   }
-}).then(applyCorrections).then(runLookups);
+}).then(applyCorrections).then((changed) => changed && reload()).then(runLookups);
 registerServiceWorker();
 </script>
 </body>

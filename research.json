@@ -201,25 +201,6 @@
    "note": "【調査 2026-12-23】\n発生時期：福島県檜枝岐で10月中旬の採集例がある。時期の全体は確認できず空欄にした。\n京都府では絶滅寸前種。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
   },
   {
-   "id": "initial-07",
-   "scientificName": "",
-   "family": "カミキリムシ科",
-   "genus": "",
-   "months": [],
-   "hostPlants": "",
-   "trees": [],
-   "habitat": "",
-   "method": "",
-   "references": [
-    {
-     "url": "https://orau98.github.io/en/meta/longhornbeetle/molorchus-molorchus-kojimai-matsushita-1939.html",
-     "siteName": "orau98.github.io（昆虫と植物のデータ集）",
-     "note": "コジマヒゲナガコバネカミキリの時期"
-    }
-   ],
-   "note": "【調査 2026-12-23】\n複数種を含む管理名なので、特定の種の情報は入れていない。\n参考：コジマヒゲナガコバネカミキリ Molorchus kojimai は4〜6月という資料がある。\n「ツジウス」に当たる種の信頼できる情報は見つからなかった。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
-  },
-  {
    "id": "initial-08",
    "scientificName": "Enoploderes bicolor Ohbayashi",
    "family": "カミキリムシ科",
@@ -399,72 +380,6 @@
    "note": "【調査 2026-12-23】\n発生時期：京都府芦生で5月下旬頃から活動を始める。終わりの時期は確認できず、5月だけ入れた。\nコルリクワガタとの違い：やや大きく、前胸背板の後ろの縁が丸くて突起がない。\n種の学名は確認した範囲に載っていなかったので空欄にした。\n材割り採集は、京都府が生存への脅威に挙げている。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
   },
   {
-   "id": "initial-13",
-   "scientificName": "",
-   "family": "",
-   "genus": "",
-   "months": [
-    3,
-    4,
-    5,
-    6
-   ],
-   "hostPlants": "イボタガ：イボタノキ、ネズミモチ、キンモクセイなどモクセイ科。オオシモフリスズメ：サクラ類。エゾヨツメ：カバノキ類、ハンノキ類、ブナ科など。",
-   "trees": [
-    {
-     "name": "イボタノキ",
-     "photoQuery": "Ligustrum obtusifolium"
-    },
-    {
-     "name": "ネズミモチ",
-     "photoQuery": "Ligustrum japonicum"
-    },
-    {
-     "name": "サクラ類",
-     "photoQuery": "Prunus jamasakura"
-    },
-    {
-     "name": "ハンノキ類",
-     "photoQuery": "Alnus japonica"
-    }
-   ],
-   "habitat": "森林、山地、林縁、里山。",
-   "method": "街灯や自動販売機の灯り、ライトトラップを見る。エゾヨツメは日没直後、イボタガは22時前後によく来るといわれる。",
-   "references": [
-    {
-     "url": "https://hanamokusanpo.jp/other_book/23643",
-     "siteName": "花木散歩（イボタガ）",
-     "note": "三大蛾の内訳、イボタガの時期と食樹"
-    },
-    {
-     "url": "https://www.shigei.or.jp/ento_museum/sekai07.htm",
-     "siteName": "倉敷昆虫館",
-     "note": "3種の学名と時期（岡山）"
-    },
-    {
-     "url": "https://www.iida-museum.org/wp-content/uploads/2024/04/240401オオシモフリスズメ.pdf",
-     "siteName": "飯田市美術博物館",
-     "note": "オオシモフリスズメの分布"
-    },
-    {
-     "url": "https://animals-guide.jp/spring-three-major-moths-japan/",
-     "siteName": "春の三大蛾の解説記事",
-     "note": "3種の時期と食樹"
-    },
-    {
-     "url": "https://pljbnature.com/entry/2026/04/14/133600",
-     "siteName": "蓼食う虫も好き好き（個人ブログ）",
-     "note": "灯りに来る時間帯"
-    },
-    {
-     "url": "https://iga72.xsrv.jp/2020/02/29/beautiful-moths-of-japan/",
-     "siteName": "個人ブログ（日本の美しい蛾）",
-     "note": "オオシモフリスズメの食樹"
-    }
-   ],
-   "note": "【調査 2026-12-23】\n3種をまとめた管理名。発生時期は3種を合わせた範囲。\n・イボタガ Brahmaea japonica：3〜6月\n・オオシモフリスズメ Langia zenzeroides：3〜4月。関東にはいない（飯田市美術博物館）\n・エゾヨツメ Aglia japonica：3月下旬〜5月。標高が高いほど遅い\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
-  },
-  {
    "id": "initial-14",
    "scientificName": "Carabus (Hemicarabus) tuberculosus Dejean, 1829",
    "family": "オサムシ科",
@@ -536,6 +451,286 @@
     }
    ],
    "note": "【調査 2026-12-23】\n発生時期：石川県で6月〜11月上旬。新成虫は8月下旬頃から。\n環境省：準絶滅危惧。石川県では絶滅危惧II類、京都府では絶滅寸前種、兵庫県ではAランク。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
+  },
+  {
+   "id": "split-oni",
+   "scientificName": "Molorchus pinivorus Takakuwa & Ikeda, 1980",
+   "family": "カミキリムシ科",
+   "genus": "Molorchus",
+   "months": [
+    5,
+    6
+   ],
+   "hostPlants": "モミ、ウラジロモミ、トウヒ、カラマツ、アカマツなどマツ科の枯れ木（幼虫）",
+   "trees": [
+    {
+     "name": "モミ",
+     "photoQuery": "Abies firma"
+    },
+    {
+     "name": "カラマツ",
+     "photoQuery": "Larix kaempferi"
+    },
+    {
+     "name": "アカマツ",
+     "photoQuery": "Pinus densiflora"
+    },
+    {
+     "name": "トウヒ",
+     "photoQuery": "Picea jezoensis hondoensis"
+    }
+   ],
+   "habitat": "主に亜高山帯の針葉樹林。",
+   "method": "針葉樹の伐採木・倒木・土場に来る成虫を探す。",
+   "references": [
+    {
+     "url": "https://atact.jp/cerambycidae/onihigenagakobane/",
+     "siteName": "atact.jp",
+     "note": "時期（5〜6月）、環境、樹種"
+    },
+    {
+     "url": "https://smallzoo.net/onihigenagakobanekamikiri",
+     "siteName": "スモールズー",
+     "note": "愛称、分布、樹種"
+    }
+   ],
+   "note": "【調査 2026-12-24】\n愛称は「ピニボラ」。\n学名は Glaphyra 属とする資料もある。分布は本州中部とされる。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。",
+   "name": "オニヒゲナガコバネカミキリ",
+   "category": "longhorn"
+  },
+  {
+   "id": "split-kojima",
+   "scientificName": "Molorchus kojimai (Matsushita, 1939)",
+   "family": "カミキリムシ科",
+   "genus": "Molorchus",
+   "months": [
+    4,
+    5,
+    6
+   ],
+   "hostPlants": "クリ、ミズキなどの広葉樹（幼虫）",
+   "trees": [
+    {
+     "name": "クリ",
+     "photoQuery": "Castanea crenata"
+    },
+    {
+     "name": "ミズキ",
+     "photoQuery": "Cornus controversa"
+    }
+   ],
+   "habitat": "",
+   "method": "カエデの花をすくう。",
+   "references": [
+    {
+     "url": "https://smallzoo.net/kojimahigenagakobanekamikiri",
+     "siteName": "スモールズー",
+     "note": "時期、樹種"
+    },
+    {
+     "url": "https://orau98.github.io/en/meta/longhornbeetle/molorchus-molorchus-kojimai-matsushita-1939.html",
+     "siteName": "orau98.github.io（昆虫と植物のデータ集）",
+     "note": "時期（4〜6月）"
+    },
+    {
+     "url": "https://smallzoo.net/hosotsuyahigenagakobanekamikiri",
+     "siteName": "スモールズー",
+     "note": "カエデの花での採集例"
+    }
+   ],
+   "note": "【調査 2026-12-24】\n発生時期：4〜5月に見かけるとする記事と、4〜6月とする資料がある。\n学名は Glaphyra kojimai とする資料もある。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。",
+   "name": "コジマヒゲナガコバネカミキリ",
+   "category": "longhorn"
+  },
+  {
+   "id": "split-kurotsuya",
+   "scientificName": "Molorchus hattorii Ohbayashi, 1953",
+   "family": "カミキリムシ科",
+   "genus": "Molorchus",
+   "months": [],
+   "hostPlants": "アキグミ、ナツグミなどグミ科（幼虫）",
+   "trees": [
+    {
+     "name": "アキグミ",
+     "photoQuery": "Elaeagnus umbellata"
+    },
+    {
+     "name": "ナツグミ",
+     "photoQuery": "Elaeagnus multiflora"
+    }
+   ],
+   "habitat": "アキグミが群生する河川敷など。",
+   "method": "",
+   "references": [
+    {
+     "url": "https://smallzoo.net/kurotsuyahigenagakobanekamikiri",
+     "siteName": "スモールズー",
+     "note": "学名、樹種、分布"
+    }
+   ],
+   "note": "【調査 2026-12-24】\n学名は Glaphyra hattorii とする資料もある。分布は本州とされる。\n発生時期は、月まで書いた資料が見つからなかった。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。",
+   "name": "クロツヤヒゲナガコバネカミキリ",
+   "category": "longhorn"
+  },
+  {
+   "id": "split-hosotsuya",
+   "scientificName": "Molorchus nitidus Obika, 1973",
+   "family": "カミキリムシ科",
+   "genus": "Molorchus",
+   "months": [],
+   "hostPlants": "エゾエノキなど（幼虫）",
+   "trees": [
+    {
+     "name": "エゾエノキ",
+     "photoQuery": "Celtis jessoensis"
+    }
+   ],
+   "habitat": "エゾエノキの生える低山地から山地（九州亜種）。",
+   "method": "カエデやミズキの花をすくう。",
+   "references": [
+    {
+     "url": "https://smallzoo.net/hosotsuyahigenagakobanekamikiri",
+     "siteName": "スモールズー",
+     "note": "樹種、カエデ・ミズキの花"
+    },
+    {
+     "url": "https://www.rdb-oita.jp/data/10172/",
+     "siteName": "レッドデータブックおおいた",
+     "note": "九州亜種の環境"
+    },
+    {
+     "url": "https://nar1326.hatenablog.com/entry/20150502/1430574791",
+     "siteName": "ごみだまろぐ（個人ブログ）",
+     "note": "5月上旬、午後も飛来"
+    }
+   ],
+   "note": "【調査 2026-12-24】\n学名は Glaphyra nitida とする資料もある。\n九州の亜種（通称アダチイ、ヒコサン）は、5月上旬にカエデの花での採集例がある。大分県では準絶滅危惧。\n昼過ぎまで花に飛んで来るという採集記がある。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。",
+   "name": "ホソツヤヒゲナガコバネカミキリ",
+   "category": "longhorn"
+  },
+  {
+   "id": "split-ibota",
+   "scientificName": "Brahmaea japonica Butler, 1873",
+   "family": "",
+   "genus": "",
+   "months": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "hostPlants": "イボタノキ、ネズミモチ、キンモクセイなどモクセイ科（幼虫）",
+   "trees": [
+    {
+     "name": "イボタノキ",
+     "photoQuery": "Ligustrum obtusifolium"
+    },
+    {
+     "name": "ネズミモチ",
+     "photoQuery": "Ligustrum japonicum"
+    }
+   ],
+   "habitat": "",
+   "method": "街灯や自動販売機の灯り、ライトトラップを見る。",
+   "references": [
+    {
+     "url": "https://hanamokusanpo.jp/other_book/23643",
+     "siteName": "花木散歩（イボタガ）",
+     "note": "三大蛾の内訳、イボタガの時期と食樹"
+    },
+    {
+     "url": "https://www.shigei.or.jp/ento_museum/sekai07.htm",
+     "siteName": "倉敷昆虫館",
+     "note": "3種の学名と時期（岡山）"
+    },
+    {
+     "url": "https://pljbnature.com/entry/2026/04/14/133600",
+     "siteName": "蓼食う虫も好き好き（個人ブログ）",
+     "note": "灯りに来る時間帯"
+    }
+   ],
+   "note": "【調査 2026-12-24】\n春の三大蛾の1つ。灯りには22時前後によく来るといわれる。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。",
+   "name": "イボタガ",
+   "category": "moth"
+  },
+  {
+   "id": "split-oosimofuri",
+   "scientificName": "Langia zenzeroides Moore, 1872",
+   "family": "",
+   "genus": "",
+   "months": [
+    3,
+    4
+   ],
+   "hostPlants": "サクラ類（幼虫）",
+   "trees": [
+    {
+     "name": "サクラ類",
+     "photoQuery": "Prunus jamasakura"
+    }
+   ],
+   "habitat": "",
+   "method": "街灯や自動販売機の灯り、ライトトラップを見る。",
+   "references": [
+    {
+     "url": "https://www.shigei.or.jp/ento_museum/sekai07.htm",
+     "siteName": "倉敷昆虫館",
+     "note": "3種の学名と時期（岡山）"
+    },
+    {
+     "url": "https://www.iida-museum.org/wp-content/uploads/2024/04/240401オオシモフリスズメ.pdf",
+     "siteName": "飯田市美術博物館",
+     "note": "オオシモフリスズメの分布"
+    },
+    {
+     "url": "https://iga72.xsrv.jp/2020/02/29/beautiful-moths-of-japan/",
+     "siteName": "個人ブログ（日本の美しい蛾）",
+     "note": "オオシモフリスズメの食樹"
+    }
+   ],
+   "note": "【調査 2026-12-24】\n春の三大蛾の1つ。関東にはいない（飯田市美術博物館）。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。",
+   "name": "オオシモフリスズメ",
+   "category": "moth"
+  },
+  {
+   "id": "split-ezoyotsume",
+   "scientificName": "Aglia japonica Leech",
+   "family": "",
+   "genus": "",
+   "months": [
+    3,
+    4,
+    5
+   ],
+   "hostPlants": "カバノキ類、ハンノキ類、ブナ科など（幼虫）",
+   "trees": [
+    {
+     "name": "ハンノキ類",
+     "photoQuery": "Alnus japonica"
+    }
+   ],
+   "habitat": "",
+   "method": "日没直後に、街灯の灯りやライトトラップを見る。",
+   "references": [
+    {
+     "url": "https://www.shigei.or.jp/ento_museum/sekai07.htm",
+     "siteName": "倉敷昆虫館",
+     "note": "3種の学名と時期（岡山）"
+    },
+    {
+     "url": "https://animals-guide.jp/spring-three-major-moths-japan/",
+     "siteName": "春の三大蛾の解説記事",
+     "note": "3種の時期と食樹"
+    },
+    {
+     "url": "https://pljbnature.com/entry/2026/04/14/133600",
+     "siteName": "蓼食う虫も好き好き（個人ブログ）",
+     "note": "灯りに来る時間帯"
+    }
+   ],
+   "note": "【調査 2026-12-24】\n春の三大蛾の1つ。3月下旬から5月で、標高が高いほど遅い。灯りには日没直後によく来るといわれる。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。",
+   "name": "エゾヨツメ",
+   "category": "moth"
   }
  ],
  "corrections": [
@@ -544,6 +739,40 @@
    "field": "scientificName",
    "from": "Dicerca tabialis Lewis, 1893",
    "to": "Dicerca tibialis Lewis, 1893"
+  }
+ ],
+ "splits": [
+  {
+   "from": "initial-07",
+   "label": "ツジウス等ヒゲナガコバネカミキリ系",
+   "oldNote": "【調査 2026-12-23】\n複数種を含む管理名なので、特定の種の情報は入れていない。\n参考：コジマヒゲナガコバネカミキリ Molorchus kojimai は4〜6月という資料がある。\n「ツジウス」に当たる種の信頼できる情報は見つからなかった。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。",
+   "oldUrls": [
+    "https://orau98.github.io/en/meta/longhornbeetle/molorchus-molorchus-kojimai-matsushita-1939.html"
+   ],
+   "into": [
+    "split-oni",
+    "split-kojima",
+    "split-kurotsuya",
+    "split-hosotsuya"
+   ]
+  },
+  {
+   "from": "initial-13",
+   "label": "春の三大蛾",
+   "oldNote": "【調査 2026-12-23】\n3種をまとめた管理名。発生時期は3種を合わせた範囲。\n・イボタガ Brahmaea japonica：3〜6月\n・オオシモフリスズメ Langia zenzeroides：3〜4月。関東にはいない（飯田市美術博物館）\n・エゾヨツメ Aglia japonica：3月下旬〜5月。標高が高いほど遅い\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。",
+   "oldUrls": [
+    "https://hanamokusanpo.jp/other_book/23643",
+    "https://www.shigei.or.jp/ento_museum/sekai07.htm",
+    "https://www.iida-museum.org/wp-content/uploads/2024/04/240401オオシモフリスズメ.pdf",
+    "https://animals-guide.jp/spring-three-major-moths-japan/",
+    "https://pljbnature.com/entry/2026/04/14/133600",
+    "https://iga72.xsrv.jp/2020/02/29/beautiful-moths-of-japan/"
+   ],
+   "into": [
+    "split-ibota",
+    "split-oosimofuri",
+    "split-ezoyotsume"
+   ]
   }
  ]
 }
