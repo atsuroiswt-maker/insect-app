@@ -667,6 +667,10 @@ async function registerServiceWorker() {
   });
   try {
     const registration = await navigator.serviceWorker.register("sw.js");
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) registration.update().catch(() => {
+      });
+    });
     if (registration.waiting && navigator.serviceWorker.controller) offer(registration.waiting);
     registration.addEventListener("updatefound", () => {
       const worker = registration.installing;
@@ -1357,7 +1361,7 @@ async function lookUpInsect(id) {
   await Promise.all(photos.map(keepOffline));
   const page = `https://www.gbif.org/species/${taxon.key}`;
   await updateInsect(id, (now) => {
-    const patch = { lookup: { state: "done", at }, records: { counts, at, url: page } };
+    const patch = { lookup: { state: "done", at, rule: RULE }, records: { counts, at, url: page } };
     if (!now.scientificName || now.scientificName === taxon.canonicalName) patch.scientificName = taxon.scientificName;
     if (!now.family) patch.family = family;
     if (!now.genus) patch.genus = taxon.genus ?? "";
@@ -1394,7 +1398,7 @@ function onLookup(listener) {
   return () => listeners.delete(listener);
 }
 var notify = (id = null) => listeners.forEach((listener) => listener(progress, id));
-var isWaiting = (insect) => !insect.isGroup && (!insect.lookup || insect.lookup.state === "pending" || insect.lookup.state === "notfound" && insect.lookup.rule !== RULE);
+var isWaiting = (insect) => !insect.isGroup && (!insect.lookup || insect.lookup.state === "pending" || insect.lookup.rule !== RULE && (insect.lookup.state === "notfound" || !insect.photos.length));
 async function runLookups() {
   if (running || !navigator.onLine) return;
   running = true;
@@ -1435,6 +1439,9 @@ async function runLookups() {
   }
 }
 window.addEventListener("online", () => runLookups());
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) runLookups();
+});
 
 // insect-app/js/features/lookup/banner.js
 function lookupBanner() {
@@ -2817,7 +2824,7 @@ async function detailView({ id }) {
   const waiting = isWaiting(insect);
   if (waiting) lookupStatus.textContent = navigator.onLine ? "写真や時期を、順番に自動で調べます。" : "電波のある場所で、写真や時期を自動で調べます。";
   else if (insect.lookup?.state === "notfound") lookupStatus.textContent = "この名前では見つかりませんでした。和名の表記を直すか、学名で調べられます。";
-  else if (insect.lookup?.state === "done") lookupStatus.textContent = "写真・学名・科・発生時期の空欄は、自動で調べた内容です。";
+  else if (insect.lookup?.state === "done") lookupStatus.textContent = insect.photos.length ? "写真・学名・科・発生時期の空欄は、自動で調べた内容です。" : "名前は見つかりましたが、使える写真がありませんでした。「写真を探す」か「写真を追加」で付けられます。";
   const lookupPanel = !insect.isGroup && h(
     "div",
     { class: "lookup" },
