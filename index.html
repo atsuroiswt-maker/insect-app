@@ -428,6 +428,8 @@ input[type=date] { min-width: 0; max-width: 100%; -webkit-appearance: none; appe
 @keyframes ripple { from { transform: scale(.45); opacity: .9; } to { transform: scale(1.3); opacity: 0; } }
 @keyframes fall { to { transform: translate(var(--drift), 110dvh) rotate(540deg); } }
 @media (prefers-reduced-motion: reduce) { .gengorou, .gengorou img, .ripple { animation: none; } .confetti { display: none; } }
+.widget-steps { display: grid; gap: 14px; margin: 6px 0 0 1.5em; }
+.widget-steps p { margin-bottom: 6px; }
 </style>
 </head>
 <body>
@@ -4346,6 +4348,13 @@ async function dataView() {
         picker,
         error
       ),
+      h(
+        "section",
+        { class: "panel" },
+        h("h2", {}, "ホーム画面のウィジェット"),
+        h("p", {}, "今月ねらえる虫を、iPhoneのホーム画面に出せます（Scriptableを使います）。"),
+        h("a", { class: "btn", href: "#/widget" }, "ウィジェットの設定")
+      ),
       install
     )
   };
@@ -4660,6 +4669,261 @@ async function mapView() {
   };
 }
 var mapRoutes = [{ path: "/map", view: mapView }];
+
+// insect-app/js/features/widget/script.js
+var SCRIPT_NAME = "昆虫採集";
+var BODY = String.raw`
+const APP = 'webapp://atsuroiswt-maker.github.io/insect-app/';
+const GREEN = new Color('#1f4434');
+const GOLD = new Color('#efc04a');
+const WHITE = new Color('#ffffff');
+const SOFT = new Color('#ffffff', 0.75);
+
+const fm = FileManager.local();
+const dir = fm.joinPath(fm.documentsDirectory(), 'insect-notebook');
+if (!fm.fileExists(dir)) fm.createDirectory(dir, true);
+const dataPath = fm.joinPath(dir, 'data.json');
+
+function parse(text) {
+  try {
+    const value = JSON.parse(text);
+    return value && value.app === 'insect-notebook-widget' && Array.isArray(value.insects) ? value : null;
+  } catch (error) { return null; }
+}
+
+// 貼り付けたときのデータと、あとから更新したデータの、新しいほうを使う
+let data = FIRST;
+const saved = fm.fileExists(dataPath) ? parse(fm.readString(dataPath)) : null;
+if (saved && saved.made > data.made) data = saved;
+
+let updated = false;
+if (config.runsInApp) {
+  const copied = parse(Pasteboard.pasteString() || '');
+  if (copied && copied.made > data.made) {
+    data = copied;
+    fm.writeString(dataPath, JSON.stringify(copied));
+    updated = true;
+  }
+}
+
+// 今月ねらえる虫。いなければ、次にねらえる月まで進める
+function season(now) {
+  for (let ahead = 0; ahead < 12; ahead += 1) {
+    const month = (now.getMonth() + ahead) % 12 + 1;
+    const list = data.insects.filter((insect) => insect.months.includes(month));
+    if (list.length) return { month: month, ahead: ahead, list: list };
+  }
+  return { month: now.getMonth() + 1, ahead: 0, list: [] };
+}
+
+const now = new Date();
+const found = season(now);
+const title = found.ahead === 0 ? '今月ねらえる虫' : '次は' + found.month + '月';
+// 毎日ちがう虫が先頭に来るように、日付でずらす
+const day = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
+const shift = found.list.length ? day % found.list.length : 0;
+const list = found.list.slice(shift).concat(found.list.slice(0, shift));
+
+// 写真は小さくしてから保存し、次からは通信せずに使う
+async function photo(insect, side) {
+  if (!insect || !insect.photo) return null;
+  let hash = 0;
+  for (const char of insect.photo) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  const path = fm.joinPath(dir, hash + '-' + side + '.jpg');
+  try {
+    if (fm.fileExists(path)) return fm.readImage(path);
+    const request = new Request(insect.photo);
+    request.timeoutInterval = 12;
+    const image = await request.loadImage();
+    const scale = Math.max(side / image.size.width, side / image.size.height);
+    const width = image.size.width * scale;
+    const height = image.size.height * scale;
+    const context = new DrawContext();
+    context.size = new Size(side, side);
+    context.respectScreenScale = false;
+    context.opaque = true;
+    context.drawImageInRect(image, new Rect((side - width) / 2, (side - height) / 2, width, height));
+    const small = context.getImage();
+    fm.writeImage(path, small);
+    return small;
+  } catch (error) { return null; }
+}
+
+function text(parent, value, font, color, lines) {
+  const item = parent.addText(value);
+  item.font = font;
+  item.textColor = color;
+  item.lineLimit = lines || 1;
+  item.minimumScaleFactor = 0.7;
+  return item;
+}
+
+const widget = new ListWidget();
+widget.url = APP;
+widget.backgroundColor = GREEN;
+
+async function small() {
+  const insect = list[0];
+  const image = await photo(insect, 400);
+  if (image) {
+    widget.backgroundImage = image;
+    const shade = new LinearGradient();
+    shade.colors = [new Color('#000000', 0.45), new Color('#000000', 0), new Color('#000000', 0.75)];
+    shade.locations = [0, 0.4, 1];
+    widget.setPadding(0, 0, 0, 0);
+    const box = widget.addStack();
+    box.layoutVertically();
+    box.backgroundGradient = shade;
+    box.setPadding(14, 14, 12, 14);
+    fill(box, insect);
+  } else {
+    widget.setPadding(14, 14, 12, 14);
+    fill(widget, insect);
+  }
+}
+
+function fill(parent, insect) {
+  text(parent, title, Font.boldSystemFont(12), GOLD);
+  parent.addSpacer();
+  text(parent, insect.name, Font.boldSystemFont(16), WHITE, 2);
+  text(parent, insect.season, Font.systemFont(12), SOFT);
+  if (insect.photo && insect.by) text(parent, insect.by, Font.systemFont(8), SOFT);
+  const line = parent.addStack();
+  line.addSpacer();
+}
+
+async function rows(count, side) {
+  widget.setPadding(14, 16, 14, 16);
+  const head = widget.addStack();
+  text(head, title, Font.boldSystemFont(14), GOLD);
+  head.addSpacer();
+  text(head, '全' + found.list.length + '種　採集 ' + data.caught + '種', Font.systemFont(12), SOFT);
+  widget.addSpacer(8);
+  for (const insect of list.slice(0, count)) {
+    const row = widget.addStack();
+    row.centerAlignContent();
+    const image = await photo(insect, 160);
+    if (image) {
+      const picture = row.addImage(image);
+      picture.imageSize = new Size(side, side);
+      picture.cornerRadius = 6;
+    } else {
+      const blank = row.addStack();
+      blank.size = new Size(side, side);
+      blank.cornerRadius = 6;
+      blank.backgroundColor = new Color('#ffffff', 0.15);
+    }
+    row.addSpacer(10);
+    text(row, insect.name, Font.boldSystemFont(14), WHITE);
+    row.addSpacer();
+    text(row, insect.season, Font.systemFont(12), SOFT);
+    widget.addSpacer(6);
+  }
+  widget.addSpacer();
+}
+
+const family = config.widgetFamily || 'medium';
+if (!list.length) {
+  text(widget, '昆虫採集', Font.boldSystemFont(14), GOLD);
+  widget.addSpacer(6);
+  text(widget, '時期の分かる「ほしい虫」がありません', Font.systemFont(13), WHITE, 3);
+} else if (family.indexOf('accessory') === 0) {
+  text(widget, title, Font.systemFont(11), WHITE);
+  text(widget, list[0].name, Font.boldSystemFont(14), WHITE);
+} else if (family === 'small') await small();
+else if (family === 'medium') await rows(3, 30);
+else await rows(7, 38);
+
+// 日付が変わったら描き直す
+widget.refreshAfterDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 5);
+Script.setWidget(widget);
+
+if (config.runsInApp) {
+  if (updated) {
+    const done = new Alert();
+    done.title = 'ウィジェットを更新しました';
+    done.message = 'ほしい虫 ' + data.insects.length + '種。ホーム画面には少し遅れて反映されます。';
+    done.addAction('OK');
+    await done.present();
+  }
+  await widget.presentMedium();
+}
+Script.complete();
+`;
+var buildScript = (data) => `// 昆虫採集ウィジェット
+const FIRST = ${JSON.stringify(data)};
+${BODY}`;
+
+// insect-app/js/features/widget/view.js
+function widgetData(insects, records) {
+  const caught = /* @__PURE__ */ new Set([
+    ...insects.filter((insect) => insect.status === "collected").map((insect) => insect.id),
+    ...records.flatMap((record) => record.items.map((item) => item.insectId))
+  ]);
+  return {
+    app: "insect-notebook-widget",
+    made: (/* @__PURE__ */ new Date()).toISOString(),
+    caught: caught.size,
+    insects: insects.filter((insect) => insect.wanted && !caught.has(insect.id) && insect.months.length).map((insect) => {
+      const photo = insect.photos.find((item) => item.url);
+      return { name: insect.name, months: insect.months, season: formatMonths(insect.months), photo: photo?.url ?? "", by: photo ? credit(photo) : "" };
+    })
+  };
+}
+async function widgetView() {
+  const data = widgetData(await listInsects(), await listRecords());
+  async function copy(text6) {
+    try {
+      await navigator.clipboard.writeText(text6);
+      return true;
+    } catch (error) {
+      console.warn(error);
+      toast("コピーできませんでした。もう一度押してください");
+      return false;
+    }
+  }
+  const fresh = () => ({ ...data, made: (/* @__PURE__ */ new Date()).toISOString() });
+  const copyScript = async () => {
+    if (await copy(buildScript(fresh()))) toast("コピーしました。Scriptableに貼り付けてください");
+  };
+  const update = async () => {
+    if (await copy(JSON.stringify(fresh()))) location.href = `scriptable:///run?scriptName=${encodeURIComponent(SCRIPT_NAME)}`;
+  };
+  return {
+    title: "ウィジェット",
+    tab: "data",
+    el: h(
+      "div",
+      { class: "page" },
+      pageHeader("ウィジェット", { fallback: "/data" }),
+      h("p", { class: "lead" }, "今月ねらえる「ほしい虫」を、iPhoneのホーム画面に出します。虫は毎日入れ替わります。"),
+      h(
+        "section",
+        { class: "panel" },
+        h("h2", {}, "はじめて使うとき"),
+        h(
+          "ol",
+          { class: "widget-steps" },
+          h("li", {}, h("p", {}, "下のボタンを押す"), h("button", { class: "btn btn-primary btn-wide", type: "button", onclick: copyScript }, "スクリプトをコピー")),
+          h("li", {}, "Scriptableを開き、右上の「＋」を押して、長押しで「ペースト」"),
+          h("li", {}, "上の名前（Untitled Script）を押して「", h("b", {}, SCRIPT_NAME), "」に変え、「Done」"),
+          h("li", {}, "ホーム画面の何もない所を長押しし、「編集」からScriptableのウィジェットを追加"),
+          h("li", {}, "追加したウィジェットを長押しし、「ウィジェットを編集」の「Script」で「", h("b", {}, SCRIPT_NAME), "」を選ぶ")
+        )
+      ),
+      h(
+        "section",
+        { class: "panel" },
+        h("h2", {}, "虫を足したり採ったりしたあと"),
+        h("p", {}, `押すとScriptableが開き、今の「ほしい虫」${data.insects.length}種に入れ替わります。ペーストの確認が出たら「許可」を押してください。`),
+        h("button", { class: "btn btn-wide", type: "button", onclick: update }, "ウィジェットを更新"),
+        h("p", { class: "hint" }, "Scriptableが開かないときは、自分で開いて「", SCRIPT_NAME, "」を押しても更新できます。月が変わったときの入れ替えは自動です。")
+      ),
+      h("p", { class: "hint" }, "渡すのは、虫の名前・時期・写真のURLと撮影者、採集した種数だけです。採集した場所は入りません。")
+    )
+  };
+}
+var widgetRoutes = [{ path: "/widget", view: widgetView }];
 
 // insect-app/js/features/labels/draw.js
 var DPI = 600;
@@ -5162,7 +5426,8 @@ var routes2 = [
   ...placeRoutes,
   ...labelRoutes,
   ...mapRoutes,
-  ...boxRoutes
+  ...boxRoutes,
+  ...widgetRoutes
 ];
 var nav = document.getElementById("nav");
 window.addEventListener("unhandledrejection", (event) => {
