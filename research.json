@@ -6,7 +6,7 @@
  "insects": [
   {
    "id": "initial-01",
-   "scientificName": "Dicerca tabialis Lewis, 1893",
+   "scientificName": "Dicerca tibialis Lewis, 1893",
    "family": "タマムシ科",
    "genus": "Dicerca",
    "months": [],
@@ -536,6 +536,14 @@
     }
    ],
    "note": "【調査 2026-12-23】\n発生時期：石川県で6月〜11月上旬。新成虫は8月下旬頃から。\n環境省：準絶滅危惧。石川県では絶滅危惧II類、京都府では絶滅寸前種、兵庫県ではAランク。\n自治体の条例や保護区の規制は調べていないので、採集前に現地の公式情報を確認する。"
+  }
+ ],
+ "corrections": [
+  {
+   "id": "initial-01",
+   "field": "scientificName",
+   "from": "Dicerca tabialis Lewis, 1893",
+   "to": "Dicerca tibialis Lewis, 1893"
   }
  ]
 }
