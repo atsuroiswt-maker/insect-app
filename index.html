@@ -462,6 +462,9 @@ input[type=date] { min-width: 0; max-width: 100%; -webkit-appearance: none; appe
 .has-fab .record-links { margin-top: 14px; }
 .records-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .records-head .btn { flex: none; min-height: 44px; padding-block: 4px; }
+.hero-top { display: flex; align-items: center; justify-content: space-between; margin: -8px -10px 0 0; }
+.hero-gear { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 50%; color: #fff; }
+.hero-gear .icon { width: 27px; height: 27px; }
 </style>
 </head>
 <body>
@@ -501,7 +504,7 @@ function replace(el, ...children) {
 var ICONS = {
   home: "M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z",
   list: "M4 6.5h2M4 12h2M4 17.5h2M9.5 6.5H20M9.5 12H20M9.5 17.5H20",
-  data: "M5 6.5c0-1.4 3.1-2.5 7-2.5s7 1.1 7 2.5S15.9 9 12 9 5 7.9 5 6.5zM5 6.5v11C5 18.9 8.1 20 12 20s7-1.1 7-2.5v-11M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5",
+  gear: "M10.5 5.8L10.6 3.2L13.4 3.2L13.5 5.8L15.3 6.5L17.2 4.8L19.2 6.8L17.5 8.7L18.2 10.5L20.8 10.6L20.8 13.4L18.2 13.5L17.5 15.3L19.2 17.2L17.2 19.2L15.3 17.5L13.5 18.2L13.4 20.8L10.6 20.8L10.5 18.2L8.7 17.5L6.8 19.2L4.8 17.2L6.5 15.3L5.8 13.5L3.2 13.4L3.2 10.6L5.8 10.5L6.5 8.7L4.8 6.8L6.8 4.8L8.7 6.5zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z",
   back: "M14.5 5.5 8 12l6.5 6.5",
   plus: "M12 5v14M5 12h14",
   open: "M13.5 5H19v5.5M19 5l-8 8M10 6H5v13h13v-5",
@@ -3521,7 +3524,12 @@ async function homeView() {
       h(
         "header",
         { class: "hero" },
-        h("h1", {}, "今月の採集候補"),
+        h(
+          "div",
+          { class: "hero-top" },
+          h("h1", {}, "今月の採集候補"),
+          h("a", { class: "hero-gear", href: "#/data", "aria-label": "設定" }, icon("gear"))
+        ),
         h("p", {}, h("b", {}, `${month}月`), h("span", {}, `${candidates.length}件`))
       ),
       h("a", { class: "btn btn-primary btn-write", href: "#/records/new" }, icon("plus"), "採集の記録を書く"),
@@ -4573,13 +4581,13 @@ async function dataView() {
   const install = h("div");
   const stopInstall = installSection((content) => replace(install, content));
   return {
-    title: "データ管理",
-    tab: "data",
+    title: "設定",
+    tab: "home",
     cleanup: stopInstall,
     el: h(
       "div",
       { class: "page" },
-      pageHeader("データ管理"),
+      pageHeader("設定", { fallback: "/" }),
       h("section", { class: "panel" }, h(
         "dl",
         { class: "facts" },
@@ -5154,7 +5162,7 @@ async function widgetView() {
   };
   return {
     title: "ウィジェット",
-    tab: "data",
+    tab: "home",
     el: h(
       "div",
       { class: "page" },
@@ -5677,8 +5685,7 @@ var labelRoutes = [{ path: "/labels", view: labelsView }];
 var TABS2 = [
   { id: "home", label: "ホーム", path: "/", icon: "home" },
   { id: "insects", label: "図鑑", path: "/insects", icon: "list" },
-  { id: "records", label: "記録", path: "/records", icon: "note" },
-  { id: "data", label: "データ管理", path: "/data", icon: "data" }
+  { id: "records", label: "記録", path: "/records", icon: "note" }
 ];
 var routes2 = [
   { path: "/", view: homeView },
